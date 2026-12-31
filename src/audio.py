@@ -4,7 +4,7 @@ from scipy.signal import resample_poly, fftconvolve, butter, sosfilt
 # python3 src/audio.py <voice name> <meta.json> <out.wav> [voice dir]
 voice, metaf, out = sys.argv[1], sys.argv[2], sys.argv[3]
 VDIR = sys.argv[4] if len(sys.argv) > 4 else 'build/voice'
-m = json.load(open(metaf)); SR = 44100; total = m['total']; N = int(total * SR); W = m['W']
+m = json.load(open(metaf, encoding='utf-8')); SR = 44100; total = m['total']; N = int(total * SR); W = m['W']
 rng = np.random.default_rng(11)
 def hz(n): return 440 * 2 ** ((n - 69) / 12)
 BEAT = .6; BAR = 2.4

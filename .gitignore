@@ -8,3 +8,4 @@ src/timing.js
 *.wav
 *.mp3
 __pycache__/
+.venv/

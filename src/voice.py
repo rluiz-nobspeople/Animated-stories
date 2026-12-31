@@ -66,7 +66,7 @@ def kokoro_lines(lines, v, outdir, voice):
 def main():
     content, lang, voice = sys.argv[1], sys.argv[2], sys.argv[3]
     v = VOICES[voice]
-    lines = [s[lang] for s in json.load(open(f'{content}/script.json'))['scenes']]
+    lines = [s[lang] for s in json.load(open(f'{content}/script.json', encoding='utf-8'))['scenes']]
     outdir = 'build/voice'; os.makedirs(outdir, exist_ok=True)
     (edge_lines if v['engine'] == 'edge' else kokoro_lines)(lines, v, outdir, voice)
     durs, parts = [], []
@@ -75,7 +75,7 @@ def main():
         x, sr = sf.read(f, dtype='float32'); x = trim(x, sr); sf.write(f, x, sr)
         durs.append(round(len(x) / sr, 2)); parts += [x, np.zeros(int(GAP * sr), 'float32')]
     y = np.concatenate(parts[:-1]); sf.write(f'{outdir}/{voice}_full.wav', y / np.abs(y).max() * .8, sr)
-    open(f'{content}/timing_{lang}.js', 'w').write('window.TIMING=' + json.dumps({'lang': lang, 'voice': voice, 'durs': durs}) + ';')
+    open(f'{content}/timing_{lang}.js', 'w', encoding='utf-8').write('window.TIMING=' + json.dumps({'lang': lang, 'voice': voice, 'durs': durs}) + ';')
     print(voice, durs, 'narration total', round(sum(durs) + GAP * (len(durs) - 1), 1), 's')
 
 

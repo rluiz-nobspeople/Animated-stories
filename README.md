@@ -36,6 +36,21 @@ On a machine that already ships Chromium and Playwright (a cloud session or a sc
 
 For the English voice, download `kokoro-v1.0.onnx` and `voices-v1.0.bin` (kokoro-onnx releases, tag `model-files-v1.0`) into `models/`.
 
+### Windows
+
+The pilot was built on Windows (x64) with Git Bash, which comes with Git for Windows. Run everything from Git Bash, in the repository folder.
+
+```
+winget install Python.Python.3.12
+winget install Gyan.FFmpeg
+npm install
+npx playwright install chromium
+"$LOCALAPPDATA/Programs/Python/Python312/python.exe" -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+```
+
+`scripts/build.sh` uses the Python in `.venv` when it exists, so there is no need for a `python3` command. It also finds ffmpeg where winget installs it, for a shell that was opened before the install. A pilot short took a little over 3 minutes per language.
+
 ## Build
 
 ```
