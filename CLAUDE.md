@@ -37,10 +37,11 @@ Videos and audio are not in git (`.gitignore`), and a cloud session's files disa
 - Account: Ricardo's work Google account (the `nobspeople.com` one), not his personal Gmail. Before the first copy of a session, check the `owner` the Drive connector returns. If it does not end in `@nobspeople.com`, copy nothing, say which kind of account is connected, and send the files directly.
 - Where: `Claude Projects/Animated stories/<slug>/`. `Claude Projects` is the parent for all of his projects, this project has the subfolder `Animated stories`, and each video has one subfolder named by its slug. Find folders by name; do not create a second one.
 - Names: the same versioned name as the file (`... v4.mp4`). Never replace a file in Drive: a new version is a new file.
-- How: the Drive connector's `create_file` with a file reference in `base64Content` and `disableConversionToGoogleType: true`. Then compare the `fileSize` in the answer with the local size.
+- How: two Drive connectors are connected, personal and work. A file reference in `base64Content` (with `disableConversionToGoogleType: true`) works only on the personal one. The work connector refuses file references, and a video is too large to send as base64. Proven route: upload to the personal Drive with a file reference, share that file with the work account as reader, then `copy_file` with the work connector into the target folder. Check that the copy's `owner` is the work account and that its `fileSize` equals the local size.
+- The staging copy left in the personal Drive: ask Ricardo before trashing it, until he has set a rule for it here.
 - Report: give the Drive link of each copy, or say plainly that the copy failed and why. If the session has no Drive connector, say so and send the files directly.
 
-The upload itself was tested once with a 3.4 MB mp4, on the personal account. Not yet proven: the work account and larger files. The first full render is the test.
+This route was tested once with a 3.4 MB mp4. Larger files are not yet proven: the first full render is the test.
 
 ## Honesty when reporting
 
