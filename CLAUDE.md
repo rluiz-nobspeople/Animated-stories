@@ -38,7 +38,7 @@ Videos and audio are not in git (`.gitignore`), and a cloud session's files disa
 - Where: `Claude Projects/Animated stories/<slug>/`. `Claude Projects` is the parent for all of his projects, this project has the subfolder `Animated stories`, and each video has one subfolder named by its slug. Find folders by name; do not create a second one.
 - Names: the same versioned name as the file (`... v4.mp4`). Never replace a file in Drive: a new version is a new file.
 - How: two Drive connectors are connected, personal and work. A file reference in `base64Content` (with `disableConversionToGoogleType: true`) works only on the personal one. The work connector refuses file references, and a video is too large to send as base64. Proven route: upload to the personal Drive with a file reference, share that file with the work account as reader, then `copy_file` with the work connector into the target folder. Check that the copy's `owner` is the work account and that its `fileSize` equals the local size.
-- The staging copy left in the personal Drive: ask Ricardo before trashing it, until he has set a rule for it here.
+- Clean up (Ricardo's rule): once the copy in the work account is checked, trash the staging file in the personal Drive. Staging files go in the root of the personal Drive, with no folder of their own. If the copy or the check fails, leave the staging file and say where it is.
 - Report: give the Drive link of each copy, or say plainly that the copy failed and why. If the session has no Drive connector, say so and send the files directly.
 
 This route was tested once with a 3.4 MB mp4. Larger files are not yet proven: the first full render is the test.
