@@ -27,6 +27,19 @@ This is Ricardo Luiz's pipeline for animated story shorts (Idea H in his idea ba
 2. Stills at the middle of every line and around every cut, viewed as a contact sheet.
 3. Duration, streams and level of the final file (mean about -19 dB, peak below -1 dB).
 4. English mix transcribed back. For PT-PT say that the recogniser is unreliable and Ricardo's ear is the check.
+5. Copy in Google Drive made and its size checked (see below).
+
+## Backup copy in Google Drive
+
+Videos and audio are not in git (`.gitignore`), and a cloud session's files disappear with its container. So everything sent to Ricardo is also copied to his Google Drive before reporting.
+
+- What: final renders, voice auditions, gesture reels, contact sheets, and the narration audio (`.wav`) behind a final render. Not intermediates (`build/`, `node_modules/`, `models/`) and never `.env`.
+- Where: the Drive folder `Animated stories`, one subfolder per video slug (`Animated stories/<slug>/`). Find the folder by name; do not create a second one.
+- Names: the same versioned name as the file (`... v4.mp4`). Never replace a file in Drive: a new version is a new file.
+- How: the Drive connector's `create_file` with a file reference in `base64Content` and `disableConversionToGoogleType: true`. Then compare the `fileSize` in the answer with the local size.
+- Report: give the Drive link of each copy, or say plainly that the copy failed and why. If the session has no Drive connector, say so and send the files directly.
+
+Tested once with a 3.4 MB mp4. Larger files are not yet proven: the first full render is the test.
 
 ## Honesty when reporting
 
