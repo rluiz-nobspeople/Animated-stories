@@ -34,12 +34,13 @@ This is Ricardo Luiz's pipeline for animated story shorts (Idea H in his idea ba
 Videos and audio are not in git (`.gitignore`), and a cloud session's files disappear with its container. So everything sent to Ricardo is also copied to his Google Drive before reporting.
 
 - What: final renders, voice auditions, gesture reels, contact sheets, and the narration audio (`.wav`) behind a final render. Not intermediates (`build/`, `node_modules/`, `models/`) and never `.env`.
-- Where: the Drive folder `Animated stories`, one subfolder per video slug (`Animated stories/<slug>/`). Find the folder by name; do not create a second one.
+- Account: Ricardo's work Google account (the `nobspeople.com` one), not his personal Gmail. Before the first copy of a session, check the `owner` the Drive connector returns. If it does not end in `@nobspeople.com`, copy nothing, say which kind of account is connected, and send the files directly.
+- Where: `Claude Projects/Animated stories/<slug>/`. `Claude Projects` is the parent for all of his projects, this project has the subfolder `Animated stories`, and each video has one subfolder named by its slug. Find folders by name; do not create a second one.
 - Names: the same versioned name as the file (`... v4.mp4`). Never replace a file in Drive: a new version is a new file.
 - How: the Drive connector's `create_file` with a file reference in `base64Content` and `disableConversionToGoogleType: true`. Then compare the `fileSize` in the answer with the local size.
 - Report: give the Drive link of each copy, or say plainly that the copy failed and why. If the session has no Drive connector, say so and send the files directly.
 
-Tested once with a 3.4 MB mp4. Larger files are not yet proven: the first full render is the test.
+The upload itself was tested once with a 3.4 MB mp4, on the personal account. Not yet proven: the work account and larger files. The first full render is the test.
 
 ## Honesty when reporting
 
