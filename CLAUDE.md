@@ -41,7 +41,7 @@ Videos and audio are not in git (`.gitignore`), and a cloud session's files disa
 - Clean up (Ricardo's rule): once the copy in the work account is checked, trash the staging file in the personal Drive. Staging files go in the root of the personal Drive, with no folder of their own. If the copy or the check fails, leave the staging file and say where it is.
 - Report: give the Drive link of each copy, or say plainly that the copy failed and why. If the session has no Drive connector, say so and send the files directly.
 
-This route was tested once with a 3.4 MB mp4. Larger files are not yet proven: the first full render is the test.
+Measured limit: the Drive connector refuses any call over 10 MB, which leaves room for about 7.5 MB of file. A 3.4 MB mp4 went through. The 9.3 MB pilot short (38 s) was refused, and a tighter encode of it still came to 7.0 MB. So this route carries auditions, contact sheets and short reels, not final videos. Until Ricardo chooses another route for finals, send them to him directly and say that no copy was made.
 
 ## Honesty when reporting
 
