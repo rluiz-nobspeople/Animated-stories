@@ -1,0 +1,118 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:900;src:url(../node_modules/@fontsource/fraunces/files/fraunces-latin-900-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}
+#stage{width:1080px;height:1920px;position:relative;overflow:hidden;background:#F1E8DA}
+svg{position:absolute;left:0;top:0}
+#lab{position:absolute;left:72px;top:110px;font:900 92px/1 Fraunces;color:#22304A;letter-spacing:-.02em}
+#lab{right:72px}#sub{font:700 34px Inter;color:#22304A;opacity:.55;margin-top:14px;letter-spacing:0}
+</style></head><body><div id="stage"></div>
+<script>
+var INK = '#1B2030', SKIN = '#F2CBA8', SKS = '#DDA982', TOP = '#3F7F74', TOPS = '#2F665D', HAIR = '#3A2A22';
+var HEAD = 'M-62,-340 Q-62,-372 -30,-372 L30,-372 Q62,-372 62,-340 L62,-252 Q62,-205 18,-205 L-18,-205 Q-62,-205 -62,-252Z';
+var TORSO = 'M-60,-222 Q0,-236 60,-222 C64,-130 54,-44 46,6 L-46,6 C-54,-44 -64,-130 -60,-222Z';
+var EYES = [[-36, -300], [8, -300]], L1 = 96, L2 = 96, SH = { F: [-48, -198], N: [50, -198] };
+function hand(id) { return `<g id="h${id}"><rect id="ix${id}" x="-6" y="-46" width="12" height="34" rx="6" fill="${SKIN}"/><circle r="17" fill="${SKIN}" stroke="${SKS}" stroke-width="2.5"/><ellipse cx="-15" cy="-6" rx="7" ry="11" fill="${SKIN}" transform="rotate(-30 -15 -6)"/></g>`; }
+function armEl(id) { return `<path id="a${id}" fill="none" stroke="${TOP}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 2px 0 ${TOPS})"/><path id="c${id}" fill="none" stroke="#FBF6EE" stroke-width="30" stroke-linecap="butt"/>` + hand(id); }
+document.getElementById('stage').innerHTML = `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .1  0 0 0 .1 0"/></filter></defs>
+  <circle cx="540" cy="1000" r="560" fill="#E9DCC6"/><rect x="0" y="1560" width="1080" height="360" fill="#E4D5BC"/>
+  <g id="fig"><ellipse id="shd" cx="-6" cy="298" rx="100" ry="13" fill="#000" opacity=".13"/><g id="body">
+    <path d="M-42,-8 L-2,-8 L-20,282 L-40,282Z M2,-8 L42,-8 L34,282 L14,282Z" fill="#22304A"/>
+    <path d="M-44,280 q-34,2 -40,18 L-16,298 L-16,280Z M10,280 q-34,2 -40,18 L38,298 L38,280Z" fill="#5A3A28"/>
+    <g id="up"><path d="${TORSO}" fill="${TOP}"/><path d="M-44,-224 Q-8,-196 30,-226 L30,-232 L-44,-230Z" fill="${TOPS}"/><g id="lF">${armEl('F')}</g>
+      <g id="hd"><ellipse cx="64" cy="-286" rx="10" ry="17" fill="${SKS}"/><path d="${HEAD}" fill="${SKIN}"/>
+        <path d="M68,-286 C80,-372 52,-406 2,-406 C-44,-406 -84,-396 -100,-360 C-80,-368 -66,-360 -62,-342 C-36,-364 22,-366 46,-344 C52,-326 52,-306 54,-286Z" fill="${HAIR}"/>
+        ${EYES.map(function (e, i) { return `<ellipse cx="${e[0]}" cy="${e[1]}" rx="12" ry="14" fill="#fff"/><circle id="pu${i}" r="5.5" fill="${INK}"/><rect id="lid${i}" x="${e[0] - 14}" y="${e[1] - 16}" width="28" height="0" fill="${SKIN}"/><path id="ll${i}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><path id="b${i}" stroke="${HAIR}" stroke-width="6" stroke-linecap="round"/>`; }).join('')}
+        <path d="M-20,-292 L-32,-266 L-18,-262" fill="none" stroke="${SKS}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="mo" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/></g>
+      ${armEl('N')}</g></g></g>
+  <rect width="1080" height="1920" filter="url(#grain)"/></svg><div id="lab"><div id="labt"></div><div id="sub"></div></div>`;
+
+function $(i) { return document.getElementById(i); }
+function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+var EASE = {
+  io: function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; },
+  out: function (x) { return 1 - Math.pow(1 - x, 3); },
+  over: function (x) { return x < .7 ? EASE.io(x / .7) * 1.07 : 1.07 - .07 * EASE.io((x - .7) / .3); } // eases in, overshoots 7%, settles // overshoots then settles
+};
+// Pose channels. Hands are stored in polar form around the shoulder so they travel on arcs.
+var REST = { F: [-58, -12], N: [60, -12], lean: 0, head: 0, bob: 0, sq: 0, brow: 0, browY: 0, smile: .25, lid: 0, px: 0, py: 0, pointF: 0, rotF: 0, rotN: 0 };
+function P(o) { var r = {}; for (var k in REST) r[k] = k in o ? o[k] : REST[k]; return r; }
+function toPolar(w, p) { var s = SH[w], dx = p[0] - s[0], dy = p[1] - s[1]; return [Math.atan2(dy, dx), Math.hypot(dx, dy)]; }
+function lerpHand(w, a, b, u) {
+  var A = toPolar(w, a), B = toPolar(w, b), da = B[0] - A[0]; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
+  var ang = A[0] + da * u, r = A[1] + (B[1] - A[1]) * u, s = SH[w]; return [s[0] + Math.cos(ang) * r, s[1] + Math.sin(ang) * r];
+}
+// Every gesture: rest, anticipation (small move the opposite way), action with overshoot, hold, return.
+function G(name, sub, anti, main, extra) { return { name: name, sub: sub, keys: [[0, P({})], [.3, P({})], [.54, P(anti), 'io'], [1.14, P(main), 'over'], [1.95, P(main)], [2.45, P({}), 'io'], [2.6, P({})]], extra: extra }; }
+var GESTURES = [
+  G('Apontar', 'confiante, a mostrar', { F: [-30, -70], lean: 2, head: 2 }, { F: [-222, -236], pointF: 1, lean: -4, head: -5, px: -3, smile: .7, brow: -.2, browY: -3, N: [70, -40] }),
+  G('Encolher os ombros', 'não sei, em dúvida', { F: [-58, -20], N: [60, -20], bob: 5 }, { F: [-150, -168], N: [152, -168], rotF: -70, rotN: 70, bob: -9, head: 7, brow: .7, browY: -7, smile: -.3 }),
+  G('Mão na nuca', 'nervoso, apanhado', { N: [84, -60], head: -2 }, { N: [80, -338], rotN: 150, head: 8, lean: 2, brow: 1, browY: -4, smile: -.6, py: 4, px: 2 }, function (t, p) { if (t > 1.2 && t < 1.9) { var r = Math.sin((t - 1.2) * 13) * 4 * Math.min(1, (t - 1.2) * 5, (1.9 - t) * 5); p.N = [p.N[0] + r, p.N[1] + r * .4]; } }),
+  G('Cruzar os braços', 'fechado, cético', { F: [-90, -50], N: [92, -50], lean: -2 }, { F: [28, -116], N: [-30, -100], rotF: 80, rotN: -80, lean: 4, head: -3, brow: -.9, browY: 4, smile: -.4, lid: .3 }),
+  G('Inclinar-se para ouvir', 'atento, a escutar', { lean: 3, N: [70, -50] }, { lean: -11, head: -6, N: [-44, -226], rotN: -160, brow: .2, browY: -4, smile: .1, px: -3 }, function (t, p) { if (t > 1.15 && t < 1.95) p.head += Math.sin((t - 1.15) * Math.PI * 2 / .4) * 3.5; }),
+  G('Revelação', 'conseguimos!', { F: [-50, -10], N: [52, -10], bob: 12, sq: .05 }, { F: [-172, -306], N: [174, -306], rotF: -20, rotN: 20, bob: -16, sq: -.03, head: 3, brow: .5, browY: -9, smile: 1 })
+];
+var GDUR = 2.6;
+function poseAt(g, t) {
+  var k = g.keys, i = 1; while (i < k.length - 1 && t > k[i][0]) i++;
+  var a = k[i - 1], b = k[i], u = cl((t - a[0]) / (b[0] - a[0])), e = EASE[b[2] || 'io'](u), r = {};
+  for (var c in REST) r[c] = (c == 'F' || c == 'N') ? lerpHand(c, a[1][c], b[1][c], e) : a[1][c] + (b[1][c] - a[1][c]) * e;
+  var es = EASE.io(u), ka = k[i - 1 == 2 ? 1 : i - 1][1], kb = k[i == 2 ? 1 : i][1]; r.sF = side('F', ka.F) + (side('F', kb.F) - side('F', ka.F)) * es; r.sN = side('N', ka.N) + (side('N', kb.N) - side('N', ka.N)) * es;
+  if (g.extra) g.extra(t, r);
+  return r;
+}
+function cands(w, H) { var s = SH[w], dx = H[0] - s[0], dy = H[1] - s[1], d = Math.max(6, Math.min(L1 + L2 - 1, Math.hypot(dx, dy))), k = d / Math.max(1e-6, Math.hypot(dx, dy)); dx *= k; dy *= k;
+  var h = Math.sqrt(Math.max(0, L1 * L1 - d * d / 4)); return { mx: s[0] + dx / 2, my: s[1] + dy / 2, nx: -dy / d, ny: dx / d, h: h, H: [s[0] + dx, s[1] + dy] }; }
+function side(w, H) { var c = cands(w, H), outw = w == 'N' ? 1 : -1; function sc(g) { return (c.my + g * c.ny * c.h) + .8 * outw * (c.mx + g * c.nx * c.h); } return sc(1) >= sc(-1) ? 1 : -1; }
+function ik(w, H, sg) { var c = cands(w, H); return { E: [c.mx + c.nx * c.h * sg, c.my + c.ny * c.h * sg], H: c.H, clamped: Math.hypot(H[0] - c.H[0], H[1] - c.H[1]) > .5 }; }
+function ikOLD(w, H) {
+  var s = SH[w], dx = H[0] - s[0], dy = H[1] - s[1], d = Math.hypot(dx, dy), clamped = d > L1 + L2 - 1;
+  if (clamped) { var f = (L1 + L2 - 1) / d; dx *= f; dy *= f; d = L1 + L2 - 1; H = [s[0] + dx, s[1] + dy]; }
+  if (d < 6) { d = 6; dx = 6; dy = 0; }
+  var m = d / 2, h = Math.sqrt(Math.max(0, L1 * L1 - m * m)), mx = s[0] + dx / 2, my = s[1] + dy / 2, nx = -dy / d, ny = dx / d;
+  var c1 = [mx + nx * h, my + ny * h], c2 = [mx - nx * h, my - ny * h], outw = w == 'N' ? 1 : -1;
+  function score(c) { return c[1] + .8 * outw * c[0]; } // elbows prefer low and away from the body
+  var E = score(c1) >= score(c2) ? c1 : c2;
+  return { E: E, H: H, clamped: clamped };
+}
+var LAST = {};
+function draw(g, t) {
+  // follow-through: the head trails the body, the hands trail the arm
+  var p = poseAt(g, t), ph = poseAt(g, Math.max(0, t - .07)), pr = poseAt(g, Math.max(0, t - .05));
+  $('fig').setAttribute('transform', `translate(540,1300) scale(1.9)`);
+  $('body').setAttribute('transform', `translate(0,${298 + p.bob}) scale(${1 + p.sq},${1 - p.sq}) translate(0,-298)`);
+  $('shd').setAttribute('rx', 100 + p.bob * 1.2);
+  $('up').setAttribute('transform', `rotate(${p.lean})`);
+  $('hd').setAttribute('transform', `rotate(${ph.head},0,-215)`);
+  ['F', 'N'].forEach(function (w) {
+    var r = ik(w, p[w], w == 'F' ? p.sF : p.sN), s = SH[w], E = r.E, H = r.H;
+    $('a' + w).setAttribute('d', `M${s[0]},${s[1]} L${E[0]},${E[1]} L${H[0]},${H[1]}`);
+    var fl = Math.max(1, Math.hypot(H[0] - E[0], H[1] - E[1])), ux = (H[0] - E[0]) / fl, uy = (H[1] - E[1]) / fl;
+    $('c' + w).setAttribute('d', `M${H[0] - ux * 30},${H[1] - uy * 30} L${H[0] - ux * 16},${H[1] - uy * 16}`);
+    var ang = Math.atan2(uy, ux) * 180 / Math.PI + 90;
+    $('h' + w).setAttribute('transform', `translate(${H[0]},${H[1]}) rotate(${ang + (w == 'F' ? pr.rotF : pr.rotN) * 0})`);
+    $('ix' + w).setAttribute('opacity', w == 'F' ? cl(p.pointF * 1.4) : 0);
+    LAST[w] = { E: E, H: H, clamped: r.clamped };
+  });
+  EYES.forEach(function (e, i) {
+    var lid = cl(Math.max(p.lid, blink(t))), h = 30 * lid, inner = i == 0 ? 1 : -1, by = e[1] - 26 + p.browY;
+    $('pu' + i).setAttribute('cx', e[0] - 3 + p.px); $('pu' + i).setAttribute('cy', e[1] + 1 + p.py);
+    $('lid' + i).setAttribute('height', h); $('ll' + i).setAttribute('d', lid > .12 ? `M${e[0] - 13},${e[1] - 16 + h} L${e[0] + 13},${e[1] - 16 + h}` : '');
+    $('b' + i).setAttribute('d', `M${e[0] - 13},${by + inner * p.brow * 6} L${e[0] + 13},${by - inner * p.brow * 6}`);
+  });
+  var sm = p.smile * 10; $('mo').setAttribute('d', `M-34,${-242 - sm * .3} Q-16,${-242 + sm} 2,${-242 - sm * .3}`);
+}
+function blink(t) { var d = Math.abs(t - 1.45); return d < .11 ? 1 - d / .11 : 0; }
+window.seek = function (T) {
+  var gi = Math.min(GESTURES.length - 1, Math.floor(T / GDUR)), g = GESTURES[gi], t = T - gi * GDUR;
+  $('labt').textContent = (gi + 1) + ' · ' + g.name; $('sub').textContent = g.sub;
+  draw(g, t);
+  return { gi: gi, F: LAST.F, N: LAST.N };
+};
+window.TOTAL = GESTURES.length * GDUR; window.NAMES = GESTURES.map(function (g) { return g.name; });
+window.seek(0);
+</script></body></html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:900;src:url(../node_modules/@fontsource/fraunces/files/fraunces-latin-900-normal.woff2)}
+@font-face{font-family:Fraunces;font-weight:600;src:url(../node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Grotesk;font-weight:700;src:url(../node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}
+#stage{width:1080px;height:1920px;position:relative;overflow:hidden}
+svg{position:absolute;left:0;top:0}
+.cap{position:absolute;left:72px;right:72px;top:104px}
+</style></head><body><div id="stage"></div>
+<script>
+var s = (location.search.match(/s=(\w)/) || [0, 'd'])[1];
+var uid = 0;
+
+// S: style. stroke (ink outline), sw, shade mode, layer filter id
+function person(S, o) {
+  var id = 'p' + (++uid), k = o.skin, ks = o.skinShade, ink = S.ink;
+  var st = S.stroke ? ` stroke="${S.stroke}" stroke-width="${S.sw}" stroke-linejoin="round"` : '';
+  var F = S.layer ? ` filter="url(#${S.layer})"` : '';
+  var head = 'M-78,-20 C-78,-96 -46,-120 0,-120 C46,-120 78,-96 78,-20 C78,32 62,72 36,97 C18,112 -18,112 -36,97 C-62,72 -78,32 -78,-20Z';
+  var g = `<g transform="translate(${o.x},${o.y}) scale(${o.sc || 1})">`;
+  g += `<defs><clipPath id="${id}h"><path d="${head}"/></clipPath><clipPath id="${id}b"><path d="${o.bodyPath || bodyP}"/></clipPath></defs>`;
+  // hair behind
+  if (o.hairBack) g += `<path d="${o.hairBack}" fill="${o.hair}"${st}${F}/>`;
+  // body
+  g += `<g${F}><path d="${bodyP}" fill="${o.top}"${st}/>`;
+  g += `<g clip-path="url(#${id}b)">`;
+  if (o.kind == 'blazer') {
+    g += `<path d="M-46,146 L0,250 L46,146Z" fill="${o.shirt}"/>`;
+    g += `<path d="M-46,146 L-8,262 L-92,196Z M46,146 L8,262 L92,196Z" fill="${o.topShade}"${st}/>`;
+    if (o.tie) g += `<path d="M-10,170 L10,170 L16,250 L0,270 L-16,250Z" fill="${o.tie}"/>`;
+  } else if (o.kind == 'knit') {
+    g += `<path d="M-52,150 Q0,196 52,150 L52,140 L-52,140Z" fill="${o.topShade}"/>`;
+  } else if (o.kind == 'shirt') {
+    g += `<path d="M-46,146 L0,214 L46,146Z" fill="${k}"/><path d="M-46,146 L-4,214 L-60,206Z M46,146 L4,214 L60,206Z" fill="${o.topShade}"${st}/>`;
+  }
+  if (S.shade != 'none') g += `<path d="M30,140 C60,220 60,300 40,360 L220,360 L220,140Z" fill="${S.shade == 'dots' ? 'url(#dots)' : '#000'}" opacity="${S.shade == 'dots' ? .55 : .12}"/>`;
+  g += `</g></g>`;
+  // neck
+  g += `<path d="M-32,70 L-34,150 Q0,178 34,150 L32,70Z" fill="${k}"${st}/>`;
+  g += `<path d="M-32,92 Q0,128 32,92 L32,74 L-32,74Z" fill="${ks}"/>`;
+  // ears
+  g += `<ellipse cx="-80" cy="6" rx="12" ry="22" fill="${k}"${st}/><ellipse cx="80" cy="6" rx="12" ry="22" fill="${ks}"${st}/>`;
+  // head
+  g += `<g${F}><path d="${head}" fill="${k}"${st}/></g>`;
+  g += `<g clip-path="url(#${id}h)">`;
+  if (S.shade != 'none') g += `<path d="M22,-124 C46,-40 14,24 36,116 L96,116 L96,-124Z" fill="${S.shade == 'dots' ? 'url(#dots)' : ks}" opacity="${S.shade == 'dots' ? .6 : 1}"/>`;
+  if (o.beard) g += `<path d="M-80,6 C-74,62 -52,108 0,116 C52,108 74,62 80,6 C66,34 44,40 26,40 Q0,30 -26,40 C-44,40 -66,34 -80,6Z" fill="${o.hair}"/>`;
+  g += `</g>`;
+  // hair front
+  if (o.hairFront) g += `<path d="${o.hairFront}" fill="${o.hair}"${st}${F}/>`;
+  // brows
+  var by = o.mood == 'worried' ? [-30, -40] : o.mood == 'bored' ? [-26, -26] : [-30, -30];
+  g += `<path d="M-56,${by[0]} Q-36,${by[1] - 9} -16,${by[1]}" fill="none" stroke="${o.brow || o.hair}" stroke-width="9" stroke-linecap="round"/>`;
+  g += `<path d="M56,${by[0]} Q36,${by[1] - 9} 16,${by[1]}" fill="none" stroke="${o.brow || o.hair}" stroke-width="9" stroke-linecap="round"/>`;
+  // eyes
+  [-35, 35].forEach(function (ex) {
+    if (o.mood == 'bored') {
+      g += `<path d="M${ex - 17},2 Q${ex},16 ${ex + 17},2Z" fill="#fff"/><circle cx="${ex + (o.look || 0)}" cy="5" r="7" fill="${ink}"/>`;
+      g += `<path d="M${ex - 19},1 L${ex + 19},1" stroke="${ink}" stroke-width="6" stroke-linecap="round"/>`;
+    } else if (o.mood == 'closed') {
+      g += `<path d="M${ex - 16},2 Q${ex},12 ${ex + 16},2" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round"/>`;
+    } else {
+      g += `<path d="M${ex - 18},2 Q${ex},-16 ${ex + 18},2 Q${ex},16 ${ex - 18},2Z" fill="#fff"/><circle cx="${ex + (o.look || 0)}" cy="1" r="8" fill="${ink}"/>`;
+      g += `<path d="M${ex - 19},1 Q${ex},-18 ${ex + 19},1" fill="none" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>`;
+    }
+  });
+  // nose
+  g += `<path d="M6,-6 C4,16 -4,30 -13,38 Q-4,47 9,41" fill="none" stroke="${o.line || ks}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // mouth
+  if (o.mouth == 'yawn') g += `<ellipse cx="0" cy="70" rx="15" ry="19" fill="${ink}"/><path d="M-9,80 Q0,74 9,80 Q0,90 -9,80Z" fill="#C4574B"/>`;
+  else if (o.mouth == 'tense') g += `<path d="M-22,70 Q-6,62 4,68 T24,66" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round"/>`;
+  else g += `<path d="M-20,68 Q0,72 20,66" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round"/><path d="M-9,81 H9" stroke="${o.line || ks}" stroke-width="5" stroke-linecap="round"/>`;
+  if (o.lips) g += `<path d="M-20,66 Q-8,58 0,63 Q8,58 20,66 Q0,82 -20,66Z" fill="${o.lips}"/><path d="M-20,66 Q0,70 20,66" fill="none" stroke="${ink}" stroke-width="3" opacity=".6"/>`;
+  // glasses
+  if (o.glasses) g += `<g fill="none" stroke="${ink}" stroke-width="6"><rect x="-62" y="-18" width="50" height="38" rx="14"/><rect x="12" y="-18" width="50" height="38" rx="14"/><path d="M-12,-2 Q0,-8 12,-2 M-62,-6 L-78,-12 M62,-6 L78,-12"/></g>`;
+  if (o.extra) g += o.extra;
+  return g + '</g>';
+}
+var bodyP = 'M-210,360 C-210,220 -140,176 -46,146 Q0,170 46,146 C140,176 210,220 210,360Z';
+
+var HAIR = {
+  sidePart: { f: 'M-84,-26 C-96,-112 -44,-146 8,-142 C62,-140 96,-104 84,-26 C74,-62 56,-86 22,-92 C-10,-96 -30,-84 -52,-84 C-64,-70 -76,-52 -84,-26Z' },
+  bob: { b: 'M-104,-10 C-112,-128 -52,-156 0,-156 C52,-156 112,-128 104,-10 L108,96 C92,112 72,108 66,84 L-66,84 C-72,108 -92,112 -108,96Z', f: 'M-82,-30 C-76,-112 64,-122 82,-34 C50,-62 14,-78 -22,-70 C-46,-64 -66,-50 -82,-30Z' },
+  bald: { f: 'M-80,-24 C-86,-50 -82,-76 -70,-92 C-74,-66 -74,-44 -76,-24Z M80,-24 C86,-50 82,-76 70,-92 C74,-66 74,-44 76,-24Z' },
+  curls: { b: 'M-70,-150 a46,46 0 1 1 60,-26 a46,46 0 1 1 78,10 a44,44 0 1 1 44,62 a44,44 0 1 1 6,74 a40,40 0 1 1 -30,60 L-88,56 a40,40 0 1 1 -34,-64 a44,44 0 1 1 0,-74 a46,46 0 1 1 52,-98Z', f: 'M-80,-34 C-84,-96 -40,-126 0,-124 C44,-126 84,-96 80,-34 C64,-70 34,-90 0,-88 C-34,-90 -64,-70 -80,-34Z' },
+  swept: { f: 'M-84,-22 C-92,-104 -52,-144 0,-146 C56,-146 96,-106 84,-22 C80,-60 62,-88 30,-98 C-6,-106 -44,-98 -64,-74 C-74,-60 -80,-44 -84,-22Z' }
+};
+
+function scene(S) {
+  var P = S.pal, st = S.stroke ? ` stroke="${S.stroke}" stroke-width="${S.sw}" stroke-linejoin="round"` : '', F = S.layer ? ` filter="url(#${S.layer})"` : '';
+  var svg = `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .1  0 0 0 ${S.grain} 0"/></filter>
+    <filter id="lay" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="5" dy="12" stdDeviation="9" flood-color="${P.shadow}" flood-opacity=".38"/></filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="${P.shadow}" flood-opacity=".18"/></filter>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="3" cy="3" r="2.3" fill="${S.ink}"/></pattern>
+  </defs>`;
+  svg += S.backdrop;
+  // screen
+  svg += `<g${F || ' filter="url(#soft)"'}><rect x="70" y="640" width="560" height="380" rx="${S.r}" fill="${P.frame}"${st}/><rect x="96" y="666" width="508" height="328" rx="${S.r / 2}" fill="${P.paper}"${st}/></g>
+    <rect x="130" y="706" width="230" height="24" rx="${S.r / 3}" fill="${P.frame}"/><rect x="130" y="748" width="150" height="14" rx="7" fill="${P.frame}" opacity=".3"/>
+    <rect x="140" y="890" width="56" height="70" fill="${P.b}"${st}/><rect x="222" y="852" width="56" height="108" fill="${P.b}"${st}/><rect x="304" y="812" width="56" height="148" fill="${P.a}"${st}/>
+    <path d="M410,940 L540,792 M494,790 H542 V838" fill="none" stroke="${P.a}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // timer
+  svg += `<g${F || ' filter="url(#soft)"'}><rect x="760" y="566" width="250" height="100" rx="${Math.min(50, S.r * 3)}" fill="${P.frame}"${st}/></g><circle cx="812" cy="616" r="14" fill="${P.a}"/><text x="842" y="635" font-family="${S.numFont}" font-weight="700" font-size="54" fill="${P.paper}">02:00</text>`;
+  // presenter: arm then figure
+  svg += `<g${F}><path d="M690,1130 L600,930" fill="none" stroke="${S.stroke || P.pTop}" stroke-width="${S.stroke ? 74 : 62}" stroke-linecap="round"/>${S.stroke ? `<path d="M690,1130 L600,930" fill="none" stroke="${P.pTop}" stroke-width="60" stroke-linecap="round"/>` : ''}
+    <path d="M572,930 q-6,-44 22,-52 q30,-6 38,30 q4,26 -14,40 q-28,10 -46,-18Z" fill="${P.skin1}"${st}/><rect x="588" y="820" width="16" height="70" rx="8" fill="${P.frame}" transform="rotate(-14 596 855)"/></g>`;
+  svg += person(S, { x: 790, y: 960, sc: 1.12, skin: P.skin1, skinShade: P.skin1s, hair: P.hair1, hairFront: HAIR.sidePart.f, top: P.pTop, topShade: P.pTopS, shirt: P.paper, kind: 'blazer', mood: 'worried', mouth: 'tense', look: -5,
+    extra: `<path d="M96,-78 q17,26 0,44 q-17,-18 0,-44Z" fill="${P.sweat}"${st}/>` });
+  // table band
+  svg += `<rect x="0" y="1360" width="1080" height="560" fill="${P.floor}"/>`;
+  // audience
+  svg += person(S, { x: 200, y: 1590, skin: P.skin2, skinShade: P.skin2s, hair: P.hair2, hairBack: HAIR.bob.b, hairFront: HAIR.bob.f, top: P.c, topShade: P.cS, kind: 'knit', mood: 'bored', glasses: true, lips: P.lips, look: 5 });
+  svg += person(S, { x: 540, y: 1570, skin: P.skin3, skinShade: P.skin3s, hair: P.hair3, hairFront: HAIR.bald.f, beard: true, top: P.frame, topShade: P.frameS, shirt: P.paper, kind: 'blazer', tie: P.a, mood: 'closed', mouth: 'yawn', brow: P.hair3 });
+  svg += person(S, { x: 880, y: 1590, skin: P.skin4, skinShade: P.skin4s, hair: P.hair4, hairBack: HAIR.curls.b, hairFront: HAIR.curls.f, top: P.b, topShade: P.bS, kind: 'shirt', mood: 'bored', lips: P.lips2, look: -6,
+    extra: `<g transform="translate(-150,180) rotate(-10)"><rect x="-34" y="-60" width="68" height="124" rx="12" fill="${P.frame}"${st}/><rect x="-26" y="-50" width="52" height="96" rx="6" fill="${P.sweat}"/></g>` });
+  svg += `<rect width="1080" height="1920" filter="url(#grain)"/></svg>`;
+  document.getElementById('stage').style.background = P.bg;
+  document.getElementById('stage').innerHTML = svg + `<div class="cap" style="${S.cap}">Dois minutos depois, tinha <span style="${S.capHi}">perdido a sala.</span></div>`;
+}
+
+var skins = { skin1: '#EBC1A0', skin1s: '#D9A482', skin2: '#F0CDB2', skin2s: '#DDB093', skin3: '#C98F63', skin3s: '#AD7449', skin4: '#8E5A3C', skin4s: '#74442B', sweat: '#9CCBEA', lips: '#B5544A', lips2: '#7A2E2A' };
+function pal(o) { for (var k in skins) if (!(k in o)) o[k] = skins[k]; return o; }
+
+var STYLES = {
+  // D: editorial flat. Muted, no outline, single cast shadow on faces
+  d: { ink: '#1E2738', stroke: null, sw: 0, shade: 'flat', layer: null, grain: .09, r: 22, numFont: 'Inter',
+    pal: pal({ bg: '#F1E8DA', floor: '#E2D2BA', frame: '#22304A', frameS: '#18233A', paper: '#FBF6EE', a: '#D9654B', b: '#E3B55A', bS: '#C99B3F', c: '#4E8C7F', cS: '#3B7266', pTop: '#D9654B', pTopS: '#BC4F37', hair1: '#3A2A22', hair2: '#7A4A2A', hair3: '#4A4038', hair4: '#1F1A1A', shadow: '#5b3a1e' }),
+    backdrop: '<circle cx="860" cy="820" r="500" fill="#E9DCC6"/>',
+    cap: 'font:900 100px/1.03 Fraunces;color:#22304A;letter-spacing:-.02em', capHi: 'color:#D9654B' },
+  // E: layered paper. Each shape casts a shadow, deeper palette, dusk background
+  e: { ink: '#1B2233', stroke: null, sw: 0, shade: 'flat', layer: 'lay', grain: .14, r: 10, numFont: 'Grotesk',
+    pal: pal({ bg: '#2F4858', floor: '#223642', frame: '#12202B', frameS: '#0A151D', paper: '#F6EFE2', a: '#F26B4E', b: '#F2C14E', bS: '#D6A535', c: '#7FB7A3', cS: '#629A87', pTop: '#F26B4E', pTopS: '#D2533A', hair1: '#2A1E19', hair2: '#B4532A', hair3: '#D8D2C8', hair4: '#17110F', shadow: '#061018' }),
+    backdrop: '<path d="M0,560 C260,470 520,620 1080,500 V1404 H0Z" fill="#3B5A6C" filter="url(#lay)"/><path d="M0,1040 C300,960 700,1100 1080,1000 V1404 H0Z" fill="#345060" filter="url(#lay)"/>',
+    cap: 'font:700 96px/1.04 Grotesk;color:#F6EFE2;letter-spacing:-.03em', capHi: 'color:#F2C14E' },
+  // F: ink and colour. Black contour, limited print palette, halftone shadows
+  f: { ink: '#16161A', stroke: '#16161A', sw: 6, shade: 'dots', layer: null, grain: .07, r: 4, numFont: 'Grotesk',
+    pal: pal({ bg: '#F3EEE4', floor: '#F0B93A', frame: '#16161A', frameS: '#2B2B33', paper: '#FFFDF7', a: '#E4502E', b: '#F0B93A', bS: '#D39F25', c: '#2F6FDB', cS: '#2358B5', pTop: '#2F6FDB', pTopS: '#2358B5', hair1: '#16161A', hair2: '#9A3F1E', hair3: '#16161A', hair4: '#16161A', shadow: '#000', skin1: '#F5D3B8', skin1s: '#E2B596', skin2: '#F7DCC6', skin2s: '#E2B596', skin3: '#D9A070', skin3s: '#B97F52', skin4: '#9A6241', skin4s: '#7B4A2E' }),
+    backdrop: '<rect x="0" y="540" width="1080" height="820" fill="#DCE7F7"/><rect x="0" y="540" width="1080" height="820" fill="url(#dots)" opacity=".06"/>',
+    cap: 'font:900 98px/1.04 Fraunces;color:#16161A;letter-spacing:-.02em', capHi: 'background:#F0B93A;padding:4px 12px 0;display:inline-block;margin-top:10px;line-height:1.08' }
+};
+scene(STYLES[s]);
+</script></body></html>

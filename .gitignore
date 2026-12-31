@@ -1,0 +1,10 @@
+node_modules/
+build/
+out/
+models/
+src/timing.js
+.env
+*.mp4
+*.wav
+*.mp3
+__pycache__/

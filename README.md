@@ -1,0 +1,61 @@
+# Animated stories
+
+Turns existing content (an article, a podcast transcript, a talk) into narrated, animated story shorts for YouTube, Instagram and TikTok, in European Portuguese and English from the same scenes. No generative video: characters and scenes are drawn and animated in code, narration is synthetic, music is generated.
+
+Pilot: "Perdi a sala" / "I lost the room", 8 scenes, about 40 seconds, from Ricardo Luiz's 2017 article on the five stages of storytelling.
+
+**State: pilot.** The engine (rig, gestures, timing, captions, voice, music, render, checks) is reusable. The eight scenes of the pilot are still hand-coded in `src/short.html`. Making scenes data is phase 1 of [docs/PLAN.md](docs/PLAN.md).
+
+## Layout
+
+| Path | What |
+|---|---|
+| `src/short.html` | The pilot short: scenes, rig, timeline. Exposes `window.seek(t)` |
+| `src/gestures.html` | Demo reel of the six base gestures |
+| `src/render.js` | Frame capture, stills, motion check |
+| `src/gestures.js` | Same for the gesture reel |
+| `src/voice.py` | Narration per line, measured line lengths, timing file |
+| `src/audio.py` | Music generator, narration mix, ducking |
+| `scripts/build.sh` | One command per language |
+| `content/<slug>/` | Script and timing for one piece of content |
+| `docs/` | Plan, flow, motion, voices, music, scene format, decisions |
+| `skills/` | Copies of the Claude skills that describe this method |
+| `experiments/` | Rejected style rounds, kept for reference |
+
+## Setup
+
+Needs Node 20 or later, Python 3.11 or later, ffmpeg.
+
+```
+npm install
+npx playwright install chromium
+pip install -r requirements.txt
+```
+
+For the English voice, download `kokoro-v1.0.onnx` and `voices-v1.0.bin` (kokoro-onnx releases, tag `model-files-v1.0`) into `models/`.
+
+## Build
+
+```
+scripts/build.sh content/perdi-a-sala pt duarte "Perdi a sala PT v4"
+scripts/build.sh content/perdi-a-sala en fable  "I lost the room EN v4"
+```
+
+Each run generates narration, measures every line, renders the scenes to those lengths, runs the motion check, builds the music and writes `out/<name>.mp4`. A 40 second short took about 4 minutes per language on two cores.
+
+Useful pieces on their own:
+
+```
+node src/render.js stills 1.65 6.9 13.8      # frames at given seconds into build/
+node src/render.js check                     # hand speed, elbow jumps, reach, per arm
+node src/gestures.js video out/gestures.mp4  # the gesture reel
+```
+
+## Before publishing anything
+
+- Narration uses an unofficial route to the Microsoft voices. Switch to Azure Speech first. See [docs/VOICES.md](docs/VOICES.md).
+- Music is a generated placeholder. See [docs/MUSIC.md](docs/MUSIC.md).
+
+## Credits
+
+Story and source article: Ricardo Luiz. Fonts: Fraunces and Inter (SIL Open Font License). English voice: Kokoro (Apache 2.0).

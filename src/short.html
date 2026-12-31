@@ -1,0 +1,233 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:900;src:url(../node_modules/@fontsource/fraunces/files/fraunces-latin-900-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}
+#stage{width:1080px;height:1920px;position:relative;overflow:hidden;background:#F1E8DA}
+svg{position:absolute;left:0;top:0}
+#cap{position:absolute;left:72px;right:72px;top:150px;font:900 76px/1.06 Fraunces;color:#22304A;letter-spacing:-.02em}
+#cap b{color:#D9654B;font-weight:900}
+#end{position:absolute;left:80px;right:80px;top:330px;font:900 92px/1.08 Fraunces;color:#FBF6EE;letter-spacing:-.02em}
+#end b{color:#E3B55A;font-weight:900;display:block;margin-top:34px}
+</style></head><body><div id="stage"></div>
+<script src="timing.js"></script>
+<script>
+var LANG = window.TIMING.lang, D = window.TIMING.durs, PRE = .35, POST = .45, TAIL = 1.4;
+var S = [], acc = 0; D.forEach(function (d) { S.push(acc + PRE); acc += PRE + d + POST; }); var TOTAL = acc + TAIL;
+function T(i, f) { return S[i - 1] + D[i - 1] * f; } function W(i) { return i > D.length ? acc : S[i - 1] - PRE; }
+var TXT = {
+  pt: [['Dois minutos depois de começar uma apresentação a um cliente,', 'percebi que tinha <b>perdido a sala.</b>'], ['Estava a resolver um problema', '<b>que eles não tinham.</b>'], ['Então fiz aquilo que quem apresenta nunca faz.', '<b>Parei.</b>'], ['E perguntei:', '<b>o que é que esperavam ver hoje?</b>'], ['Eles falaram.', 'Eu <b>ouvi.</b>', 'Saímos de lá com <b>dois dias</b> para recomeçar.'], ['Dois dias depois voltámos com maquetes', 'que respondiam a cada problema que tinham apontado,', '<b>um a um.</b>'], ['<b>O gelo quebrou.</b>', 'Porque já não era a minha ideia.', 'Era <b>a solução deles.</b>'], ['Uma boa história não começa quando falas.', 'Começa quando ouves.']],
+  en: [['Two minutes into a client pitch,', 'I knew I had <b>lost the room.</b>'], ['I was solving a problem', '<b>they did not have.</b>'], ['So I did the one thing presenters never do.', '<b>I stopped.</b>'], ['And I asked:', '<b>what did you expect to see today?</b>'], ['They talked.', 'I <b>listened.</b>', 'We left with <b>two days</b> to start over.'], ['Two days later we came back with mockups', 'that answered every problem they had named,', '<b>one by one.</b>'], ['<b>The ice broke.</b>', 'Because it was no longer my idea.', 'It was <b>their solution.</b>'], ['A great story does not start when you speak.', 'It starts when you listen.']]
+}[LANG];
+var CHIP = { pt: ['2 dias', '2 dias depois'], en: ['2 days', '2 days later'] }[LANG];
+
+var INK = '#1B2030', PAPER = '#FBF6EE', NAVY = '#22304A', CORAL = '#D9654B', MUST = '#E3B55A', TEAL = '#3F7F74';
+var HEAD = 'M-62,-340 Q-62,-372 -30,-372 L30,-372 Q62,-372 62,-340 L62,-252 Q62,-205 18,-205 L-18,-205 Q-62,-205 -62,-252Z';
+var TORSO = 'M-60,-222 Q0,-236 60,-222 C64,-130 54,-44 46,6 L-46,6 C-54,-44 -64,-130 -60,-222Z';
+var EYES = [[-36, -300], [8, -300]], L1 = 96, L2 = 96, SH = { F: [-48, -198], N: [50, -198] };
+var HAIRS = {
+  wavy: 'M68,-286 C80,-372 52,-406 2,-406 C-44,-406 -84,-396 -100,-360 C-80,-368 -66,-360 -62,-342 C-36,-364 22,-366 46,-344 C52,-326 52,-306 54,-286Z',
+  bobBack: 'M-60,-340 C-64,-404 70,-414 82,-330 L92,-190 L30,-190 L30,-340Z',
+  bobFront: 'M-66,-330 C-74,-400 -20,-412 12,-410 C62,-408 86,-372 84,-300 L60,-300 C58,-330 44,-352 20,-356 C-14,-362 -46,-352 -66,-330Z',
+  bald: 'M62,-334 C78,-322 78,-290 66,-272 L50,-276 L50,-334Z',
+  curls: [[-58, -362, 28], [-22, -384, 32], [22, -386, 32], [58, -366, 30], [78, -330, 28], [80, -292, 24], [-76, -338, 20]]
+};
+function fig(id, o) {
+  var k = o.skin, ks = o.skinS;
+  function armEl(w) {
+    return `<path id="${id}a${w}" fill="none" stroke="${o.top}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 2px 0 ${o.topS})"/><path id="${id}c${w}" fill="none" stroke="${PAPER}" stroke-width="30"/>
+    <g id="${id}h${w}">${w == 'F' ? `<path id="${id}ptr" d="M0,-10 L0,-150" stroke="${NAVY}" stroke-width="9" stroke-linecap="round"/><g id="${id}pad"><rect x="-44" y="-74" width="64" height="84" rx="6" fill="${PAPER}" stroke="${NAVY}" stroke-width="5"/><path d="M-32,-52 h40 M-32,-36 h40 M-32,-20 h26" stroke="${NAVY}" stroke-width="4" opacity=".5"/></g><rect id="${id}ix" x="-6" y="-46" width="12" height="34" rx="6" fill="${k}"/>` : `<g id="${id}ph"><rect x="-22" y="-62" width="44" height="78" rx="8" fill="${INK}"/><rect x="-17" y="-56" width="34" height="62" rx="4" fill="#8FC4EA"/></g>`}
+    <circle r="17" fill="${k}" stroke="${ks}" stroke-width="2.5"/><ellipse cx="-15" cy="-6" rx="7" ry="11" fill="${k}" transform="rotate(-30 -15 -6)"/></g>`;
+  }
+  var g = `<g id="${id}"><defs><clipPath id="${id}cp"><path d="${HEAD}"/></clipPath></defs>${o.legs ? `<ellipse id="${id}shd" cx="-6" cy="298" rx="100" ry="13" fill="#000" opacity=".13"/>` : ''}<g id="${id}body">`;
+  if (o.legs) g += `<path d="M-42,-8 L-2,-8 L-20,282 L-40,282Z M2,-8 L42,-8 L34,282 L14,282Z" fill="${o.legs}"/><path d="M-44,280 q-34,2 -40,18 L-16,298 L-16,280Z M10,280 q-34,2 -40,18 L38,298 L38,280Z" fill="#5A3A28"/>`;
+  g += `<g id="${id}up"><path d="${TORSO}" fill="${o.top}"/>`;
+  g += o.kind == 'blazer' ? `<path d="M-34,-226 L-10,-120 L16,-226Z" fill="${PAPER}"/><path d="M-13,-196 L-5,-196 L-3,-138 L-9,-126 L-15,-138Z" fill="${CORAL}"/><path d="M-34,-226 L-10,-120 L-44,-170Z M16,-226 L-10,-120 L30,-168Z" fill="${o.topS}"/>` : `<path d="M-44,-224 Q-8,-196 30,-226 L30,-232 L-44,-230Z" fill="${o.topS}"/>`;
+  g += armEl('F') + `<g id="${id}hd">${o.hairBack ? `<path d="${o.hairBack}" fill="${o.hair}"/>` : ''}<ellipse cx="64" cy="-286" rx="10" ry="17" fill="${ks}"/><path d="${HEAD}" fill="${k}"/>`;
+  if (o.beard) g += `<g clip-path="url(#${id}cp)"><path d="M-70,-262 C-40,-250 -30,-262 -14,-258 C4,-262 30,-250 70,-270 L70,-190 L-70,-190Z" fill="${o.hair}"/></g>`;
+  g += Array.isArray(o.hairFront) ? `<g fill="${o.hair}">${o.hairFront.map(function (c) { return `<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`; }).join('')}</g>` : `<path d="${o.hairFront}" fill="${o.hair}"/>`;
+  EYES.forEach(function (e, i) { g += `<ellipse cx="${e[0]}" cy="${e[1]}" rx="12" ry="14" fill="#fff"/><circle id="${id}pu${i}" r="5.5" fill="${INK}"/><rect id="${id}lid${i}" x="${e[0] - 14}" y="${e[1] - 16}" width="28" height="0" fill="${k}"/><path id="${id}ll${i}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><path id="${id}b${i}" stroke="${o.beard ? INK : o.hair}" stroke-width="6" stroke-linecap="round"/>`; });
+  g += `<path d="M-20,-292 L-32,-266 L-18,-262" fill="none" stroke="${ks}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path id="${id}mo" fill="none" stroke="${o.beard ? '#EADDCB' : INK}" stroke-width="5" stroke-linecap="round"/><ellipse id="${id}mo2" cx="-15" cy="-238" rx="11" ry="0" fill="${INK}"/>`;
+  if (o.glasses) g += `<g fill="none" stroke="${INK}" stroke-width="5"><circle cx="-36" cy="-300" r="19"/><circle cx="8" cy="-300" r="19"/><path d="M-17,-302 Q-14,-306 -11,-302 M27,-302 L62,-296"/></g>`;
+  if (o.sweat) g += `<path id="${id}sw" d="M56,-352 q15,22 0,38 q-15,-16 0,-38Z" fill="#8FC4EA" opacity="0"/>`;
+  return g + `</g>` + armEl('N') + `</g></g></g>`;
+}
+var C1 = { skin: '#F2CBA8', skinS: '#DDA982', hair: '#3A2A22', hairFront: HAIRS.wavy, top: TEAL, topS: '#2F665D', legs: NAVY, sweat: 1 };
+var C2 = { skin: '#F6D7BE', skinS: '#E0B596', hair: '#8A4B2A', hairBack: HAIRS.bobBack, hairFront: HAIRS.bobFront, top: CORAL, topS: '#BC4F37', glasses: 1 };
+var C3 = { skin: '#C99264', skinS: '#AB7448', hair: '#55493F', hairFront: HAIRS.bald, beard: 1, top: NAVY, topS: '#18233A', kind: 'blazer' };
+var C4 = { skin: '#93603F', skinS: '#774829', hair: '#1F1A1A', hairFront: HAIRS.curls, top: MUST, topS: '#C99B3F' };
+
+function cloud(x, y) { return `<g fill="#fff"><ellipse cx="${x}" cy="${y}" rx="150" ry="84"/><circle cx="${x - 90}" cy="${y + 30}" r="60"/><circle cx="${x + 96}" cy="${y + 26}" r="64"/><circle cx="${x - 30}" cy="${y - 50}" r="70"/><circle cx="${x + 60}" cy="${y - 44}" r="60"/></g>`; }
+function bubble(id, x, y, w, h, inner, tail) { return `<g id="${id}"><g filter="url(#soft)"><rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="34" fill="#fff"/><path d="M${x + tail - 22},${y + h / 2 - 4} L${x + tail},${y + h / 2 + 46} L${x + tail + 26},${y + h / 2 - 4}Z" fill="#fff"/></g>${inner}</g>`; }
+function squig(x, y, c) { return `<path d="M${x - 46},${y - 22} h92 M${x - 46},${y} h70 M${x - 46},${y + 22} h84" stroke="${c}" stroke-width="10" stroke-linecap="round"/>`; }
+function chip(id, x, y, label) { return `<g id="${id}"><g filter="url(#soft)"><rect x="${x - 190}" y="${y - 52}" width="380" height="104" rx="52" fill="${NAVY}"/></g><rect x="${x - 152}" y="${y - 28}" width="52" height="54" rx="8" fill="${PAPER}"/><rect x="${x - 152}" y="${y - 28}" width="52" height="16" rx="6" fill="${CORAL}"/><text x="${x - 80}" y="${y + 17}" font-family="Inter" font-weight="700" font-size="46" fill="${PAPER}">${label}</text></g>`; }
+var IX = -95, SHARDS = [[440, 700, 530, 700, 520, 900, 440, 860], [440, 860, 520, 900, 530, 1080, 440, 1040], [440, 1040, 530, 1080, 500, 1250, 440, 1240], [500, 1250, 530, 1080, 530, 1400, 470, 1380], [440, 1240, 500, 1250, 470, 1380, 440, 1560], [470, 1380, 530, 1400, 530, 1560, 440, 1560]];
+
+document.getElementById('stage').innerHTML = `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .1  0 0 0 .1 0"/></filter>
+  <filter id="soft" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".14"/></filter>
+  <clipPath id="scr"><rect x="72" y="662" width="456" height="306" rx="8"/></clipPath></defs>
+  <g id="world">
+  <g id="stA"><circle cx="820" cy="800" r="520" fill="#E9DCC6"/><rect x="-60" y="1232" width="1200" height="760" fill="#E4D5BC"/>
+    <g filter="url(#soft)"><rect x="50" y="640" width="500" height="350" rx="16" fill="${NAVY}"/><rect x="72" y="662" width="456" height="306" rx="8" fill="${PAPER}"/></g>
+    <g clip-path="url(#scr)">
+      <g id="chart"><rect x="104" y="696" width="200" height="22" rx="6" fill="${NAVY}"/><rect x="104" y="734" width="130" height="12" rx="6" fill="${NAVY}" opacity=".3"/><rect id="b0" x="112" y="866" width="50" height="66" fill="${MUST}"/><rect id="b1" x="184" y="830" width="50" height="102" fill="${MUST}"/><rect id="b2" x="256" y="792" width="50" height="140" fill="${CORAL}"/><path id="arrow" d="M344,914 L456,786 M414,784 H458 V828" fill="none" stroke="${CORAL}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100"/></g>
+      <g id="sq"><rect x="104" y="696" width="200" height="22" rx="6" fill="${NAVY}"/><g id="sqr"><rect x="225" y="760" width="150" height="150" rx="14" fill="${TEAL}"/><text x="300" y="876" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="120" fill="#fff">A</text><circle cx="380" cy="760" r="30" fill="#3E9B6E" stroke="#fff" stroke-width="6"/><path d="M366,760 l10,11 l19,-22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+      <rect id="dark" x="72" y="662" width="456" height="306" fill="#141C2C" opacity="0"/>
+      <g id="cards">${[0, 1, 2].map(function (i) { var x = 96 + i * 142; return `<g id="card${i}"><g id="cardP${i}"><rect x="${x}" y="712" width="124" height="206" rx="10" fill="#F6D9D2" stroke="${CORAL}" stroke-width="5"/><text x="${x + 62}" y="846" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="96" fill="${CORAL}">!</text></g><g id="cardM${i}"><rect x="${x}" y="712" width="124" height="206" rx="10" fill="#fff" stroke="${NAVY}" stroke-width="5"/><rect x="${x + 14}" y="728" width="96" height="46" rx="5" fill="${[TEAL, MUST, CORAL][i]}"/><path d="M${x + 14},796 h96 M${x + 14},818 h70 M${x + 14},840 h84" stroke="${NAVY}" stroke-width="8" stroke-linecap="round" opacity=".35"/><circle cx="${x + 62}" cy="884" r="22" fill="#3E9B6E"/><path d="M${x + 51},884 l8,9 l15,-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g>`; }).join('')}</g>
+    </g>
+    <g id="timer"><g filter="url(#soft)"><rect x="790" y="470" width="236" height="94" rx="47" fill="${NAVY}"/></g><circle id="dot" cx="838" cy="517" r="13" fill="${CORAL}"/><text id="clock" x="866" y="535" font-family="Inter" font-weight="700" font-size="50" fill="${PAPER}">01:58</text></g>
+    ${chip('chipA', 800, 520, CHIP[1]).replace('font-size="46"', 'font-size="38"')}
+    ${fig('pr', C1)}
+    <g id="think"><g filter="url(#soft)">${cloud(310, 1120)}</g><circle cx="150" cy="1240" r="22" fill="#fff"/><circle cx="120" cy="1290" r="13" fill="#fff"/><circle cx="262" cy="1112" r="64" fill="${CORAL}"/><text x="262" y="1152" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="100" fill="#fff">B</text><text x="372" y="1158" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="120" fill="${NAVY}">?</text></g>
+    ${fig('a1', C2)}${fig('a2', C3)}${fig('a3', C4)}
+    <g filter="url(#soft)"><rect x="-60" y="1756" width="1200" height="320" fill="${NAVY}"/></g><rect x="-60" y="1756" width="1200" height="14" fill="#fff" opacity=".12"/></g>
+  <g id="stB"><circle cx="300" cy="1020" r="520" fill="#E9DCC6"/><rect x="-60" y="1560" width="1200" height="460" fill="#E4D5BC"/>
+    ${fig('p2', C1)}${fig('c1', C2)}${fig('c2', C3)}${fig('c3', C4)}
+    <g filter="url(#soft)"><rect x="440" y="1310" width="720" height="36" rx="8" fill="#18233A"/><rect x="472" y="1346" width="700" height="230" fill="${NAVY}"/></g>
+    ${bubble('q', 290, 668, 190, 170, `<text x="290" y="714" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="130" fill="${CORAL}">?</text>`, -60)}
+    ${bubble('r0', 560, 800, 170, 120, squig(560, 800, CORAL), 0)}${bubble('r1', 765, 720, 170, 120, squig(765, 720, NAVY), 0)}${bubble('r2', 960, 810, 170, 120, squig(960, 810, MUST), 10)}
+    ${chip('chipB', 300, 590, CHIP[0])}
+    <g id="ice" transform="translate(${IX},1560) scale(1,.85) translate(0,-1560)"><g id="iceSolid"><rect x="440" y="700" width="90" height="860" fill="#BFE3F3" opacity=".82"/><rect x="452" y="700" width="14" height="860" fill="#fff" opacity=".5"/></g>
+      <path id="crack" d="M486,700 L470,860 L510,900 L474,1040 L522,1080 L490,1250 L516,1390 L478,1560 M470,860 L440,870 M510,900 L530,880 M474,1040 L440,1060 M490,1250 L530,1230" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" pathLength="100" stroke-dasharray="100"/>
+      ${SHARDS.map(function (s, i) { return `<path id="sh${i}" d="M${s[0]},${s[1]} L${s[2]},${s[3]} L${s[4]},${s[5]} L${s[6]},${s[7]}Z" fill="#BFE3F3" stroke="#fff" stroke-width="4" opacity="0"/>`; }).join('')}</g></g>
+  <g id="stC"><rect x="-60" y="-60" width="1200" height="2040" fill="${NAVY}"/>
+    <path d="M-60,1920 L260,1240 L420,1470 L640,1010 L1140,1920Z" fill="#2E3F5E"/><path d="M-60,1920 L120,1560 L330,1760 L640,1010 L800,1330 L940,1210 L1140,1560 L1140,1920Z" fill="#3A4F74"/>
+    <path d="M640,1010 L584,1130 L620,1112 L650,1150 L680,1108 L712,1138Z" fill="${PAPER}"/><path id="trail" d="M120,1880 C260,1700 330,1640 420,1560 C500,1490 540,1300 632,1030" fill="none" stroke="${MUST}" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 22" />
+    <g id="flag"><path d="M640,1010 V900" stroke="${PAPER}" stroke-width="8" stroke-linecap="round"/><path d="M640,902 L716,928 L640,956Z" fill="${CORAL}"/></g></g>
+  </g><rect id="fade" width="1080" height="1920" fill="#F1E8DA" opacity="0"/><rect width="1080" height="1920" filter="url(#grain)"/></svg><div id="cap"></div><div id="end"></div>`;
+
+// ---------- engine ----------
+function $(i) { return document.getElementById(i); }
+function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+function seg(t, a, b) { return cl((t - a) / (b - a)); }
+var EASE = { io: function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }, out: function (x) { return 1 - Math.pow(1 - x, 3); }, over: function (x) { return x < .7 ? EASE.io(x / .7) * 1.07 : 1.07 - .07 * EASE.io((x - .7) / .3); }, back: function (x) { var c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); } };
+var REST = { F: [-58, -12], N: [60, -12], lean: 0, head: 0, bob: 0, sq: 0, brow: 0, browY: 0, smile: .2, lid: 0, px: 0, py: 0, pointF: 0, open: 0, ptr: 0, pad: 0, ph: 0, sw: 0 };
+function P(o, base) { var r = {}, b = base || REST; for (var k in REST) r[k] = (o && k in o) ? o[k] : b[k]; return r; }
+function toPolar(w, p) { var s = SH[w], dx = p[0] - s[0], dy = p[1] - s[1]; return [Math.atan2(dy, dx), Math.hypot(dx, dy)]; }
+function lerpHand(w, a, b, u) { var A = toPolar(w, a), B = toPolar(w, b), da = B[0] - A[0]; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI; var ang = A[0] + da * u, r = A[1] + (B[1] - A[1]) * u, s = SH[w]; return [s[0] + Math.cos(ang) * r, s[1] + Math.sin(ang) * r]; }
+function cands(w, H) { var s = SH[w], dx = H[0] - s[0], dy = H[1] - s[1], d0 = Math.max(1e-6, Math.hypot(dx, dy)), d = Math.max(6, Math.min(L1 + L2 - 1, d0)), k = d / d0; dx *= k; dy *= k; var h = Math.sqrt(Math.max(0, L1 * L1 - d * d / 4)); return { mx: s[0] + dx / 2, my: s[1] + dy / 2, nx: -dy / d, ny: dx / d, h: h, H: [s[0] + dx, s[1] + dy] }; }
+function side(w, H) { var c = cands(w, H), o = w == 'N' ? 1 : -1; function sc(g) { return (c.my + g * c.ny * c.h) + .8 * o * (c.mx + g * c.nx * c.h); } return sc(1) >= sc(-1) ? 1 : -1; }
+function poseAt(ch, t) {
+  var k = ch.keys, i = 1; while (i < k.length - 1 && t > k[i][0]) i++;
+  var a = k[i - 1], b = k[i], u = cl((t - a[0]) / Math.max(1e-6, b[0] - a[0])), e = EASE[b[2] || 'io'](u), es = EASE.io(u), r = {};
+  for (var c in REST) r[c] = (c == 'F' || c == 'N') ? lerpHand(c, a[1][c], b[1][c], e) : a[1][c] + (b[1][c] - a[1][c]) * e;
+  r.sF = side('F', a[1].F) + (side('F', b[1].F) - side('F', a[1].F)) * es; r.sN = side('N', a[1].N) + (side('N', b[1].N) - side('N', a[1].N)) * es;
+  if (ch.extra) ch.extra(t, r); return r;
+}
+var PROBE = {};
+function drawChar(ch, t) {
+  var id = ch.id, p = poseAt(ch, t), ph = poseAt(ch, t - .07), b = ch.base(t);
+  $(id).setAttribute('transform', `translate(${b.x},${b.y}) scale(${b.sc * b.dir},${b.sc})`);
+  $(id + 'body').setAttribute('transform', `translate(0,${298 + p.bob}) scale(${1 + p.sq},${1 - p.sq}) translate(0,-298)`);
+  $(id + 'up').setAttribute('transform', `rotate(${p.lean})`); $(id + 'hd').setAttribute('transform', `rotate(${ph.head},0,-215)`);
+  PROBE[id] = {};
+  ['F', 'N'].forEach(function (w) {
+    var c = cands(w, p[w]), sg = w == 'F' ? p.sF : p.sN, E = [c.mx + c.nx * c.h * sg, c.my + c.ny * c.h * sg], H = c.H, s = SH[w];
+    $(id + 'a' + w).setAttribute('d', `M${s[0]},${s[1]} L${E[0]},${E[1]} L${H[0]},${H[1]}`);
+    var fl = Math.max(1, Math.hypot(H[0] - E[0], H[1] - E[1])), ux = (H[0] - E[0]) / fl, uy = (H[1] - E[1]) / fl;
+    $(id + 'c' + w).setAttribute('d', `M${H[0] - ux * 30},${H[1] - uy * 30} L${H[0] - ux * 16},${H[1] - uy * 16}`);
+    $(id + 'h' + w).setAttribute('transform', `translate(${H[0]},${H[1]}) rotate(${Math.atan2(uy, ux) * 180 / Math.PI + 90})`);
+    PROBE[id][w] = { E: E, H: H, far: Math.hypot(p[w][0] - H[0], p[w][1] - H[1]) > .5 };
+  });
+  $(id + 'ix').setAttribute('opacity', cl(p.pointF * 1.4)); $(id + 'ptr').setAttribute('opacity', cl(p.ptr)); $(id + 'pad').setAttribute('opacity', cl(p.pad * 1.5)); $(id + 'ph').setAttribute('opacity', cl(p.ph * 1.5));
+  var bl = ch.blink ? ch.blink(t) : 0;
+  EYES.forEach(function (e, i) {
+    var lid = cl(Math.max(p.lid, bl)), h = 30 * lid, inner = i == 0 ? 1 : -1, by = e[1] - 26 + p.browY;
+    $(id + 'pu' + i).setAttribute('cx', e[0] - 3 + p.px); $(id + 'pu' + i).setAttribute('cy', e[1] + 1 + p.py);
+    $(id + 'lid' + i).setAttribute('height', h); $(id + 'll' + i).setAttribute('d', lid > .12 ? `M${e[0] - 13},${e[1] - 16 + h} L${e[0] + 13},${e[1] - 16 + h}` : '');
+    $(id + 'b' + i).setAttribute('d', `M${e[0] - 13},${by + inner * p.brow * 6} L${e[0] + 13},${by - inner * p.brow * 6}`);
+  });
+  var sm = p.smile * 10, op = cl(p.open); $(id + 'mo').setAttribute('d', `M-34,${-242 - sm * .3} Q-16,${-242 + sm} 2,${-242 - sm * .3}`); $(id + 'mo').setAttribute('opacity', 1 - cl(op * 3));
+  $(id + 'mo2').setAttribute('ry', 16 * op); $(id + 'mo2').setAttribute('cy', -238 + 4 * op);
+  var sw = $(id + 'sw'); if (sw) { var d = p.sw % 1; sw.setAttribute('opacity', p.sw <= 0 ? 0 : cl(d * 6) * cl((1 - d) * 5)); sw.setAttribute('transform', `translate(0,${d * d * 80})`); }
+}
+function blinker(period, phase) { return function (t) { var x = ((t + phase) % period + period) % period, d = Math.abs(x - period / 2); return d < .11 ? 1 - d / .11 : 0; }; }
+function K(list) { var prev = P({}); return list.map(function (k) { var p = P(k[1], k[3] ? prev : REST); prev = p; return [k[0], p, k[2]]; }); }
+
+// named poses
+var POINT = { F: [-222, -236], pointF: 0, ptr: 1, lean: -4, head: -5, px: -3, smile: .7, brow: -.2, browY: -3 }, POINTLOW = { F: [-150, -110], ptr: 1, head: 4, brow: 1, browY: -4, smile: -.5, py: 4, px: 3 },
+  NECK = { F: [-120, -80], ptr: 1, N: [80, -338], head: 8, lean: 2, brow: 1, browY: -4, smile: -.6, py: 4, px: 2 }, STOP = { F: [-92, -40], N: [92, -44], ptr: 1, head: 3, brow: .5, browY: -3, smile: -.2, py: 3 },
+  ASK = { F: [-176, -196], lean: -6, head: -3, brow: .5, browY: -7, smile: .25, px: -3 }, LISTEN = { lean: -9, head: -6, N: [-44, -226], brow: .2, browY: -4, smile: .15, px: -3 }, NOTES = { F: [-104, -150], N: [-64, -166], pad: 1, lean: -5, head: -9, py: 5, px: -2, smile: .2 },
+  WARM = { smile: .8, brow: .3, browY: -5, px: -3 }, GIVE = { F: [-196, -176], lean: -6, smile: 1, brow: .4, browY: -7, px: -3 },
+  CHIN = { N: [-44, -226], F: [-70, -40], head: 6, lid: .55, brow: -.3, browY: 4, smile: -.2, lean: -3, py: 3 }, CROSS = { F: [28, -116], N: [-30, -100], lid: .5, brow: -.6, browY: 4, smile: -.3, head: -2, py: 3 },
+  PHONE = { N: [-40, -124], F: [-64, -60], ph: 1, head: -9, py: 6, lid: .45, brow: -.2, smile: -.1 }, ATT = { F: [-66, -18], N: [62, -18], lid: 0, brow: .3, browY: -6, smile: .35, lean: -4, px: -2, py: -2 }, HAPPY = { F: [-66, -18], N: [62, -18], brow: .5, browY: -8, smile: 1, lean: -5, px: -2, py: -2 },
+  UP = { F: [-150, -304], N: [152, -304], smile: 1, browY: -9, brow: .5, bob: -8 }, CHEST = { N: [-12, -150], F: [-66, -18], smile: .9, browY: -7, brow: .4, lean: -4 }, CLAP = { F: [-74, -176], N: [-30, -176], smile: 1, browY: -8, brow: .5, lean: -5 }, TABLE = { F: [-66, -18], N: [62, -18], lid: .4, brow: -.2, browY: 2, smile: -.1, py: 3 };
+function hold(t, p) { return [t, p, 'io']; }
+var CH = [
+  { id: 'pr', st: 'A', base: function (t) { return { x: 690 + (1 - EASE.out(seg(t, .1, .8))) * 460, y: 932, sc: 1, dir: 1 }; }, blink: blinker(3.1, 0),
+    keys: K([[0, { ptr: 1 }], [T(1, .0), { F: [-30, -70], ptr: 1, lean: 2 }], [T(1, .14), POINT, 'over'], [T(1, .58), POINT], [T(1, .82), POINTLOW], [T(2, .15), POINTLOW], [T(2, .5), NECK, 'over'], [T(3, .05), NECK], [T(3, .3), STOP], [T(3, .8), STOP], [T(3, .95), { bob: 5, lid: .25 }, 'io', 1], [W(4), STOP],
+      [W(6), { ptr: 1, smile: .5 }], [T(6, .05), { F: [-30, -70], ptr: 1, lean: 2, smile: .5 }], [T(6, .22), POINT, 'over'], [W(7), POINT]]),
+    extra: function (t, p) { if (t > T(1, .14) && t < T(1, .58)) p.F = [p.F[0], p.F[1] + Math.sin((t - T(1, .14)) * 7) * 10]; if (t > T(2, .55) && t < T(3, .05)) { var r = Math.sin(t * 13) * 4; p.N = [p.N[0] + r, p.N[1] + r * .4]; }
+      p.sw = t > T(1, .8) && t < T(3, .3) ? ((t - T(1, .8)) / 1.9) % 1 + .001 : 0;
+      [.45, .62, .8].forEach(function (f) { var d = t - T(6, f); if (d > 0 && d < .4) { p.F = [p.F[0] - Math.sin(d / .4 * Math.PI) * 10, p.F[1]]; p.head -= Math.sin(d / .4 * Math.PI) * 3; } }); } },
+  { id: 'a1', st: 'A', base: function (t) { return { x: 200, y: 1806 + (1 - EASE.out(seg(t, .4, 1))) * 520, sc: 1.22, dir: -1 }; }, blink: blinker(3.7, 1),
+    keys: K([[0, CHIN], [T(3, .7), CHIN], [T(3, .95), { F: [-66, -18], N: [62, -18], lid: .1, brow: .3, browY: -5, smile: 0, head: 0 }], [W(4), ATT], [W(6), ATT], [T(6, .5), ATT], [T(6, .95), HAPPY], [W(7), HAPPY]]),
+    extra: function (t, p) { if (t < T(3, .7)) { var dz = EASE.io(seg(t, T(1, .5), T(3, .4))); p.lid = Math.min(.98, p.lid + .43 * dz); p.head += 8 * dz; p.bob += 9 * dz; } } },
+  { id: 'a2', st: 'A', base: function (t) { return { x: 540, y: 1792 + (1 - EASE.out(seg(t, .55, 1.15))) * 520, sc: 1.22, dir: 1 }; }, blink: blinker(4.3, 2),
+    keys: K([[0, CROSS], [T(2, .1), CROSS], [T(2, .4), { open: 1, head: -8, lid: .95, browY: -5 }, 'io', 1], [T(2, .85), { open: 1, head: -8, lid: .95, browY: -5 }, 'io', 1], [T(3, .1), CROSS], [T(3, .75), CROSS], [T(3, .98), { lid: .15, brow: .2, browY: -4, head: 0 }, 'io', 1], [W(4), ATT], [W(6), ATT], [T(6, .66), ATT], [T(6, 1), HAPPY], [W(7), HAPPY]]) },
+  { id: 'a3', st: 'A', base: function (t) { return { x: 880, y: 1806 + (1 - EASE.out(seg(t, .7, 1.3))) * 520, sc: 1.22, dir: 1 }; }, blink: blinker(3.3, .5),
+    keys: K([[0, PHONE], [T(3, .78), PHONE], [T(3, 1), { head: -1, py: -1, lid: .1, browY: -4, brow: .2 }, 'io', 1], [W(4), PHONE], [W(6), ATT], [T(6, .82), ATT], [T(6, 1.05), HAPPY], [W(7), HAPPY]]),
+    extra: function (t, p) { if (t < T(3, .78)) p.N = [p.N[0], p.N[1] + Math.sin(t * 8) * 3]; } },
+  { id: 'p2', st: 'B', base: function () { return { x: 170, y: 1262, sc: 1.15, dir: -1 }; }, blink: blinker(3.1, .4),
+    keys: K([[0, { brow: .4, browY: -3, smile: 0 }], [T(4, 0), { brow: .4, browY: -3, smile: 0, F: [-30, -70] }], [T(4, .3), ASK, 'over'], [T(4, 1.1), ASK], [T(5, .12), LISTEN], [T(5, .42), LISTEN], [T(5, .56), NOTES], [T(5, .86), NOTES], [T(5, 1.05), WARM], [W(6), WARM],
+      [W(7), { smile: .3 }], [T(7, .3), { smile: .3 }], [T(7, .5), WARM], [T(7, .72), WARM], [T(7, .92), GIVE, 'over'], [W(8), GIVE]]),
+    extra: function (t, p) { if (t > T(5, .12) && t < T(5, .42)) p.head += Math.sin((t - T(5, .12)) * Math.PI * 2 / .45) * 3.5; if (t > T(5, .6) && t < T(5, .86)) p.N = [p.N[0] + Math.sin(t * 16) * 7, p.N[1] + Math.cos(t * 11) * 3]; } },
+  { id: 'c1', st: 'B', base: function () { return { x: 570, y: 1356, sc: .96, dir: 1 }; }, blink: blinker(3.7, 1),
+    keys: K([[0, TABLE], [T(4, .55), TABLE], [T(4, .8), ATT], [T(5, -.07), ATT], [T(5, .1), { N: [96, -226], open: 0, smile: .4, browY: -7, brow: .3 }, 'over', 1], [T(5, .3), { N: [96, -226], smile: .4, browY: -7, brow: .3 }, 'io', 1], [T(5, .45), ATT], [W(6), ATT], [W(7), ATT], [T(7, .3), ATT], [T(7, .45), UP, 'over'], [T(7, .8), UP], [T(7, 1), CLAP], [W(8), CLAP]]),
+    extra: function (t, p) { if (t > T(5, .0) && t < T(5, .3)) p.open = .5 + .5 * Math.sin(t * 22); if (t > T(7, 1)) p.N = [p.N[0] - 12 - 12 * Math.sin(t * 20), p.N[1]]; } },
+  { id: 'c2', st: 'B', base: function () { return { x: 770, y: 1344, sc: .96, dir: 1 }; }, blink: blinker(4.3, 2),
+    keys: K([[0, P(CROSS, P({ lean: 3 }))], [T(4, .6), CROSS], [T(4, .9), ATT], [T(5, .03), ATT], [T(5, .2), { F: [-150, -150], pointF: 1, smile: .3, browY: -6 }, 'over', 1], [T(5, .38), { F: [-150, -150], pointF: 1, smile: .3, browY: -6 }, 'io', 1], [T(5, .5), ATT], [W(6), ATT], [W(7), ATT], [T(7, .34), ATT], [T(7, .5), HAPPY], [T(7, .76), HAPPY], [T(7, .93), CHEST, 'over'], [W(8), CHEST]]),
+    extra: function (t, p) { if (t > T(5, .1) && t < T(5, .38)) p.open = .5 + .5 * Math.sin(t * 19 + 1); } },
+  { id: 'c3', st: 'B', base: function () { return { x: 968, y: 1356, sc: .96, dir: 1 }; }, blink: blinker(3.3, .5),
+    keys: K([[0, PHONE], [T(4, .65), PHONE], [T(4, .95), ATT], [T(5, .12), ATT], [T(5, .3), { F: [-130, -160], N: [120, -160], smile: .3, browY: -7, brow: .5 }, 'over', 1], [T(5, .46), { F: [-130, -160], N: [120, -160], smile: .3, browY: -7, brow: .5 }, 'io', 1], [T(5, .58), ATT], [W(6), ATT], [W(7), ATT], [T(7, .36), ATT], [T(7, .52), CLAP, 'over'], [W(8), CLAP]]),
+    extra: function (t, p) { if (t > T(5, .2) && t < T(5, .46)) p.open = .5 + .5 * Math.sin(t * 24 + 2); if (t > T(7, .52)) p.N = [p.N[0] - 12 - 12 * Math.sin(t * 22), p.N[1]]; } }
+];
+function pop(id, t, a, b, ox, oy) { var u = EASE.back(seg(t, a, a + .35)) * (b == null ? 1 : 1 - EASE.io(seg(t, b, b + .25))); $(id).setAttribute('transform', `translate(${ox},${oy}) scale(${Math.max(0, u)}) translate(${-ox},${-oy})`); $(id).setAttribute('opacity', cl(u * 2)); }
+function scene(t) { for (var i = D.length; i >= 1; i--) if (t >= W(i)) return i; return 1; }
+var CUTS = [4, 6, 7, 8];
+window.seek = function (t) {
+  var sc = scene(t), A = sc <= 3 || sc == 6, B = sc == 4 || sc == 5 || sc == 7, C = sc == 8;
+  $('stA').setAttribute('display', A ? '' : 'none'); $('stB').setAttribute('display', B ? '' : 'none'); $('stC').setAttribute('display', C ? '' : 'none');
+  var u = seg(t, W(sc), W(sc + 1)); $('world').setAttribute('transform', `translate(540,1000) scale(${1 + .035 * u}) translate(-540,-1000)`);
+  var f = 0; CUTS.forEach(function (c) { f = Math.max(f, 1 - Math.abs(t - W(c)) / .14); }); $('fade').setAttribute('opacity', cl(f)); $('fade').setAttribute('fill', sc == 8 || (sc == 7 && t > W(8) - .14) ? NAVY : '#F1E8DA');
+  // captions
+  var cap = $('cap'), end = $('end');
+  if (C) { cap.innerHTML = ''; var a = EASE.out(seg(t, T(8, .02), T(8, .02) + .5)), b = EASE.back(seg(t, T(8, .58), T(8, .58) + .5));
+    end.innerHTML = `<span style="display:block;opacity:${a};transform:translateY(${(1 - a) * 40}px)">${TXT[7][0]}</span><b style="opacity:${cl(b * 2)};transform:scale(${.85 + .15 * b});transform-origin:left center">${TXT[7][1]}</b>`;
+  } else { end.innerHTML = ''; var ch = TXT[sc - 1], tot = ch.reduce(function (s, c) { return s + c.replace(/<[^>]+>/g, '').length + 6; }, 0), accu = 0, cur = 0, st = 0;
+    for (var i = 0; i < ch.length; i++) { var len = ch[i].replace(/<[^>]+>/g, '').length + 6, a0 = T(sc, accu / tot); if (t >= a0 - .12) { cur = i; st = a0 - .12; } accu += len; }
+    var e = EASE.out(seg(t, st, st + .28)); cap.innerHTML = t < W(sc) + .1 ? '' : `<span style="display:block;opacity:${e};transform:translateY(${(1 - e) * 30}px)">${ch[cur]}</span>`; }
+  if (A) {
+    var s1 = sc == 1, intro = EASE.out(seg(t, .1, .8));
+    $('chart').setAttribute('display', sc == 1 || sc == 3 ? '' : 'none'); $('sq').setAttribute('display', sc == 2 ? '' : 'none'); $('cards').setAttribute('display', sc == 6 ? '' : 'none');
+    [0, 1, 2].forEach(function (i) { var g = EASE.out(seg(t, .5 + i * .18, 1.1 + i * .18)); $('b' + i).setAttribute('transform', `translate(0,932) scale(1,${g}) translate(0,-932)`); });
+    $('arrow').setAttribute('stroke-dashoffset', 100 * (1 - EASE.out(seg(t, 1.1, 1.7))));
+    $('sqr').setAttribute('transform', `translate(300,835) scale(${1 + .06 * Math.sin((t - W(2)) * 5)}) translate(-300,-835)`);
+    $('dark').setAttribute('opacity', sc == 3 ? .96 * EASE.io(seg(t, T(3, .72), T(3, .9))) : 0);
+    pop('think', t, T(2, .45), W(3) - .2, 200, 1260); if (sc != 2) $('think').setAttribute('opacity', 0);
+    var tm = EASE.out(seg(t, .4, .9)), pulse = 1 + .13 * Math.sin(Math.PI * seg(t, T(1, .6), T(1, .6) + .45));
+    $('timer').setAttribute('transform', `translate(908,517) scale(${(.7 + .3 * tm) * pulse}) translate(-908,-517)`); $('timer').setAttribute('opacity', sc <= 3 ? tm : 0);
+    $('clock').textContent = t < T(1, .3) ? '01:58' : t < T(1, .6) ? '01:59' : '02:00'; $('dot').setAttribute('opacity', (t * 2 % 2) < 1 ? 1 : .25);
+    pop('chipA', t, W(6) + .15, null, 800, 520); if (sc != 6) $('chipA').setAttribute('opacity', 0);
+    [.45, .62, .8].forEach(function (fr, i) { var fl = seg(t, T(6, fr), T(6, fr) + .4), sx = Math.abs(Math.cos(fl * Math.PI)), cx = 158 + i * 142, inn = EASE.out(seg(t, W(6) + .2 + i * .1, W(6) + .6 + i * .1));
+      $('card' + i).setAttribute('transform', `translate(${cx},${815 + (1 - inn) * 260}) scale(${Math.max(.02, sx) * (1 + .08 * Math.sin(fl * Math.PI))},1) translate(${-cx},-815)`); $('cardP' + i).setAttribute('display', fl < .5 ? '' : 'none'); $('cardM' + i).setAttribute('display', fl < .5 ? 'none' : ''); });
+  }
+  if (B) {
+    pop('q', t, T(4, .32), W(5) + .1, 240, 800); if (sc == 7) $('q').setAttribute('opacity', 0);
+    [.02, .12, .22].forEach(function (fr, i) { pop('r' + i, t, T(5, fr), T(5, .5 + i * .04), [560, 765, 960][i], [900, 820, 910][i]); if (sc != 5) $('r' + i).setAttribute('opacity', 0); });
+    pop('chipB', t, T(5, .66), null, 300, 590); if (sc != 5) $('chipB').setAttribute('opacity', 0);
+    $('ice').setAttribute('display', '');
+    { var br = T(7, .2), grow = EASE.out(seg(t, W(4) + .15, W(4) + 1.0)), cr = sc < 7 ? .6 * EASE.io(seg(t, T(5, .05), T(5, .75))) : .6 + .4 * EASE.out(seg(t, W(7) + .05, br)), x = seg(t, br, br + .9);
+      $('iceSolid').setAttribute('transform', `translate(0,1560) scale(1,${Math.max(.001, grow)}) translate(0,-1560)`);
+      $('crack').setAttribute('stroke-dashoffset', 100 * (1 - cr)); $('crack').setAttribute('opacity', x > 0 || grow < 1 ? 0 : 1); $('iceSolid').setAttribute('opacity', x > 0 ? 0 : 1);
+      SHARDS.forEach(function (s, i) { var dir = i % 2 ? 1 : -1, e = EASE.out(x); $('sh' + i).setAttribute('opacity', x > 0 ? 1 - x * x : 0); $('sh' + i).setAttribute('transform', `translate(${dir * e * (90 + i * 26)},${x * x * 520 - e * 80}) rotate(${dir * e * (40 + i * 12)},485,${760 + i * 140})`); }); }
+  }
+  if (C) { var fl = EASE.back(seg(t, T(8, .6), T(8, .6) + .5)); $('flag').setAttribute('transform', `translate(640,1010) scale(1,${Math.max(0, fl)}) translate(-640,-1010)`); $('trail').setAttribute('stroke-dashoffset', -t * 30); }
+  CH.forEach(function (c) { if ((c.st == 'A' && A) || (c.st == 'B' && B)) drawChar(c, t); });
+  return { sc: sc, probe: PROBE };
+};
+window.TOTAL = TOTAL; window.META = { S: S, D: D, W: [1, 2, 3, 4, 5, 6, 7, 8].map(W), ev: { clock: T(1, .6), cards: [.45, .62, .8].map(function (f) { return T(6, f); }), ice: T(7, .2), end: T(8, .58), cuts: CUTS.map(W) } };
+window.seek(0);
+</script></body></html>
