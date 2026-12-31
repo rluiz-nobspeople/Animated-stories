@@ -12,7 +12,7 @@ Reusable today:
 
 Hand made in the pilot, and therefore the part that does not scale:
 
-- The eight scenes. Sets, props, metaphors and who does what on each line were written in code, one scene at a time, in `src/short.html`.
+- The eight scenes. Sets, props, metaphors and who does what on each line were written in code, one scene at a time, in `src/short.html`. (Phase 1, done 2026-12-31, moved them to `content/perdi-a-sala/script.json` and made `src/short.html` a generic player.)
 
 ## The five parts of the machine
 
@@ -26,7 +26,7 @@ Hand made in the pilot, and therefore the part that does not scale:
 
 | Phase | Work | Proof it worked |
 |---|---|---|
-| 1 | Extract the scene format and rebuild the pilot short from the data file alone | It comes out the same as v3 with no new code |
+| 1 (done) | Extract the scene format and rebuild the pilot short from the data file alone | It comes out the same as v3 with no new code. Result: picture identical to the hand-coded code (PT all 1138 frames, EN 1205 of 1208 with three frames a fraction of a pixel apart in one label), same motion check, same audio mix |
 | 2 | Make shorts 2 and 3 from the same article | The third takes under 30 minutes with at most two new pieces |
 | 3 | Long video in 16:9, channel profile, a batch of 10 | A batch runs without touching the engine |
 | 4 | Second channel or first outside creator | Only the profile changes |
@@ -73,3 +73,4 @@ Detail and sources are in the idea backlog, Idea H.
 - Ricardo's approval of the six base gestures, one by one.
 - Licence route for narration (Azure Speech) and for music.
 - Niche and language of the first own channel; the two podcast channels he wants to start are a likely content source.
+- English level: the EN mix of v3 sits at about -22 dB mean with a -0.9 dB peak, outside the target in CLAUDE.md (about -19 dB, peak below -1 dB). Phase 1 kept it as it was so the rebuild could be compared.

@@ -1,7 +1,13 @@
-import json, sys, numpy as np, soundfile as sf
+"""Music, sound cues and narration mix for one render.
+
+    python3 src/audio.py <voice name> <meta.json> <out.wav> [voice dir]
+
+meta.json comes from `node src/render.js meta`: line starts, scene starts, cuts, the music mood of each section
+(the "music" of each scene in the script) and the sound cues the props emit. Moods are in src/library/moods.json.
+"""
+import json, os, sys, numpy as np, soundfile as sf
 from math import gcd
 from scipy.signal import resample_poly, fftconvolve, butter, sosfilt
-# python3 src/audio.py <voice name> <meta.json> <out.wav> [voice dir]
 voice, metaf, out = sys.argv[1], sys.argv[2], sys.argv[3]
 VDIR = sys.argv[4] if len(sys.argv) > 4 else 'build/voice'
 m = json.load(open(metaf)); SR = 44100; total = m['total']; N = int(total * SR); W = m['W']
@@ -10,15 +16,11 @@ def hz(n): return 440 * 2 ** ((n - 69) / 12)
 BEAT = .6; BAR = 2.4
 # chord = (bass, [pad notes])
 C = {'D': (38, [57, 62, 66, 69]), 'Dadd9': (38, [57, 62, 64, 69]), 'Bm': (35, [59, 62, 66, 69]), 'G': (43, [59, 62, 67, 71]), 'A': (45, [57, 61, 64, 69]), 'Asus': (45, [57, 62, 64, 69]), 'Em': (40, [59, 64, 67, 71]), 'F#m': (42, [57, 61, 66, 69]), 'D/F#': (42, [57, 62, 66, 74]), 'A/C#': (37, [57, 64, 69, 73]), 'Gadd9': (43, [59, 62, 69, 71])}
-# sections follow the story: each has its own chords, arpeggio pattern, melody and drum level
-SECT = [
- dict(name='confident', start=W[0], chords=['D', 'Bm', 'G', 'A'], arp=[0, 2, 1, 3, 2, 1, 3, 2], arpg=.55, kick=.0, mel=[(0, 9, 2), (2, 7, 1), (3, 6, 1)], melg=.0, pad=.8),
- dict(name='doubt', start=W[1], chords=['Bm', 'Em', 'G', 'F#m'], arp=[0, None, 2, None, 1, None, 3, None], arpg=.38, kick=.0, mel=[(0, 6, 3), (3, 4, 1)], melg=.5, pad=1.0),
- dict(name='stop', start=W[2], chords=['Em', 'Asus'], arp=[0, None, None, 2, None, None, 1, None], arpg=.3, kick=.0, mel=[], melg=0, pad=.9),
- dict(name='listen', start=W[3], chords=['G', 'D/F#', 'Em', 'Asus'], arp=[0, 1, 2, 3, 2, 1, 2, 3], arpg=.42, kick=.35, mel=[(0, 7, 2), (2, 9, 1.5), (3.5, 11, .5)], melg=.75, pad=.9),
- dict(name='build', start=W[5], chords=['D', 'A/C#', 'Bm', 'G'], arp=[0, 2, 1, 3, 0, 2, 3, 1], arpg=.6, kick=.7, mel=[(0, 9, 1), (1, 11, 1), (2, 14, 1.5), (3.5, 11, .5)], melg=.85, pad=.85),
- dict(name='release', start=W[6], chords=['G', 'A', 'D', 'Bm'], arp=[0, 1, 2, 3, 3, 2, 1, 2], arpg=.6, kick=.8, mel=[(0, 14, 1.5), (1.5, 11, .5), (2, 12, 1), (3, 9, 1)], melg=1.0, pad=1.0),
- dict(name='resolve', start=W[7], chords=['Gadd9', 'Dadd9', 'Dadd9'], arp=[0, None, 2, None, 1, None, 3, None], arpg=.4, kick=.0, mel=[(0, 9, 2), (2, 14, 2)], melg=.9, pad=1.0)]
+# sections follow the story: each scene names a mood, and a mood has its own chords, arpeggio pattern, melody and drum level
+MOODS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'library', 'moods.json')))
+SECT = [dict(MOODS[x['mood']], name=x['mood'], start=x['start']) for x in m['sections']]
+ENDS = [x['start'] for x in SECT[1:]] + [float('inf')]
+HUSH = [(x['start'] - .4, e) for x, e in zip(SECT, ENDS) if x.get('hush')]   # no drums from just before a hushed section until it ends
 SCALE = [50, 52, 54, 57, 59, 62, 64, 66, 69, 71, 74, 76, 78, 81, 83, 86]   # D major pentatonic degrees
 dry = np.zeros(N); wet_in = np.zeros(N)
 def add(buf, start, sig):
@@ -53,7 +55,7 @@ for b in range(nb):
     # melody: legato lead with vibrato, an octave up in the last section's variation
     for (pos, deg, ln) in s['mel']:
         if s['melg'] <= 0: continue
-        st = t0 + pos * BEAT; d = deg + (1 if (var and pos >= 2) else 0); n = SCALE[min(d, len(SCALE) - 1)] + (12 if s['name'] == 'release' and var else 0)
+        st = t0 + pos * BEAT; d = deg + (1 if (var and pos >= 2) else 0); n = SCALE[min(d, len(SCALE) - 1)] + (12 if s.get('lift') and var else 0)
         Lm = int((ln * BEAT + .7) * SR); tm = np.arange(Lm) / SR; vib = 1 + .004 * np.sin(2 * np.pi * 5 * tm) * np.clip((tm - .25) / .3, 0, 1)
         ph = 2 * np.pi * np.cumsum(hz(n) * vib) / SR
         e = np.clip(tm / .09, 0, 1) * np.clip((ln * BEAT + .7 - tm) / .7, 0, 1) ** 2
@@ -63,7 +65,7 @@ for b in range(nb):
     if s['kick'] > 0:
         for j in range(4):
             st = t0 + j * BEAT
-            if any(abs(st - c) < .45 for c in m['ev']['cuts']) or st > W[7] - .4: continue
+            if any(abs(st - c) < .45 for c in m['cuts']) or any(a < st < b for a, b in HUSH): continue
             Lk = int(.25 * SR); tk = np.arange(Lk) / SR; f = 46 + 50 * np.exp(-tk * 30)
             add(dry, st, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tk * 15) * .34 * s['kick'] * (1 if j % 2 == 0 else .7))
             Lh = int(.12 * SR); h = rng.standard_normal(Lh) * np.exp(-np.arange(Lh) / SR * 38); h = sosfilt(butter(2, 5000, 'hp', fs=SR, output='sos'), h)
@@ -76,11 +78,21 @@ def bell(at, n, g=.3):
 def whoosh(at, dur=.9, g=.12):
     L = int(dur * SR); x = rng.standard_normal(L); x = sosfilt(butter(2, [500, 5000], 'bp', fs=SR, output='sos'), x); tb = np.arange(L) / SR
     add(dry, at - dur / 2, x * np.exp(-((tb - dur / 2) / (dur / 5)) ** 2) * g)
-bell(m['ev']['clock'], 81, .22); bell(m['ev']['clock'] + .12, 76, .16)
-for i, c in enumerate(m['ev']['cards']): bell(c + .2, [74, 78, 81][i], .24)
-for c in m['ev']['cuts']: whoosh(c)
-whoosh(m['ev']['ice'] + .1, .5, .22); bell(m['ev']['ice'] + .05, 93, .13); bell(m['ev']['ice'] + .16, 88, .11)
-bell(m['ev']['end'], 74, .24); bell(m['ev']['end'] + .1, 81, .2)
+# sound cues: what each cue name plays, as ('bell', offset s, note or notes by step, gain) and ('whoosh', offset s, length s, gain).
+# Cues are rendered kind by kind in this order, each kind in time order, so the same script always gives the same mix.
+SFX = {
+    'clock': [('bell', 0, 81, .22), ('bell', .12, 76, .16)],                             # the clock chip reaches its time
+    'flip': [('bell', .2, [74, 78, 81], .24)],                                           # cards turning, one step higher each
+    'cut': [('whoosh', 0, .9, .12)],                                                     # a staging cut
+    'shatter': [('whoosh', .1, .5, .22), ('bell', .05, 93, .13), ('bell', .16, 88, .11)],
+    'end': [('bell', 0, 74, .24), ('bell', .1, 81, .2)]}                                 # the punch line of an end card
+for name in SFX:
+    for c in sorted((c for c in m['cues'] if c['sfx'] == name), key=lambda c: c['t']):
+        for kind, off, x, g in SFX[name]:
+            if kind == 'bell': bell(c['t'] + off, x[c.get('i', 0) % len(x)] if isinstance(x, list) else x, g)
+            else: whoosh(c['t'] + off, x, g)
+unknown = sorted({c['sfx'] for c in m['cues']} - set(SFX))
+if unknown: sys.exit('no sound for cue(s) ' + ', '.join(unknown) + ' in SFX (src/audio.py)')
 # reverb: one soft hall glues the layers together
 Lr = int(2.4 * SR); ir = rng.standard_normal(Lr) * np.exp(-np.arange(Lr) / SR * 2.6); ir = sosfilt(butter(2, [250, 4200], 'bp', fs=SR, output='sos'), ir); ir /= np.sqrt(np.sum(ir ** 2))
 wet = fftconvolve(wet_in, ir)[:N]

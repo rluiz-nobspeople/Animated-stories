@@ -9,7 +9,7 @@ Why this exists: Claude sees still frames, never motion. Movement has to be judg
 - Palette "A, warm paper": cream background, navy, coral, mustard, teal, light paper grain.
 - A figure is drawn facing left. `dir: -1` mirrors it. Hands are given in the figure's own space, so poses work mirrored.
 
-## Rig (in `src/short.html` and `src/gestures.html`)
+## Rig (in `src/rig.js`; `src/gestures.html` has its own copy for the demo reel)
 
 - Two bones per arm, 96 units each, solved with inverse kinematics from shoulder to a hand target. Bones never stretch.
 - Hands travel on arcs: poses are interpolated in polar form around the shoulder.
@@ -23,7 +23,9 @@ Every gesture is: rest, anticipation (a small move the opposite way), action wit
 
 Base library (demo in `src/gestures.html`, 2.6 s each): point, shrug, hand on the back of the neck, cross arms, lean in to listen, reveal. In the short there are also: stop, ask, take notes, give, chin on hand, phone, attentive, happy, hands up, hand on chest, clap.
 
-Gestures are driven by the script: each line has an intent (confident, in doubt, listening, reveal) that picks the gesture, and the gesture starts at a fraction of the line's measured length, so it lands on the same word in every language.
+In the player the library is two files. `src/library/poses.js` holds the named poses a script can ask for: the ones above, plus the small ones that used to be written inline in the pilot and now have names (`rest`, `uneasy`, `wake`, and the layered `ready`, `sink`, `yawn`, `eyes-up`, `glance-up`, `say-hand`, `say-point`, `say-open`). `src/library/motions.js` holds what moves while a pose is held: `sway`, `rub`, `sweat`, `tap`, `doze`, `scroll`, `nod`, `write`, `talk`, `clap`. Each person in `src/library/cast.js` has their own blink, talk and clap rhythm so nobody moves in step.
+
+Gestures are driven by the script: each line has an intent (confident, in doubt, listening, reveal) that picks the gesture, and the gesture lands at a fraction of the line's measured length, so it lands on the same word in every language. How a script writes this is in docs/SCENE_SPEC.md.
 
 ## Automatic checks
 
@@ -35,7 +37,9 @@ Gestures are driven by the script: each line has an intent (confident, in doubt,
 
 `node src/gestures.js check` does the same for the demo reel and also confirms bone length never exceeds 96.
 
-Fix every flag or say plainly which one is left. A marginal flag left in v3: the clap of the third client in scene 7.
+Rows are named by staging and role (`side/client-3 F` is the far arm of the third client in the side view).
+
+Fix every flag or say plainly which one is left. A marginal flag left in v3: the clap of the third client in scene 7 (`side/client-3 F`, elbow jump 14.2 in PT and 14.7 in EN, against a limit of 14).
 
 ## What still needs a human
 
