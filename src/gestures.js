@@ -1,5 +1,5 @@
 // node src/gestures.js check | sheet | video <out.mp4>   (run from the repo root)
-let chromium; try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require(process.env.PLAYWRIGHT_PATH || '/opt/npm-tools/node_modules/playwright')); } const { spawn } = require('child_process'); const path = require('path'); const fs = require('fs');
+const { chromium } = require('./pw.js'); const { spawn } = require('child_process'); const path = require('path'); const fs = require('fs');
 (async () => {
   const mode = process.argv[2];
   const browser = await chromium.launch(); const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
