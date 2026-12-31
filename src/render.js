@@ -1,6 +1,6 @@
 // node src/render.js meta | stills <t...> | check | video <out.mp4> <fromFrame> <toFrame>
 // Run from the repo root. Reads src/timing.js (copy the language's timing file there first) and writes to build/.
-let chromium; try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require(process.env.PLAYWRIGHT_PATH || '/opt/npm-tools/node_modules/playwright')); } const { spawn } = require('child_process'); const path = require('path'); const fs = require('fs');
+const { chromium } = require('./pw.js'); const { spawn } = require('child_process'); const path = require('path'); const fs = require('fs');
 (async () => {
   const [mode, ...rest] = process.argv.slice(2);
   const browser = await chromium.launch(); const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });

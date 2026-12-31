@@ -32,6 +32,8 @@ npx playwright install chromium
 pip install -r requirements.txt
 ```
 
+On a machine that already ships Chromium and Playwright (a cloud session or a scheduled run), skip `npx playwright install chromium`. `src/pw.js` picks a Playwright whose browser is really installed, so a newer copy brought by `npm install` does not break the render. Set `PLAYWRIGHT_PATH` to force a specific copy.
+
 For the English voice, download `kokoro-v1.0.onnx` and `voices-v1.0.bin` (kokoro-onnx releases, tag `model-files-v1.0`) into `models/`.
 
 ## Build
