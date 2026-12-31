@@ -27,6 +27,21 @@ This is Ricardo Luiz's pipeline for animated story shorts (Idea H in his idea ba
 2. Stills at the middle of every line and around every cut, viewed as a contact sheet.
 3. Duration, streams and level of the final file (mean about -19 dB, peak below -1 dB).
 4. English mix transcribed back. For PT-PT say that the recogniser is unreliable and Ricardo's ear is the check.
+5. Copy in Google Drive made and its size checked (see below).
+
+## Backup copy in Google Drive
+
+Videos and audio are not in git (`.gitignore`), and a cloud session's files disappear with its container. So everything sent to Ricardo is also copied to his Google Drive before reporting.
+
+- What: final renders, voice auditions, gesture reels, contact sheets, and the narration audio (`.wav`) behind a final render. Not intermediates (`build/`, `node_modules/`, `models/`) and never `.env`.
+- Account: Ricardo's work Google account (the `nobspeople.com` one), not his personal Gmail. Before the first copy of a session, check the `owner` the Drive connector returns. If it does not end in `@nobspeople.com`, copy nothing, say which kind of account is connected, and send the files directly.
+- Where: `Claude Projects/Animated stories/<slug>/`. `Claude Projects` is the parent for all of his projects, this project has the subfolder `Animated stories`, and each video has one subfolder named by its slug. Find folders by name; do not create a second one.
+- Names: the same versioned name as the file (`... v4.mp4`). Never replace a file in Drive: a new version is a new file.
+- How: two Drive connectors are connected, personal and work. A file reference in `base64Content` (with `disableConversionToGoogleType: true`) works only on the personal one. The work connector refuses file references, and a video is too large to send as base64. Proven route: upload to the personal Drive with a file reference, share that file with the work account as reader, then `copy_file` with the work connector into the target folder. Check that the copy's `owner` is the work account and that its `fileSize` equals the local size.
+- Clean up (Ricardo's rule): once the copy in the work account is checked, trash the staging file in the personal Drive. Staging files go in the root of the personal Drive, with no folder of their own. If the copy or the check fails, leave the staging file and say where it is.
+- Report: give the Drive link of each copy, or say plainly that the copy failed and why. If the session has no Drive connector, say so and send the files directly.
+
+This route was tested once with a 3.4 MB mp4. Larger files are not yet proven: the first full render is the test.
 
 ## Honesty when reporting
 
