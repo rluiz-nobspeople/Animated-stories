@@ -1,6 +1,6 @@
 # Working in this repository
 
-This is Ricardo Luiz's pipeline for animated story shorts (Idea H in his idea backlog). Read `docs/PLAN.md` first. It says what is engine, what is still hand made, and which phase is next.
+This is Ricardo Luiz's pipeline for animated story shorts (Idea H in his idea backlog). Read `docs/PLAN.md` first. It says what is engine, what is still hand made, and which phase is next. A video is one data file, `content/<slug>/script.json`; its format is in `docs/SCENE_SPEC.md`.
 
 ## How Ricardo works
 
@@ -14,7 +14,8 @@ This is Ricardo Luiz's pipeline for animated story shorts (Idea H in his idea ba
 
 - No generative video. Animation in code only.
 - Every video request states the narrator: female or male. Voices are in `docs/VOICES.md`.
-- Every `at` in a timeline is a fraction of the narration line's measured length, never seconds. That is what lets one set of scenes render in both languages.
+- Every `at` in a timeline is a fraction of the narration line's measured length, never seconds. That is what lets one set of scenes render in both languages. The one exception Ricardo approved (2026-12-31): `"in"` and `"out"`, the cuts into and out of a scene, with an offset of a fraction of a second for staggers (`"in+0.15"`). Never use them to place something on a word.
+- A new video is a new `script.json`, not new code. Code changes only to add a library piece (staging, character, pose, motion, prop, mood) in `src/library/`, and after any change to the engine or the library `node scripts/accept.js pt` and `en` must still pass.
 - English is adapted, not translated. One render per language. One channel per language.
 - Every claim, name and number in a video comes from the source or from Ricardo. Flag anything you added.
 - Characters: stylised figures (tall head, column body, tube arms), warm paper palette. Do not go back to paper-cut blobs or realistic busts; both were rejected. See `docs/MOTION.md`.

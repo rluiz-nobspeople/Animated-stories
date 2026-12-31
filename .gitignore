@@ -3,6 +3,8 @@ build/
 out/
 models/
 src/timing.js
+src/content.js
+src/_baseline_*.html
 .env
 *.mp4
 *.wav

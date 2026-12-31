@@ -7,7 +7,7 @@ set -euo pipefail
 CONTENT=$1; LANG_=$2; VOICE=$3; NAME=${4:-short-$LANG_}
 mkdir -p build out
 [ "${SKIP_VOICE:-0}" = 1 ] || python3 src/voice.py "$CONTENT" "$LANG_" "$VOICE"
-cp "$CONTENT/timing_$LANG_.js" src/timing.js
+node src/use.js "$CONTENT" "$LANG_"
 node src/render.js meta
 echo "--- motion check (FLAG lines need a look) ---"
 node src/render.js check

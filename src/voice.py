@@ -66,7 +66,7 @@ def kokoro_lines(lines, v, outdir, voice):
 def main():
     content, lang, voice = sys.argv[1], sys.argv[2], sys.argv[3]
     v = VOICES[voice]
-    lines = [s[lang] for s in json.load(open(f'{content}/script.json'))['scenes']]
+    lines = [s['line'][lang] for s in json.load(open(f'{content}/script.json'))['scenes']]
     outdir = 'build/voice'; os.makedirs(outdir, exist_ok=True)
     (edge_lines if v['engine'] == 'edge' else kokoro_lines)(lines, v, outdir, voice)
     durs, parts = [], []
