@@ -45,6 +45,28 @@
  "scenes": [
   {
    "n": 1,
+   "staging": "blank",
+   "sep": true,
+   "sees": "The separator that opens the video (docs/SCENE_SPEC.md): NBP monogram, the label, and the problem as a question, rising piece by piece with the voice.",
+   "pt": "A tua reunião com o cliente começa com um slide sobre a empresa?",
+   "en": "Does your client meeting open with a slide about your company?",
+   "captions": {
+    "pt": [
+     "A tua reunião",
+     "com o cliente",
+     "*começa com um slide*",
+     "*sobre a empresa?*"
+    ],
+    "en": [
+     "Does your client meeting",
+     "*open with a slide*",
+     "*about your company?*"
+    ]
+   },
+   "music": "doubt"
+  },
+  {
+   "n": 2,
    "sees": "Sala de reunião fria, diapositivo de tópicos, plateia distraída. O apresentador põe a mão no peito e a luz do projector aquece.",
    "pt": "Queres conquistar uma sala logo no primeiro minuto? Começa por: isto aconteceu-me a mim.",
    "en": "Want to win a room in the very first minute? Start with: this happened to me.",
@@ -74,39 +96,39 @@
       "w": 440,
       "h": 300,
       "swap": [
-       2,
+       3,
        0.12
       ],
       "warm": [
        [
-        1,
+        2,
         0.62,
         0
        ],
        [
-        1,
+        2,
         1.0,
         1
        ]
       ],
       "vis": [
        [
-        3,
+        4,
         -0.25,
         1
        ],
        [
-        3,
+        4,
         0.0,
         0
        ],
        [
-        6,
+        7,
         0,
         0
        ],
        [
-        6,
+        7,
         0.5,
         1
        ]
@@ -119,22 +141,22 @@
      "args": {
       "op": [
        [
-        3,
+        4,
         -0.25,
         0
        ],
        [
-        3,
+        4,
         0.1,
         0.96
        ],
        [
-        6,
+        7,
         0,
         0.96
        ],
        [
-        6,
+        7,
         0.5,
         0
        ]
@@ -149,22 +171,22 @@
       "y": 860,
       "size": [
        [
-        3,
+        4,
         -0.2,
         0
        ],
        [
-        3,
+        4,
         0.5,
         1.15
        ],
        [
-        6,
+        7,
         0,
         1.15
        ],
        [
-        6,
+        7,
         0.5,
         0
        ]
@@ -241,7 +263,7 @@
    }
   },
   {
-   "n": 2,
+   "n": 3,
    "sees": "Os tópicos do diapositivo dão lugar a uma só figura: ele. As cabeças sobem.",
    "pt": "Uma história contada na primeira pessoa tem um valor brutal, porque transmite credibilidade.",
    "en": "A story told in the first person is worth a great deal, because it carries credibility.",
@@ -320,7 +342,7 @@
    }
   },
   {
-   "n": 3,
+   "n": 4,
    "sees": "A luz do projector passa a chama. As paredes da sala dissolvem-se em noite.",
    "pt": "E porque toca no nosso gene de tribo.",
    "en": "And because it touches the tribe gene in all of us.",
@@ -395,7 +417,7 @@
    }
   },
   {
-   "n": 4,
+   "n": 5,
    "sees": "Fogueira ao centro, silhuetas sentadas em círculo, um mais velho a contar com as mãos.",
    "pt": "Aquele momento à volta da fogueira, a ouvir as estórias dos mais velhos.",
    "en": "That moment around the fire, listening to the elders tell their stories.",
@@ -489,7 +511,7 @@
    }
   },
   {
-   "n": 5,
+   "n": 6,
    "sees": "O círculo repete-se em fila para trás, cada geração mais pequena, a mesma chama a passar de mão em mão.",
    "pt": "Estórias que passavam de geração em geração.",
    "en": "Stories passed down from generation to generation.",
@@ -523,7 +545,7 @@
    ]
   },
   {
-   "n": 6,
+   "n": 7,
    "sees": "O avô junto à chama, a criança a ouvir, sem se mexer.",
    "pt": "Eu ouvi as do meu avô durante horas.",
    "en": "I listened to my grandfather's for hours.",
@@ -595,7 +617,7 @@
    }
   },
   {
-   "n": 7,
+   "n": 8,
    "sees": "Volta a sala de reunião, agora com a luz quente. A plateia está sentada em meia-lua, inclinada para a frente.",
    "pt": "É por isso que a personalização acrescenta um valor brutal a qualquer apresentação.",
    "en": "That is why making it personal adds so much to any presentation.",
@@ -699,7 +721,7 @@
    }
   },
   {
-   "n": 8,
+   "n": 9,
    "sees": "Plano aproximado: o apresentador e um cliente, olhos nos olhos.",
    "pt": "As pessoas ligam-se a pessoas verdadeiras.",
    "en": "People relate to real people.",
@@ -754,7 +776,7 @@
    }
   },
   {
-   "n": 9,
+   "n": 10,
    "sees": "Cartão final com a chama.",
    "pt": "Conta a tua história. Na primeira pessoa.",
    "en": "Tell your story. In the first person.",
@@ -786,5 +808,13 @@
    ]
   }
  ],
- "note": "Played by src/film.html from these records. The ideas are Ricardo's (his request of 2027-01-01); lines 6 and 8 come from the article. New pieces: the fire (it starts as the light of the screen), the circle of people and the chain of generations. Lines approved as guioes-artigo-storytelling-v5.md."
+ "note": "Played by src/film.html from these records. The ideas are Ricardo's (his request of 2027-01-01); lines 6 and 8 come from the article. New pieces: the fire (it starts as the light of the screen), the circle of people and the chain of generations. Lines approved as guioes-artigo-storytelling-v5.md. Scene 1 (the opening separator) and the closing card were added on 2027-01-01: both lines are proposals by Claude, not yet approved by Ricardo and not from the article. The story scenes are unchanged, moved one number down.",
+ "outro": {
+  "card": "nbp",
+  "secs": 5,
+  "hook": {
+   "pt": "Apresentas e ninguém *presta atenção?*",
+   "en": "You present and nobody *pays attention?*"
+  }
+ }
 }
