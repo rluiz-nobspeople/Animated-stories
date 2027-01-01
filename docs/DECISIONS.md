@@ -48,6 +48,7 @@ Newest at the bottom. "R" is Ricardo, "C" is Claude.
 - R chose Azure for the PT narration, then said he has no Microsoft subscription and does not want to create one (2027-01-01). The Azure route stays in the code, unused. He asked to explore Google or Anthropic voices: Anthropic has none; the Google options are in `docs/VOICES.md`. A new PT-PT voice needs his approval by ear.
 - R will not open a Microsoft or Google billing account for the PT-PT voice. After four auditions of open voices on his computer he chose his own voice, cloned with Sopro V2 from his reading (audition v4 C: "adorei a C, vamos lá fazer um piloto com esta voz"). C built the route into the engine as the voice `ricardo`, with several takes per line and a word check, and made pilot v1 of short 2 in PT. Chosen by C without asking: short 2 as the pilot (the auditions used its lines), the seeds, the check thresholds, and a speech recogniser installed in the voices environment. The pilot waits for his ear. See docs/VOICES.md.
 - R approved the pilot: "está aprovado, fica a voz PT-PT". The PT-PT male narrator for published videos is his own cloned voice (`ricardo`). Duarte stays for drafts only.
+- The whole series is now built in PT with R's voice (2027-01-01): `<title> PT voz Ricardo v1.mp4` for short 1, short 3, short 4 and the main video, next to the pilot of short 2, all in the series folder in Drive with contact sheets and narration in `apoio`. Decided here without asking: the file names; line 34 of the main video chosen by hand; the main video narrated one pass per command and rendered in eight parts (`scripts/render_parts.sh`) because one command on his computer may not run longer than ten minutes; and a one line change in `src/audio.py` (the ducking curve smoothed with `fftconvolve` instead of `np.convolve`, same numbers to 1e-15, 7 s instead of more than ten minutes on a three minute film). Waiting for his ear. See docs/VOICES.md for what to listen for.
 
 ## Open
 
@@ -55,5 +56,5 @@ Newest at the bottom. "R" is Ricardo, "C" is Claude.
 - Music source. (The narration licence question is closed for the male PT-PT voice: R's own, open source route. Azure Speech stays in the code unused. Raquel, the female PT-PT voice, is still a Microsoft voice.)
 - Channel niche, name and language.
 - Phase 1 of docs/PLAN.md: the pilot rebuilt from records, so that one player serves every video.
-- The drafts are approved as pictures and text, not yet fit to publish: the other PT renders rebuilt with R's own voice, licensed music, and a backup copy of the main video.
+- Before publishing: R's ear on the four PT renders in his voice (and "eureka" in line 21 of the main video), the three motion flags of short 1 in that voice, and the music source. The English renders are still the draft v1 files, and the English main video v1 has no backup copy.
 - Whether the article text goes into the repository (it is public).

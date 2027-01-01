@@ -8,7 +8,7 @@
     "published": "2017-04-05"
   },
   "format": "short, 9:16, 1080x1920, 30 fps",
-  "voices_used": { "pt": "duarte", "en": "fable" },
+  "voices_used": { "pt": "ricardo", "en": "fable" },
   "note": "Scenes are still hand-coded in src/short.html. This file drives narration only. Phase 1 of docs/PLAN.md moves staging, gestures and captions here (see docs/SCENE_SPEC.md).",
   "scenes": [
     { "n": 1, "staging": "front", "sees": "Presenter points at a chart, clock reaches 02:00, audience bored", "pt": "Dois minutos depois de começar uma apresentação a um cliente, percebi que tinha perdido a sala.", "en": "Two minutes into a client pitch, I knew I had lost the room." },

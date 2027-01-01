@@ -103,7 +103,7 @@ for i, s0 in enumerate(m['S']):
     f = int(.01 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); add(vo, s0, x); spans.append((s0, s0 + len(x) / SR))
 duck = np.ones(N)
 for a, b in spans: duck[max(0, int((a - .3) * SR)):min(N, int((b + .4) * SR))] = .36
-k = int(.5 * SR); duck = np.convolve(duck, np.hanning(k) / np.hanning(k).sum(), 'same')   # slower, rounder ducking
+k = int(.5 * SR); duck = fftconvolve(duck, np.hanning(k) / np.hanning(k).sum(), 'same')   # slower, rounder ducking (np.convolve here took over ten minutes on a three minute film)
 mus = mus / np.abs(mus).max() * .52 * duck
 fi = int(.5 * SR); fo = int(2.2 * SR); mus[:fi] *= np.linspace(0, 1, fi); mus[-fo:] *= np.linspace(1, 0, fo) ** 1.5
 vo = vo / np.abs(vo).max() * .86

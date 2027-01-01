@@ -1,1 +1,1 @@
-window.TIMING={"lang": "pt", "voice": "duarte", "durs": [4.28, 5.73, 5.61, 2.7, 4.9, 5.9, 6.33, 3.98, 2.79]};
+window.TIMING={"lang": "pt", "voice": "ricardo", "durs": [5.32, 4.47, 5.52, 3.23, 3.63, 4.77, 5.46, 4.36, 2.83]};
