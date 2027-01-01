@@ -1,0 +1,310 @@
+{
+ "slug": "quatro-anos-de-escola",
+ "title": {
+  "pt": "Quatro anos de escola",
+  "en": "Four years of school"
+ },
+ "source": {
+  "title": "How to Win Over Every Audience: The 5 Stages of Successful Storytelling",
+  "author": "Ricardo Luiz",
+  "url": "https://medium.com/outsystems-experts/how-to-win-over-every-audience-the-5-stages-of-successful-storytelling-84f2d6bebd49",
+  "published": "2017-04-05",
+  "also": "Line 1 in Portuguese and the grandfather's three trades in line 2 are Ricardo's own words (2027-01-01)."
+ },
+ "format": {
+  "w": 1080,
+  "h": 1920
+ },
+ "voices_used": {
+  "pt": "duarte",
+  "en": "fable"
+ },
+ "note": "Played by src/film.html from these records (docs/SCENE_SPEC.md). Only scene 1 is staged so far: it is the proof scene for the grandfather and the hall. Scenes still marked blank show the caption on a plain ground.",
+ "cast": {
+  "avo": {
+   "look": "avo-a"
+  },
+  "f1": {
+   "look": "v-scarf-coral"
+  },
+  "f2": {
+   "look": "v-cap-teal"
+  },
+  "f3": {
+   "look": "v-curls-navy"
+  },
+  "f4": {
+   "look": "v-beard-must"
+  },
+  "f5": {
+   "look": "v-scarf-navy"
+  },
+  "b1": {
+   "look": "v-wavy-brown"
+  },
+  "b2": {
+   "look": "v-bob-teal"
+  },
+  "b3": {
+   "look": "v-cap-coral"
+  },
+  "b4": {
+   "look": "v-short-must"
+  }
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "staging": "hall",
+   "sees": "A full room, everyone turned to the grandfather, who tells a story standing. The window goes from day to night.",
+   "pt": "O meu avô andou na escola apenas quatro anos, mas prendia uma sala cheia de pessoas durante horas.",
+   "en": "My grandfather went to school for just four years, but he could hold a room full of people for hours.",
+   "captions": {
+    "pt": [
+     "O meu avô andou na escola",
+     "apenas *quatro anos,*",
+     "mas prendia uma sala cheia de pessoas",
+     "*durante horas.*"
+    ],
+    "en": [
+     "My grandfather went to school",
+     "for just *four years,*",
+     "but he could hold a room full of people",
+     "*for hours.*"
+    ]
+   },
+   "cast": {
+    "avo": {
+     "slot": "speaker",
+     "talk": [
+      [
+       0.04,
+       1.08
+      ]
+     ],
+     "keys": [
+      {
+       "at": -0.4,
+       "pose": "warm"
+      },
+      {
+       "at": 0.14,
+       "pose": "tell-wide",
+       "ease": "over"
+      },
+      {
+       "at": 0.46,
+       "pose": "tell-high",
+       "ease": "over"
+      },
+      {
+       "at": 0.82,
+       "pose": "tell-hush",
+       "ease": "over"
+      }
+     ]
+    },
+    "f1": {
+     "slot": "front-1",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 0.5,
+       "pose": "awe",
+       "ease": "over",
+       "dur": 0.5
+      },
+      {
+       "at": 0.88,
+       "pose": "lean-in",
+       "ease": "over",
+       "dur": 0.6
+      }
+     ]
+    },
+    "f2": {
+     "slot": "front-2",
+     "like": "f1",
+     "shift": 0.03
+    },
+    "f3": {
+     "slot": "front-3",
+     "like": "f1",
+     "shift": -0.02
+    },
+    "f4": {
+     "slot": "front-4",
+     "like": "f1",
+     "shift": 0.05
+    },
+    "f5": {
+     "slot": "front-5",
+     "like": "f1",
+     "shift": 0.01
+    },
+    "b1": {
+     "slot": "back-1",
+     "like": "f1",
+     "shift": 0.04
+    },
+    "b2": {
+     "slot": "back-2",
+     "like": "f1",
+     "shift": -0.01
+    },
+    "b3": {
+     "slot": "back-3",
+     "like": "f1",
+     "shift": 0.06
+    },
+    "b4": {
+     "slot": "back-4",
+     "like": "f1",
+     "shift": 0.02
+    }
+   },
+   "props": [
+    {
+     "prop": "window",
+     "args": {
+      "x": 58,
+      "y": 560,
+      "w": 200,
+      "h": 256,
+      "from": 0.5,
+      "to": 1.0
+     }
+    }
+   ],
+   "music": "warm"
+  },
+  {
+   "n": 2,
+   "staging": "blank",
+   "sees": "Three quick panels: the land, the timber, the tailor's table with the measuring tape.",
+   "pt": "Era um homem rijo do campo: agricultor, produtor florestal e alfaiate.",
+   "en": "He was a tough country man: a farmer, a timber grower and a tailor.",
+   "captions": {
+    "pt": [
+     "Era um homem *rijo do campo:*",
+     "agricultor, produtor florestal",
+     "*e alfaiate.*"
+    ],
+    "en": [
+     "He was a *tough country man:*",
+     "a farmer, a timber grower",
+     "*and a tailor.*"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "staging": "blank",
+   "sees": "Neighbours applaud, a label that says born storyteller falls off.",
+   "pt": "Um contador de histórias nato, diziam. Nada mais longe da verdade.",
+   "en": "A natural born storyteller, people would say. Nothing could be further from the truth.",
+   "captions": {
+    "pt": [
+     "Um contador de histórias nato, diziam.",
+     "*Nada mais longe da verdade.*"
+    ],
+    "en": [
+     "A natural born storyteller, people would say.",
+     "*Nothing could be further from the truth.*"
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "staging": "blank",
+   "sees": "The grandfather looks at people with the tape round his neck, as if taking their measure.",
+   "pt": "O que ele tinha era jeito para perceber o que move as pessoas.",
+   "en": "What he had was a talent for understanding what makes people tick.",
+   "captions": {
+    "pt": [
+     "O que ele tinha era jeito",
+     "para perceber *o que move as pessoas.*"
+    ],
+    "en": [
+     "What he had was a talent",
+     "for understanding *what makes people tick.*"
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "staging": "blank",
+   "sees": "Distracted audience. He stops, tilts his head, question mark.",
+   "pt": "E uma lição: quando não te prestam atenção, tenta perceber porquê.",
+   "en": "And one lesson: when people don't pay attention to you, try to understand why.",
+   "captions": {
+    "pt": [
+     "E uma lição:",
+     "quando não te prestam atenção,",
+     "*tenta perceber porquê.*"
+    ],
+    "en": [
+     "And one lesson:",
+     "when people don't pay attention to you,",
+     "*try to understand why.*"
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "staging": "blank",
+   "sees": "He watches, takes measures, rehearses a gesture. Heads come back up.",
+   "pt": "Observava as pessoas, estudava-as, e praticava.",
+   "en": "He observed the people around him, studied them, and practised.",
+   "captions": {
+    "pt": [
+     "Observava as pessoas,",
+     "estudava-as,",
+     "*e praticava.*"
+    ],
+    "en": [
+     "He observed the people around him,",
+     "studied them,",
+     "*and practised.*"
+    ]
+   }
+  },
+  {
+   "n": 7,
+   "staging": "blank",
+   "sees": "The child listening, then today's adult, with the same expression.",
+   "pt": "Ainda hoje guardo esses momentos gravados na memória.",
+   "en": "I still keep those moments engraved in my memory today.",
+   "captions": {
+    "pt": [
+     "Ainda hoje guardo esses momentos",
+     "*gravados na memória.*"
+    ],
+    "en": [
+     "I still keep those moments",
+     "*engraved in my memory* today."
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "staging": "blank",
+   "sees": "End card with the measuring tape.",
+   "pt": "É esse o poder das histórias.",
+   "en": "That is the power of stories.",
+   "captions": {
+    "pt": [
+     "É esse o poder",
+     "*das histórias.*"
+    ],
+    "en": [
+     "That is the power",
+     "*of stories.*"
+    ]
+   }
+  }
+ ]
+}

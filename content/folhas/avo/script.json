@@ -1,0 +1,81 @@
+{
+  "slug": "folha-avo",
+  "note": "Proposal sheet: three looks for the grandfather, same pose. Not a video.",
+  "format": {
+    "w": 1080,
+    "h": 1920
+  },
+  "cast": {
+    "A": {
+      "look": "avo-a"
+    },
+    "B": {
+      "look": "avo-b"
+    },
+    "C": {
+      "look": "avo-c"
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "staging": "sheet",
+      "nocap": true,
+      "pt": "folha",
+      "en": "sheet",
+      "cast": {
+        "A": {
+          "slot": "a",
+          "keys": [
+            {
+              "at": 0,
+              "pose": "rest"
+            },
+            {
+              "at": 0.5,
+              "pose": "tell-high",
+              "ease": "over"
+            }
+          ]
+        },
+        "B": {
+          "slot": "b",
+          "like": "A"
+        },
+        "C": {
+          "slot": "c",
+          "like": "A"
+        }
+      },
+      "props": [
+        {
+          "prop": "label",
+          "persist": true,
+          "args": {
+            "x": 200,
+            "y": 1400,
+            "text": "A"
+          }
+        },
+        {
+          "prop": "label",
+          "persist": true,
+          "args": {
+            "x": 540,
+            "y": 1400,
+            "text": "B"
+          }
+        },
+        {
+          "prop": "label",
+          "persist": true,
+          "args": {
+            "x": 880,
+            "y": 1400,
+            "text": "C"
+          }
+        }
+      ]
+    }
+  ]
+}
