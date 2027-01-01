@@ -1,4 +1,5 @@
-"""Contact sheet of a finished video: the middle of every line, then a frame just before and just after every cut.
+"""Contact sheet of a finished video: the middle of every line, then a frame just before and just after every cut,
+then the NBP card when the video ends on one.
 
     python scripts/contact_sheet.py <video.mp4> <build/meta.json> <out.jpg> [size] [columns]
 
@@ -13,6 +14,8 @@ SIZE = sys.argv[4] if len(sys.argv) > 4 else '270:480'; COLS = int(sys.argv[5]) 
 times = [s + d / 2 for s, d in zip(meta['S'], meta['D'])]
 for c in meta['ev']['cuts']:
     times += [c - 0.15, c + 0.15]
+if meta.get('outro') is not None:
+    times += [meta['outro'] + 0.5, meta['total'] - 1]
 tmp = tempfile.mkdtemp()
 for i, t in enumerate(times):
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{t:.3f}', '-i', video, '-frames:v', '1', '-vf', 'scale=' + SIZE,

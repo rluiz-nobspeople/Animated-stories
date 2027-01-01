@@ -9,7 +9,7 @@
   "author": "Ricardo Luiz",
   "url": "https://medium.com/outsystems-experts/how-to-win-over-every-audience-the-5-stages-of-successful-storytelling-84f2d6bebd49",
   "published": "2017-04-05",
-  "also": "Line 1 in Portuguese and the grandfather's three trades in line 2 are Ricardo's own words (2027-01-01)."
+  "also": "Line 2 in Portuguese and the grandfather's three trades in line 3 are Ricardo's own words (2027-01-01)."
  },
  "format": {
   "w": 1080,
@@ -19,7 +19,11 @@
   "pt": "ricardo",
   "en": "fable"
  },
- "note": "Played by src/film.html from these records (docs/SCENE_SPEC.md). The grandfather's look is proposal A without the moustache, chosen by Ricardo on 2027-01-01. English runs 42 s against a 35 s target: Ricardo chose to keep the approved text at that length (2027-01-01).",
+ "note": "Played by src/film.html from these records (docs/SCENE_SPEC.md). The grandfather's look is proposal A without the moustache, chosen by Ricardo on 2027-01-01. English runs 42 s against a 35 s target: Ricardo chose to keep the approved text at that length (2027-01-01). Line 1 (the problem the video opens on) and its English version were written by Claude, not taken from the article, for Ricardo's rule that every video opens on the problem it answers (2027-01-01); the answer is line 7. Pilot, waiting for his ear. The video ends on the NBP card (\"outro\").",
+ "outro": {
+  "card": "nbp",
+  "secs": 5
+ },
  "cast": {
   "avo": {
    "look": "avo"
@@ -68,11 +72,124 @@
   },
   "adulto": {
    "look": "grown"
+  },
+  "eu": {
+   "look": "presenter"
+  },
+  "c1": {
+   "look": "client-1"
+  },
+  "c2": {
+   "look": "client-2"
+  },
+  "c3": {
+   "look": "client-3"
   }
  },
  "scenes": [
   {
    "n": 1,
+   "staging": "meeting",
+   "sees": "A meeting room today. The presenter points at a slide of bullet points and nobody at the table looks: one on the phone, one with the chin in the hand, one with crossed arms. A question mark pops up.",
+   "pt": "Achas que prender uma sala é um dom com que se nasce?",
+   "en": "Think holding a room is a gift you are born with?",
+   "captions": {
+    "pt": [
+     "Achas que",
+     "*prender uma sala*",
+     "é um dom",
+     "*com que se nasce?*"
+    ],
+    "en": [
+     "Think *holding a room*",
+     "is a gift",
+     "*you are born with?*"
+    ]
+   },
+   "music": "doubt",
+   "cast": {
+    "eu": {
+     "slot": "speaker",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "point"
+      },
+      {
+       "at": 0.45,
+       "pose": "stop",
+       "dur": 0.6
+      },
+      {
+       "at": 0.85,
+       "pose": "neck",
+       "ease": "over",
+       "dur": 0.7
+      }
+     ],
+     "talk": [
+      [
+       -0.2,
+       0.4
+      ]
+     ]
+    },
+    "c1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "phone"
+      }
+     ]
+    },
+    "c2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "chin"
+      }
+     ]
+    },
+    "c3": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "cross",
+       "with": {
+        "brow": 0,
+        "browY": 2,
+        "smile": -0.12,
+        "lid": 0.45
+       }
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "prop": "slide",
+     "args": {
+      "x": 70,
+      "y": 590,
+      "w": 440,
+      "h": 300
+     }
+    },
+    {
+     "prop": "qmark",
+     "args": {
+      "x": 290,
+      "y": 470,
+      "at": 0.78
+     }
+    }
+   ]
+  },
+  {
+   "n": 2,
    "staging": "hall",
    "sees": "A full room, everyone turned to the grandfather, who tells a story standing. The window goes from day to night.",
    "pt": "O meu avô andou na escola apenas quatro anos, mas prendia uma sala cheia de pessoas durante horas.",
@@ -200,7 +317,7 @@
    "music": "confident"
   },
   {
-   "n": 2,
+   "n": 3,
    "staging": "trades",
    "sees": "Three quick panels: the land, the timber, the tailor's table with the measuring tape.",
    "pt": "Era um homem rijo do campo: agricultor, produtor florestal e alfaiate.",
@@ -335,7 +452,7 @@
    ]
   },
   {
-   "n": 3,
+   "n": 4,
    "staging": "hall",
    "sees": "Neighbours applaud, a label that says born storyteller falls off.",
    "pt": "Um contador de histórias nato, diziam. Nada mais longe da verdade.",
@@ -534,7 +651,7 @@
    }
   },
   {
-   "n": 4,
+   "n": 5,
    "staging": "counter",
    "sees": "The grandfather looks at people with the tape round his neck, as if taking their measure.",
    "pt": "O que ele tinha era jeito para perceber o que move as pessoas.",
@@ -616,7 +733,7 @@
    ]
   },
   {
-   "n": 5,
+   "n": 6,
    "staging": "hall",
    "sees": "Distracted audience. He stops, tilts his head, question mark.",
    "pt": "E uma lição: quando não te prestam atenção, tenta perceber porquê.",
@@ -809,7 +926,7 @@
    }
   },
   {
-   "n": 6,
+   "n": 7,
    "staging": "hall",
    "sees": "He watches, takes measures, rehearses a gesture. Heads come back up.",
    "pt": "Observava as pessoas, estudava-as, e praticava.",
@@ -926,7 +1043,7 @@
    }
   },
   {
-   "n": 7,
+   "n": 8,
    "staging": "memory",
    "sees": "The child listening, then today's adult, with the same expression.",
    "pt": "Ainda hoje guardo esses momentos gravados na memória.",
@@ -1041,7 +1158,7 @@
    ]
   },
   {
-   "n": 8,
+   "n": 9,
    "staging": "endcard",
    "sees": "End card with the measuring tape.",
    "pt": "É esse o poder das histórias.",
