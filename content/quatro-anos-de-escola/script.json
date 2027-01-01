@@ -19,7 +19,7 @@
   "pt": "ricardo",
   "en": "fable"
  },
- "note": "Played by src/film.html from these records (docs/SCENE_SPEC.md). The grandfather's look is proposal A without the moustache, chosen by Ricardo on 2027-01-01. English runs 42 s against a 35 s target: Ricardo chose to keep the approved text at that length (2027-01-01). Line 1 (the problem the video opens on) and its English version were written by Claude, not taken from the article, for Ricardo's rule that every video opens on the problem it answers (2027-01-01); the answer is line 7. Pilot, waiting for his ear. The video ends on the NBP card (\"outro\").",
+ "note": "Played by src/film.html from these records (docs/SCENE_SPEC.md). The grandfather's look is proposal A without the moustache, chosen by Ricardo on 2027-01-01. English runs 42 s against a 35 s target: Ricardo chose to keep the approved text at that length (2027-01-01). Line 1 (the problem the video opens on) and its English version were written by Claude, not taken from the article, for Ricardo's rule that every video opens on the problem it answers (2027-01-01); the answer is line 7. It is said over the separator that opens the video (\"sep\"), which took the place of a meeting room scene at his request. Pilot, waiting for his ear. The video ends on the NBP card (\"outro\").",
  "outro": {
   "card": "nbp",
   "secs": 5,
@@ -76,25 +76,14 @@
   },
   "adulto": {
    "look": "grown"
-  },
-  "eu": {
-   "look": "presenter"
-  },
-  "c1": {
-   "look": "client-1"
-  },
-  "c2": {
-   "look": "client-2"
-  },
-  "c3": {
-   "look": "client-3"
   }
  },
  "scenes": [
   {
    "n": 1,
-   "staging": "meeting",
-   "sees": "A meeting room today. The presenter points at a slide of bullet points and nobody at the table looks: one on the phone, one with the chin in the hand, one with crossed arms. A question mark pops up.",
+   "staging": "blank",
+   "sep": true,
+   "sees": "The separator that opens the video: the NBP monogram, the label \"O problema\" and the question, which comes up piece by piece as it is said.",
    "pt": "Achas que prender uma sala é um dom com que se nasce?",
    "en": "Think holding a room is a gift you are born with?",
    "captions": {
@@ -110,87 +99,7 @@
      "*you are born with?*"
     ]
    },
-   "music": "doubt",
-   "cast": {
-    "eu": {
-     "slot": "speaker",
-     "keys": [
-      {
-       "at": -0.3,
-       "pose": "point"
-      },
-      {
-       "at": 0.45,
-       "pose": "stop",
-       "dur": 0.6
-      },
-      {
-       "at": 0.85,
-       "pose": "neck",
-       "ease": "over",
-       "dur": 0.7
-      }
-     ],
-     "talk": [
-      [
-       -0.2,
-       0.4
-      ]
-     ]
-    },
-    "c1": {
-     "slot": "seat-1",
-     "keys": [
-      {
-       "at": -0.3,
-       "pose": "phone"
-      }
-     ]
-    },
-    "c2": {
-     "slot": "seat-2",
-     "keys": [
-      {
-       "at": -0.3,
-       "pose": "chin"
-      }
-     ]
-    },
-    "c3": {
-     "slot": "seat-3",
-     "keys": [
-      {
-       "at": -0.3,
-       "pose": "cross",
-       "with": {
-        "brow": 0,
-        "browY": 2,
-        "smile": -0.12,
-        "lid": 0.45
-       }
-      }
-     ]
-    }
-   },
-   "props": [
-    {
-     "prop": "slide",
-     "args": {
-      "x": 70,
-      "y": 590,
-      "w": 440,
-      "h": 300
-     }
-    },
-    {
-     "prop": "qmark",
-     "args": {
-      "x": 290,
-      "y": 470,
-      "at": 0.78
-     }
-    }
-   ]
+   "music": "doubt"
   },
   {
    "n": 2,

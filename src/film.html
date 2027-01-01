@@ -16,9 +16,9 @@ svg{position:absolute;left:0;top:0}
 @font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;src:url(../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2)}
 @font-face{font-family:'JetBrains Mono';font-weight:500;src:url(../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2)}
 #nbp{position:absolute;left:0;top:0;display:none;flex-direction:column;justify-content:center;box-sizing:border-box;padding:0 110px;background:#121212;color:#f3f2ee;font-family:Archivo,sans-serif}
-#nbp .mono{--s:240px;position:relative;display:flex;align-items:flex-end;box-sizing:border-box;width:var(--s);height:var(--s);padding:calc(var(--s)*.11);background:#f3f2ee;color:#121212;font-weight:900;font-stretch:70%;letter-spacing:-.02em;line-height:.8}
-#nbp .mono b{font-size:calc(var(--s)*.45);font-weight:900}
-#nbp .mono i{position:absolute;right:calc(var(--s)*.11);bottom:calc(var(--s)*.11);width:calc(var(--s)*.125);height:calc(var(--s)*.125);background:#d7ff3a}
+.mono{--s:240px;position:relative;display:flex;align-items:flex-end;box-sizing:border-box;width:var(--s);height:var(--s);padding:calc(var(--s)*.11);background:#f3f2ee;color:#121212;font-weight:900;font-stretch:70%;letter-spacing:-.02em;line-height:.8}
+.mono b{font-size:calc(var(--s)*.45);font-weight:900}
+.mono i{position:absolute;right:calc(var(--s)*.11);bottom:calc(var(--s)*.11);width:calc(var(--s)*.125);height:calc(var(--s)*.125);background:#d7ff3a}
 #nbp .hook{font-weight:900;font-stretch:70%;text-transform:uppercase;letter-spacing:-.02em;line-height:.96;font-size:136px;margin:76px 0 0;max-width:860px}
 #nbp .hook.long{font-size:100px}#nbp.land .hook.long{font-size:96px}
 #nbp .hook mark{background:#d7ff3a;color:#121212;padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -29,6 +29,18 @@ svg{position:absolute;left:0;top:0}
 #nbp .row{display:flex;align-items:center;gap:44px;margin-top:60px}
 #nbp .qr{position:static;width:300px;height:300px;flex:none;box-shadow:6px 6px 0 #d7ff3a}
 #nbp .hint{font:500 28px/1.5 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#b9b8b2}
+/* the separator that opens a video on its problem: same brand family as the card that closes it. Themes: ink (default), paper, film (the story's own paper and type). */
+#sep{position:absolute;left:0;top:0;display:none;flex-direction:column;justify-content:center;box-sizing:border-box;padding:0 100px 90px;font-family:Archivo,sans-serif;background:#121212;color:#f3f2ee}
+#sep .mono{--s:150px}
+#sep .lab{display:flex;align-items:center;gap:18px;font:500 32px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#b9b8b2;margin-top:84px}
+#sep .lab i{width:20px;height:20px;background:#d7ff3a}
+#sep .q{font-weight:900;font-stretch:70%;text-transform:uppercase;letter-spacing:-.02em;line-height:1.02;margin-top:34px;white-space:nowrap}
+#sep .q span{display:block}
+#sep .q b{font-weight:900;background:#d7ff3a;color:#121212;padding:0 .06em}
+#sep.paper{background:#f3f2ee;color:#121212}#sep.paper .mono{background:#121212;color:#f3f2ee}#sep.paper .lab{color:#5e5e59}
+#sep.film{background:#F1E8DA;color:#22304A;font-family:Fraunces,serif}#sep.film .lab{font:700 34px Inter,sans-serif;letter-spacing:.1em;color:#D9654B;margin-top:0}#sep.film .lab i{background:#D9654B}
+#sep.film .q{font-stretch:normal;text-transform:none;line-height:1.1}#sep.film .q b{background:none;color:#D9654B;padding:0}
+#sep.land{padding:0 150px 60px}
 #nbp.land{flex-direction:row;align-items:center;justify-content:space-between;padding:0 150px}
 #nbp.land .left{max-width:800px}#nbp.land .right{max-width:720px}
 #nbp.land .mono{--s:200px}#nbp.land .hook{font-size:132px;margin-top:64px;max-width:800px}
@@ -429,9 +441,20 @@ function nbpCard() { var c = NBP[LANG], own = FILM.outro.hook && FILM.outro.hook
   return `<div id="nbp" class="${LAND ? 'land' : ''}" style="width:${WD}px;height:${HT}px"><div class="left"><div id="nb0" class="mono"><b>NBP</b><i></i></div><div id="nb1" class="hook${own ? '' : ' long'}">${mk(own || c.help)}</div></div>
     <div class="right"><div id="nb2">${own ? `<p class="msg">${c.help.replace(/\*/g, '')}</p>` : ''}<div class="serv">${c.serv}</div></div><div id="nb3"><div class="url">nobspeople.com</div>
     <div class="row"><svg class="qr" viewBox="-2 -2 33 33" shape-rendering="crispEdges"><rect x="-2" y="-2" width="33" height="33" fill="#f3f2ee"/><path fill="#121212" d="${NBPQR}"/></svg><div class="hint">${c.hint}</div></div></div></div></div>`; }
-if (OUT) ['900 40px Archivo', '400 40px Archivo', '500 20px "JetBrains Mono"'].forEach(function (f) { document.fonts.load(f); });   // the card is hidden at the start: ask for its fonts now
+// ---------- the separator that opens a video ----------
+// Ricardo, 2027-01-01: the entrance is a separator that states the problem the video is going to solve. A scene with "sep" is
+// that separator: its line is narrated over it and its caption pieces come up one under the other as they are said, and stay.
+// "sep": true takes the look chosen for the channel; {"theme": "paper" | "film"} is for trying the others.
+var SEPLAB = { pt: 'O problema', en: 'The problem' }, SEPN = 0;
+SC.forEach(function (s, i) { if (s.sep && !SEPN) SEPN = i + 1; });
+function sepCard() { var s = SC[SEPN - 1], th = (s.sep && s.sep.theme) || 'ink', ch = chunks(s), longest = Math.max.apply(null, ch.map(function (c) { return c.replace(/<[^>]+>/g, '').length; }));
+  var fs = Math.min(LAND ? 170 : 150, Math.floor((WD - (LAND ? 300 : 200)) / (longest * (th == 'film' ? .5 : .32))));   // a first size from the longest piece; seek() shrinks it if the real text is wider (only once the font is in: the stand-in font is wider)
+  return `<div id="sep" class="${th}${LAND ? ' land' : ''}" style="width:${WD}px;height:${HT}px">${th == 'film' ? '' : '<div class="mono"><b>NBP</b><i></i></div>'}<div class="lab"><i></i>${SEPLAB[LANG]}</div>
+    <div id="sepq" class="q" style="font-size:${fs}px">${ch.map(function (c, i) { return `<span id="sq${i}">${c}</span>`; }).join('')}</div></div>`; }
+if (OUT || SEPN) ['900 40px Archivo', '400 40px Archivo', '500 20px "JetBrains Mono"'].forEach(function (f) { document.fonts.load(f); });   // the cards are hidden at the start: ask for their fonts now
 
 // ---------- build the page from the records ----------
+var CAPMAX = FILM.capMax || (LAND ? 60 : 32);
 function stOf(s) { return (s.staging || 'blank') + (s.set ? ':' + s.set : ''); }   // "set" makes a second instance of the same staging
 var STS = [], stages = {};
 SC.forEach(function (s, i) { var k = stOf(s); if (!stages[k]) { stages[k] = { key: k, def: STAGINGS[s.staging || 'blank']('st' + STS.length, s.stagingArgs || {}), chars: {}, props: [] }; STS.push(k); }
@@ -447,7 +470,7 @@ STS.forEach(function (k, si) { var st = stages[k], d = st.def; html += `<g id="S
   var frontFrom = d.frontFrom ? d.order.indexOf(d.frontFrom) : -1;
   ids.forEach(function (c, j) { var look = LOOKS[FILM.cast[c].look], id = 'c' + si + '_' + j; html += fig(id, look); CH.push({ id: id, name: c, st: k, look: look, place: d.places[st.chars[c].slot], n: CH.length, scenes: st.chars[c].scenes }); });
   html += d.front + st.props.filter(function (p) { return p.rec.front; }).map(propSvg).join('') + `</g>`; st.i = si; });
-html += `</g>${LAND ? `<rect y="${HT - 214}" width="${WD}" height="214" fill="${BG}"/>` : ''}<rect id="fade" width="${WD}" height="${HT}" fill="${BG}" opacity="0"/><rect width="${WD}" height="${HT}" filter="url(#grain)"/></svg><div id="cap"></div>` + (OUT ? nbpCard() : '');
+html += `</g>${LAND ? `<rect y="${HT - 214}" width="${WD}" height="214" fill="${BG}"/>` : ''}<rect id="fade" width="${WD}" height="${HT}" fill="${BG}" opacity="0"/><rect width="${WD}" height="${HT}" filter="url(#grain)"/></svg><div id="cap"></div>` + (SEPN ? sepCard() : '') + (OUT ? nbpCard() : '');
 var stage = document.getElementById('stage'); stage.style.width = WD + 'px'; stage.style.height = HT + 'px'; stage.innerHTML = html;
 if (LAND) { var cs = document.getElementById('cap').style; cs.left = cs.right = '150px'; cs.fontSize = '54px'; cs.lineHeight = '1.14'; }   // landscape: captions as a band under the picture
 
@@ -523,7 +546,6 @@ CH.forEach(function (ch) {
 });
 
 // ---------- captions: chunks shown one at a time, timed by character count; *...* is the highlight ----------
-var CAPMAX = FILM.capMax || (LAND ? 60 : 32);
 function autoChunks(txt) { var out = [], cur = ''; txt.split(' ').forEach(function (x) { var nx = cur ? cur + ' ' + x : x; if (cur && nx.length > CAPMAX) { out.push(cur); cur = x; } else cur = nx; if (/[,.:;?!]$/.test(x) && cur.length >= CAPMAX * .4) { out.push(cur); cur = ''; } }); if (cur) out.push(cur);
   if (out.length > 1 && out[out.length - 1].length < 12 && (out[out.length - 2] + out[out.length - 1]).length < CAPMAX * 1.3) { var l = out.pop(); out[out.length - 1] += ' ' + l; } return out; }
 // captions written by hand win; otherwise the line is cut at punctuation. "hl" lists phrases to highlight in either case.
@@ -540,11 +562,15 @@ window.seek = function (t) {
   var f = 0; CUTS.forEach(function (c) { f = Math.max(f, 1 - Math.abs(t - W(c)) / .14); }); $('fade').setAttribute('opacity', cl(f));
   var ch = chunks(SC[sc - 1]), tot = ch.reduce(function (s, c) { return s + c.replace(/<[^>]+>/g, '').length + 6; }, 0), accu = 0, cu = 0, st = 0;
   for (var i = 0; i < ch.length; i++) { var len = ch[i].replace(/<[^>]+>/g, '').length + 6, a0 = T(sc, accu / tot); if (t >= a0 - .12) { cu = i; st = a0 - .12; } accu += len; }
-  var e = EASE.out(seg(t, st, st + .28)); $('cap').innerHTML = (t < W(sc) + .1 || SC[sc - 1].nocap) ? '' : `<span style="display:block;opacity:${e};transform:translateY(${(1 - e) * 30}px)">${ch[cu]}</span>`;
+  var e = EASE.out(seg(t, st, st + .28)); $('cap').innerHTML = (t < W(sc) + .1 || SC[sc - 1].nocap || SC[sc - 1].sep) ? '' : `<span style="display:block;opacity:${e};transform:translateY(${(1 - e) * 30}px)">${ch[cu]}</span>`;
   var mid = SC[sc - 1].cap == 'center', dk = SC[sc - 1].dark, du = dk === true ? 1 : dk ? EASE.io(seg(t, T(sc, dk.from), T(sc, dk.to))) : 0;
   $('cap').style.top = LAND ? (mid ? '400px' : (HT - 196) + 'px') : (mid ? '640px' : '150px'); $('cap').style.textAlign = mid || LAND ? 'center' : 'left'; $('cap').style.color = du > 0 ? mix(NAVY, PAPER, du) : NAVY;
   PROBE = {}; CH.forEach(function (c) { if (c.st != cur) return; var o = !LISTED ? 1 : c.scenes.indexOf(sc) < 0 ? 0 : fadeOf(sc, t, c.scenes); $(c.id).setAttribute('display', o > 0 ? '' : 'none'); $(c.id).setAttribute('opacity', o); if (o > 0) drawChar(c, t); });
   stages[cur].props.forEach(function (p) { var n = p.n, a = p.rec.args || {}, on = p.rec.persist || n == sc || (p.rec.scenes && p.rec.scenes.indexOf(sc) >= 0), w = $('w_' + p.id); w.setAttribute('display', on ? '' : 'none'); if (on && LISTED && !p.rec.persist) w.setAttribute('opacity', fadeOf(sc, t, p.rec.scenes || [n])); if (on) PROPS[p.rec.prop].draw(p.id, t, { T: function (fr) { return T(n, fr); }, sc: sc, n: n, probe: PROBE }, a); });
+  if (SEPN) { var sp = $('sep'), on = sc == SEPN; sp.style.display = on ? 'flex' : 'none';   // there from the first frame with its first piece; the others rise as they are said; it leaves in the cut
+    if (on) { var q = $('sepq'); if (document.fonts.check('900 40px ' + (sp.className.indexOf('film') < 0 ? 'Archivo' : 'Fraunces')) && q.scrollWidth > q.clientWidth + 1) q.style.fontSize = Math.floor(parseFloat(q.style.fontSize) * q.clientWidth / q.scrollWidth) + 'px';
+      sp.style.opacity = SEPN < SC.length ? 1 - seg(t, W(SEPN + 1) - .14, W(SEPN + 1)) : 1; accu = 0;
+      for (var qi = 0; qi < ch.length; qi++) { var q0 = T(sc, accu / tot) - .12, qe = qi ? EASE.out(seg(t, q0, q0 + .3)) : 1, qs = $('sq' + qi).style; qs.opacity = qe; qs.transform = `translateY(${(1 - qe) * 34}px)`; accu += ch[qi].replace(/<[^>]+>/g, '').length + 6; } } }
   if (OUT) { var nb = $('nbp'), uo = t - OUT0; nb.style.display = uo > -.3 ? 'flex' : 'none';   // the card fades in over the last scene, then its four blocks rise one after the other
     if (uo > -.3) { nb.style.opacity = EASE.io(seg(uo, -.25, .1)); for (var bi = 0; bi < 4; bi++) { var be = EASE.out(seg(uo, .05 + bi * .22, .55 + bi * .22)), bs = $('nb' + bi).style; bs.opacity = be; bs.transform = `translateY(${(1 - be) * 36}px)`; } } }
   return { sc: sc, probe: PROBE };
