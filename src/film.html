@@ -12,11 +12,35 @@ svg{position:absolute;left:0;top:0}
 #cap{position:absolute;left:72px;right:72px;top:150px;font:900 76px/1.06 Fraunces;color:#22304A;letter-spacing:-.02em}
 #cap b{color:#D9654B;font-weight:900}
 #lab{position:absolute;left:0;right:0;font:700 40px Inter;color:#22304A;text-align:center}
+/* the NBP card that closes a video. Values from the NBP design system: ink, paper, highlight; Archivo 900 at 70% width; square corners; one hard shadow. */
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;src:url(../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2)}
+@font-face{font-family:'JetBrains Mono';font-weight:500;src:url(../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2)}
+#nbp{position:absolute;left:0;top:0;display:none;flex-direction:column;justify-content:center;box-sizing:border-box;padding:0 110px;background:#121212;color:#f3f2ee;font-family:Archivo,sans-serif}
+#nbp .mono{--s:240px;position:relative;display:flex;align-items:flex-end;box-sizing:border-box;width:var(--s);height:var(--s);padding:calc(var(--s)*.11);background:#f3f2ee;color:#121212;font-weight:900;font-stretch:70%;letter-spacing:-.02em;line-height:.8}
+#nbp .mono b{font-size:calc(var(--s)*.45);font-weight:900}
+#nbp .mono i{position:absolute;right:calc(var(--s)*.11);bottom:calc(var(--s)*.11);width:calc(var(--s)*.125);height:calc(var(--s)*.125);background:#d7ff3a}
+#nbp .hook{font-weight:900;font-stretch:70%;text-transform:uppercase;letter-spacing:-.02em;line-height:.96;font-size:136px;margin:76px 0 0;max-width:860px}
+#nbp .hook.long{font-size:100px}#nbp.land .hook.long{font-size:96px}
+#nbp .hook mark{background:#d7ff3a;color:#121212;padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#nbp .msg{font-size:50px;line-height:1.2;font-weight:400;max-width:860px;margin:52px 0 0}
+#nbp .serv{font:500 27px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#b9b8b2;margin-top:34px;white-space:nowrap}
+#nbp.land .serv:first-child{margin-top:0}
+#nbp .url{display:inline-block;font-weight:900;font-stretch:70%;text-transform:uppercase;letter-spacing:-.01em;font-size:100px;line-height:1;background:#d7ff3a;color:#121212;padding:12px 18px 6px;white-space:nowrap;margin-top:60px}
+#nbp .row{display:flex;align-items:center;gap:44px;margin-top:60px}
+#nbp .qr{position:static;width:300px;height:300px;flex:none;box-shadow:6px 6px 0 #d7ff3a}
+#nbp .hint{font:500 28px/1.5 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#b9b8b2}
+#nbp.land{flex-direction:row;align-items:center;justify-content:space-between;padding:0 150px}
+#nbp.land .left{max-width:800px}#nbp.land .right{max-width:720px}
+#nbp.land .mono{--s:200px}#nbp.land .hook{font-size:132px;margin-top:64px;max-width:800px}
+#nbp.land .msg{font-size:46px;margin-top:0}#nbp.land .serv{font-size:25px}
+#nbp.land .url{font-size:86px;margin-top:44px}#nbp.land .row{margin-top:48px;gap:40px}#nbp.land .qr{width:250px;height:250px}
 </style></head><body><div id="stage"></div>
 <script>
 var FILM = window.FILM, LANG = window.TIMING.lang, D = window.TIMING.durs, PRE = .35, POST = .45, TAIL = 1.4;
 var WD = FILM.format.w, HT = FILM.format.h, SC = FILM.scenes, LAND = WD > HT, LISTED = FILM.castRule == 'listed';
-var S = [], acc = 0; D.forEach(function (d) { S.push(acc + PRE); acc += PRE + d + POST; }); var TOTAL = acc + TAIL;
+var S = [], acc = 0; D.forEach(function (d) { S.push(acc + PRE); acc += PRE + d + POST; });
+// "outro": {"card": "nbp", "secs": 5} in the record adds the NBP card after the last scene, for that many seconds, under the music alone
+var OUT = FILM.outro ? (FILM.outro.secs || 5) : 0, OUT0 = acc + TAIL, TOTAL = OUT0 + OUT;
 function T(i, f) { return S[i - 1] + D[i - 1] * f; } function W(i) { return i > D.length ? acc : S[i - 1] - PRE; }
 
 // ---------- library: palette and figures ----------
@@ -393,6 +417,20 @@ var PROPS = {
   'label': { svg: function (id, a) { return `<g id="${id}"><g filter="url(#soft)"><rect x="${a.x - 56}" y="${a.y - 56}" width="112" height="112" rx="56" fill="${NAVY}"/></g><text x="${a.x}" y="${a.y + 22}" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="64" fill="${PAPER}">${a.text}</text></g>`; }, draw: function () {} }
 };
 
+// ---------- the NBP card (a fixed brand piece, the same in every video) ----------
+// Ricardo, 2027-01-01: "NBP", never the full name; the sentence that says what NBP helps to do is his; and the message must fit
+// the video. So the question on top is not here: each record gives its own in "outro.hook" (per language, *...* is the highlight),
+// drawn from what that video is about. Without one, his sentence is the headline. The monogram follows the design system's Logo component.
+var NBP = { pt: { help: 'Ajudamos a *criar e escalar* experiências, produtos e equipas.', serv: 'Consultoria · Desenvolvimento · Formação', hint: 'Ou ler o código<br>com a câmara' },
+            en: { help: 'We help you *build and scale* experiences, products and teams.', serv: 'Consulting · Development · Training', hint: 'Or scan the code<br>with your camera' } };
+// QR code for https://nobspeople.com (version 3, error level H, 29 modules), made with the Python package segno and read back from the rendered frame
+var NBPQR = 'M0 0h7v1h-7zM10 0h1v1h-1zM13 0h4v1h-4zM18 0h3v1h-3zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM12 1h1v1h-1zM17 1h4v1h-4zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM11 2h5v1h-5zM17 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM11 3h1v1h-1zM14 3h2v1h-2zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM11 4h4v1h-4zM16 4h2v1h-2zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h4v1h-4zM17 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h2v1h-2zM11 7h1v1h-1zM13 7h2v1h-2zM16 7h1v1h-1zM19 7h2v1h-2zM4 8h4v1h-4zM9 8h1v1h-1zM11 8h2v1h-2zM14 8h1v1h-1zM20 8h1v1h-1zM22 8h2v1h-2zM27 8h1v1h-1zM0 9h3v1h-3zM7 9h3v1h-3zM11 9h3v1h-3zM17 9h4v1h-4zM22 9h1v1h-1zM24 9h1v1h-1zM26 9h3v1h-3zM3 10h1v1h-1zM6 10h2v1h-2zM9 10h5v1h-5zM15 10h1v1h-1zM17 10h2v1h-2zM20 10h2v1h-2zM25 10h1v1h-1zM28 10h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM13 11h2v1h-2zM18 11h1v1h-1zM20 11h2v1h-2zM25 11h1v1h-1zM27 11h2v1h-2zM1 12h2v1h-2zM4 12h6v1h-6zM11 12h1v1h-1zM14 12h1v1h-1zM16 12h3v1h-3zM20 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM28 12h1v1h-1zM3 13h3v1h-3zM9 13h1v1h-1zM15 13h4v1h-4zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM0 14h2v1h-2zM3 14h1v1h-1zM5 14h2v1h-2zM8 14h3v1h-3zM14 14h5v1h-5zM24 14h1v1h-1zM28 14h1v1h-1zM1 15h1v1h-1zM4 15h1v1h-1zM8 15h3v1h-3zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h2v1h-2zM19 15h3v1h-3zM23 15h1v1h-1zM25 15h1v1h-1zM27 15h2v1h-2zM2 16h1v1h-1zM4 16h3v1h-3zM9 16h3v1h-3zM13 16h1v1h-1zM20 16h2v1h-2zM0 17h1v1h-1zM2 17h1v1h-1zM4 17h2v1h-2zM7 17h4v1h-4zM12 17h7v1h-7zM22 17h3v1h-3zM28 17h1v1h-1zM3 18h4v1h-4zM8 18h2v1h-2zM11 18h1v1h-1zM16 18h1v1h-1zM20 18h1v1h-1zM23 18h1v1h-1zM25 18h2v1h-2zM28 18h1v1h-1zM2 19h3v1h-3zM7 19h1v1h-1zM11 19h2v1h-2zM14 19h1v1h-1zM17 19h1v1h-1zM19 19h2v1h-2zM24 19h2v1h-2zM27 19h1v1h-1zM0 20h3v1h-3zM4 20h3v1h-3zM8 20h1v1h-1zM12 20h1v1h-1zM17 20h2v1h-2zM20 20h5v1h-5zM27 20h1v1h-1zM8 21h1v1h-1zM10 21h3v1h-3zM15 21h2v1h-2zM19 21h2v1h-2zM24 21h1v1h-1zM26 21h3v1h-3zM0 22h7v1h-7zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h5v1h-5zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h1v1h-1zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h3v1h-3zM14 23h1v1h-1zM18 23h3v1h-3zM24 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h1v1h-1zM11 24h1v1h-1zM13 24h2v1h-2zM17 24h8v1h-8zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM9 25h3v1h-3zM13 25h2v1h-2zM16 25h1v1h-1zM23 25h1v1h-1zM25 25h3v1h-3zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM9 26h4v1h-4zM16 26h2v1h-2zM19 26h3v1h-3zM27 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM20 27h4v1h-4zM25 27h1v1h-1zM27 27h2v1h-2zM0 28h7v1h-7zM9 28h1v1h-1zM11 28h1v1h-1zM14 28h5v1h-5zM20 28h3v1h-3zM24 28h2v1h-2zM27 28h1v1h-1z';
+function nbpCard() { var c = NBP[LANG], own = FILM.outro.hook && FILM.outro.hook[LANG], mk = function (x) { return x.replace(/\*([^*]+)\*/g, '<mark>$1</mark>'); };
+  return `<div id="nbp" class="${LAND ? 'land' : ''}" style="width:${WD}px;height:${HT}px"><div class="left"><div id="nb0" class="mono"><b>NBP</b><i></i></div><div id="nb1" class="hook${own ? '' : ' long'}">${mk(own || c.help)}</div></div>
+    <div class="right"><div id="nb2">${own ? `<p class="msg">${c.help.replace(/\*/g, '')}</p>` : ''}<div class="serv">${c.serv}</div></div><div id="nb3"><div class="url">nobspeople.com</div>
+    <div class="row"><svg class="qr" viewBox="-2 -2 33 33" shape-rendering="crispEdges"><rect x="-2" y="-2" width="33" height="33" fill="#f3f2ee"/><path fill="#121212" d="${NBPQR}"/></svg><div class="hint">${c.hint}</div></div></div></div></div>`; }
+if (OUT) ['900 40px Archivo', '400 40px Archivo', '500 20px "JetBrains Mono"'].forEach(function (f) { document.fonts.load(f); });   // the card is hidden at the start: ask for its fonts now
+
 // ---------- build the page from the records ----------
 function stOf(s) { return (s.staging || 'blank') + (s.set ? ':' + s.set : ''); }   // "set" makes a second instance of the same staging
 var STS = [], stages = {};
@@ -409,7 +447,7 @@ STS.forEach(function (k, si) { var st = stages[k], d = st.def; html += `<g id="S
   var frontFrom = d.frontFrom ? d.order.indexOf(d.frontFrom) : -1;
   ids.forEach(function (c, j) { var look = LOOKS[FILM.cast[c].look], id = 'c' + si + '_' + j; html += fig(id, look); CH.push({ id: id, name: c, st: k, look: look, place: d.places[st.chars[c].slot], n: CH.length, scenes: st.chars[c].scenes }); });
   html += d.front + st.props.filter(function (p) { return p.rec.front; }).map(propSvg).join('') + `</g>`; st.i = si; });
-html += `</g>${LAND ? `<rect y="${HT - 214}" width="${WD}" height="214" fill="${BG}"/>` : ''}<rect id="fade" width="${WD}" height="${HT}" fill="${BG}" opacity="0"/><rect width="${WD}" height="${HT}" filter="url(#grain)"/></svg><div id="cap"></div>`;
+html += `</g>${LAND ? `<rect y="${HT - 214}" width="${WD}" height="214" fill="${BG}"/>` : ''}<rect id="fade" width="${WD}" height="${HT}" fill="${BG}" opacity="0"/><rect width="${WD}" height="${HT}" filter="url(#grain)"/></svg><div id="cap"></div>` + (OUT ? nbpCard() : '');
 var stage = document.getElementById('stage'); stage.style.width = WD + 'px'; stage.style.height = HT + 'px'; stage.innerHTML = html;
 if (LAND) { var cs = document.getElementById('cap').style; cs.left = cs.right = '150px'; cs.fontSize = '54px'; cs.lineHeight = '1.14'; }   // landscape: captions as a band under the picture
 
@@ -507,10 +545,12 @@ window.seek = function (t) {
   $('cap').style.top = LAND ? (mid ? '400px' : (HT - 196) + 'px') : (mid ? '640px' : '150px'); $('cap').style.textAlign = mid || LAND ? 'center' : 'left'; $('cap').style.color = du > 0 ? mix(NAVY, PAPER, du) : NAVY;
   PROBE = {}; CH.forEach(function (c) { if (c.st != cur) return; var o = !LISTED ? 1 : c.scenes.indexOf(sc) < 0 ? 0 : fadeOf(sc, t, c.scenes); $(c.id).setAttribute('display', o > 0 ? '' : 'none'); $(c.id).setAttribute('opacity', o); if (o > 0) drawChar(c, t); });
   stages[cur].props.forEach(function (p) { var n = p.n, a = p.rec.args || {}, on = p.rec.persist || n == sc || (p.rec.scenes && p.rec.scenes.indexOf(sc) >= 0), w = $('w_' + p.id); w.setAttribute('display', on ? '' : 'none'); if (on && LISTED && !p.rec.persist) w.setAttribute('opacity', fadeOf(sc, t, p.rec.scenes || [n])); if (on) PROPS[p.rec.prop].draw(p.id, t, { T: function (fr) { return T(n, fr); }, sc: sc, n: n, probe: PROBE }, a); });
+  if (OUT) { var nb = $('nbp'), uo = t - OUT0; nb.style.display = uo > -.3 ? 'flex' : 'none';   // the card fades in over the last scene, then its four blocks rise one after the other
+    if (uo > -.3) { nb.style.opacity = EASE.io(seg(uo, -.25, .1)); for (var bi = 0; bi < 4; bi++) { var be = EASE.out(seg(uo, .05 + bi * .22, .55 + bi * .22)), bs = $('nb' + bi).style; bs.opacity = be; bs.transform = `translateY(${(1 - be) * 36}px)`; } } }
   return { sc: sc, probe: PROBE };
 };
 var SFX = []; STS.forEach(function (k) { stages[k].props.forEach(function (p) { var d = PROPS[p.rec.prop]; if (d.sound) SFX = SFX.concat(d.sound(p.rec.args || {}, { T: function (fr) { return T(p.n, fr); } })); }); });
 var MOODS = []; SC.forEach(function (s, i) { if (s.music) MOODS.push({ name: s.music, start: W(i + 1) }); });
-window.TOTAL = TOTAL; window.META = { S: S, D: D, W: D.map(function (_, i) { return W(i + 1); }), moods: MOODS, ev: { cuts: CUTS.map(W), sfx: SFX } };
+window.TOTAL = TOTAL; window.META = { S: S, D: D, W: D.map(function (_, i) { return W(i + 1); }), moods: MOODS, ev: { cuts: CUTS.map(W), sfx: SFX }, outro: OUT ? OUT0 : null };
 window.seek(0);
 </script></body></html>

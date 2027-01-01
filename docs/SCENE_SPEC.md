@@ -32,6 +32,12 @@ Rules that make it language independent:
 - Captions are chunks shown one at a time, timed by character count across the line. `*...*` marks the highlight.
 - Text shown inside a scene (chips, labels) lives in the record per language, never in the drawing.
 
+## How a video opens and ends
+
+- The first scene states the problem the video answers (Ricardo's rule, 2027-01-01). It is a scene like any other: a line, captions, a staging.
+- `"outro": { "card": "nbp", "secs": 5, "hook": { "pt": "A tua equipa *não prende a sala?*", "en": "..." } }` at the top of the record adds the NBP card after the last scene, for that many seconds, under the music alone. `hook` is the message of that video, tied to what the video is about (`*...*` is the highlight); without it the sentence on what NBP helps to do becomes the headline. The rest of the card is one fixed piece in `src/film.html` (monogram, that sentence, the three services, address, QR code), in Portuguese or English by the language of the render, upright or landscape by the format. Its fonts come from `npm install` (`@fontsource-variable/archivo`, `@fontsource/jetbrains-mono`). A record without `outro` plays as before.
+- `build/meta.json` carries `outro`, the second at which the card starts; `scripts/contact_sheet.py` adds two frames of it to the sheet.
+
 ## Libraries the records point at
 
 | Library | In the pilot | Needed soon |
