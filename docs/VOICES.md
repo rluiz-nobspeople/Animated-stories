@@ -9,12 +9,13 @@ Each video request carries the narrator choice: female or male. It is an option 
 | Language | Voice | Engine | Notes |
 |---|---|---|---|
 | PT-PT, female | Raquel (`pt-PT-RaquelNeural`), rate -8% | Microsoft neural | Ricardo already uses her in other videos. The slower take is the approved one |
-| PT-PT, male | Duarte (`pt-PT-DuarteNeural`) | Microsoft neural | Used in the pilot: first-person story told by a man |
+| PT-PT, male | `ricardo`: Ricardo's own voice, cloned | Sopro V2, open source, Apache 2.0, on his computer | Approved on 2027-01-01 after the pilot of short 2: "está aprovado, fica a voz PT-PT". The voice for published PT-PT videos |
+| PT-PT, male, drafts only | Duarte (`pt-PT-DuarteNeural`) | Microsoft neural | Narrated the pilot and the draft v1 of the series. Not for publishing without Azure Speech |
 | EN, male | Fable (`bm_fable`, UK) | Kokoro, open source, Apache 2.0 | Ricardo's pick ("UK 2") |
 
 Rejected: every open-source Portuguese voice tried (Piper "tugão", Chatterbox imitating it, Kokoro Brazilian voices). Ricardo found the accents odd or Brazilian. Chatterbox was also unstable in Portuguese: one take stumbled, one ran on with noise after the last word.
 
-Not yet tried: cloning Ricardo's own voice from a 30 to 60 second clean recording. Also unconfirmed and untested from here: Microsoft Fernanda, Amazon Polly Inês, Google pt-PT voices, ElevenLabs.
+The one open route that passed: Sopro V2 cloning Ricardo's own voice (see "Leaving Microsoft" below). The female PT-PT voice is still Raquel, a Microsoft voice, so a video with a female narrator in PT-PT has the same licence question open. Unconfirmed and untested from here: Microsoft Fernanda, Amazon Polly Inês, Google pt-PT voices, ElevenLabs.
 
 ## Measured narration length for the pilot script
 
@@ -81,6 +82,7 @@ Audition v1 (2027-01-01, on his computer, waiting for his ear): the three openin
 - Pilot v1 (same day, waiting for his ear): short 2 in PT with that voice, `Quatro anos de escola PT piloto voz Ricardo v1.mp4`, 38.4 s against about 33 s with Duarte (estimated from the line lengths: narration 33.5 s against 28.1 s) and a 35 s target, because this voice reads slower. Scenes untouched. Its contact sheet and narration are in `apoio`.
 - The route is in the engine as the voice `ricardo` (`src/voice_sopro.py`, run in the voices environment, see README). The whole script is read once per seed (11, 7, 23, 42, 5), every take is transcribed back with faster-whisper (`large-v3-turbo`) and measured, and per line the first take that passes both checks is used. Seed 11 first, because that is the take he chose by ear.
 - What the check found in the pilot's 40 takes: 14 takes with a word heard differently, all in three lines. Line 1: "há apenas" for "apenas" in four takes of five. Line 2: "rígido" for "rijo" or a slurred "produtor florestal" in four of five, and the slurred one is the take of audition C that he liked. Line 7: "guarda" for "guardo" in three of five. Each of those lines had a take heard word for word, and that one was used: seed 11 for lines 1, 3, 4, 5 and 6, seed 5 for line 2, seed 23 for line 7, seed 7 for line 8 (seed 11 read it 27% longer than the median). The recogniser can be wrong in either direction, so this is a filter, not proof.
+- Ricardo on pilot v1: "está aprovado, fica a voz PT-PT". He asked for no line to be changed.
 - The prepared reference is `models/voz-ricardo-ref.wav` on his computer (his second recording from 1.3 s to 16.2 s, high-pass at 70 Hz, 5 dB of gain, 24 kHz mono).
 - Installed for the audition, outside git: `build/venv-vozes` (its own Python environment, with `tts_eu_pt` 0.1.1, `sopro` 2.2.0 and, since the pilot, `faster-whisper` 1.2.1; the engine finds it there until a `.venv-vozes` exists) and `build/audicao-vozes/` (scripts, model cache). Deleting the two folders removes everything.
 
