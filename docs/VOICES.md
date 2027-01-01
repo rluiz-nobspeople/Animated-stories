@@ -70,6 +70,8 @@ Audition v1 (2027-01-01, on his computer, waiting for his ear): the three openin
 - Both ran on CPU, faster than real time. The Kokoro lines start with about 0.4 s of silence, which the engine's trim removes.
 - The Sopro sample clones the Kokoro audition, not a person: Ricardo had not recorded his voice yet. It shows Sopro's accent, not the voice a video would have. With Sopro the last line came out at 3.7 s against 5.9 s with Kokoro: listen for missing words.
 - Neither sample was transcribed back: his computer has no recogniser installed, and for PT-PT it proves little anyway.
+- Ricardo on audition v1: the Sopro sample is "excelente em termos de dicção, mas falta só emoção e um pouco de entoação". He said nothing about the plain Kokoro sample.
+- Audition v2 (same day, waiting for his ear), four Sopro files named `... audição voz Sopro v2 A` to `D`. A and B keep the Kokoro model voice and raise the sampling (A: temperature 1.0; B: temperature 1.15, top_p 0.95, top_k 50). C and D take the English narrator Fable as the model voice (C: temperature 0.8, the default; D: 1.0). All with 4 solver steps instead of 2. Sopro has no emotion control: what it offers is the sampling and the reference, so an expressive reference is the real lever, and Ricardo's own reading is the one not yet tried.
 - Installed for the audition, outside git: `build/venv-vozes` (its own Python environment, with `tts_eu_pt` 0.1.1 and `sopro` 2.2.0) and `build/audicao-vozes/` (scripts, model cache). Deleting the two folders removes everything.
 
 ## Checking narration
