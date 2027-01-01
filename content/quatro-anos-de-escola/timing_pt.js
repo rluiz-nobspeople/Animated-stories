@@ -1,0 +1,1 @@
+window.TIMING={"lang": "pt", "voice": "duarte", "durs": [4.42, 3.69, 4.3, 2.47, 3.5, 2.9, 2.45, 1.44]};

@@ -10,15 +10,18 @@ def hz(n): return 440 * 2 ** ((n - 69) / 12)
 BEAT = .6; BAR = 2.4
 # chord = (bass, [pad notes])
 C = {'D': (38, [57, 62, 66, 69]), 'Dadd9': (38, [57, 62, 64, 69]), 'Bm': (35, [59, 62, 66, 69]), 'G': (43, [59, 62, 67, 71]), 'A': (45, [57, 61, 64, 69]), 'Asus': (45, [57, 62, 64, 69]), 'Em': (40, [59, 64, 67, 71]), 'F#m': (42, [57, 61, 66, 69]), 'D/F#': (42, [57, 62, 66, 74]), 'A/C#': (37, [57, 64, 69, 73]), 'Gadd9': (43, [59, 62, 69, 71])}
-# sections follow the story: each has its own chords, arpeggio pattern, melody and drum level
-SECT = [
- dict(name='confident', start=W[0], chords=['D', 'Bm', 'G', 'A'], arp=[0, 2, 1, 3, 2, 1, 3, 2], arpg=.55, kick=.0, mel=[(0, 9, 2), (2, 7, 1), (3, 6, 1)], melg=.0, pad=.8),
- dict(name='doubt', start=W[1], chords=['Bm', 'Em', 'G', 'F#m'], arp=[0, None, 2, None, 1, None, 3, None], arpg=.38, kick=.0, mel=[(0, 6, 3), (3, 4, 1)], melg=.5, pad=1.0),
- dict(name='stop', start=W[2], chords=['Em', 'Asus'], arp=[0, None, None, 2, None, None, 1, None], arpg=.3, kick=.0, mel=[], melg=0, pad=.9),
- dict(name='listen', start=W[3], chords=['G', 'D/F#', 'Em', 'Asus'], arp=[0, 1, 2, 3, 2, 1, 2, 3], arpg=.42, kick=.35, mel=[(0, 7, 2), (2, 9, 1.5), (3.5, 11, .5)], melg=.75, pad=.9),
- dict(name='build', start=W[5], chords=['D', 'A/C#', 'Bm', 'G'], arp=[0, 2, 1, 3, 0, 2, 3, 1], arpg=.6, kick=.7, mel=[(0, 9, 1), (1, 11, 1), (2, 14, 1.5), (3.5, 11, .5)], melg=.85, pad=.85),
- dict(name='release', start=W[6], chords=['G', 'A', 'D', 'Bm'], arp=[0, 1, 2, 3, 3, 2, 1, 2], arpg=.6, kick=.8, mel=[(0, 14, 1.5), (1.5, 11, .5), (2, 12, 1), (3, 9, 1)], melg=1.0, pad=1.0),
- dict(name='resolve', start=W[7], chords=['Gadd9', 'Dadd9', 'Dadd9'], arp=[0, None, 2, None, 1, None, 3, None], arpg=.4, kick=.0, mel=[(0, 9, 2), (2, 14, 2)], melg=.9, pad=1.0)]
+# moods: each has its own chords, arpeggio pattern, melody and drum level. A film names one per scene in its script.json
+# ("music"); the player passes them on as meta["moods"]. Without that list the pilot's own sequence is used.
+MOODS = {
+ 'confident': dict(chords=['D', 'Bm', 'G', 'A'], arp=[0, 2, 1, 3, 2, 1, 3, 2], arpg=.55, kick=.0, mel=[(0, 9, 2), (2, 7, 1), (3, 6, 1)], melg=.0, pad=.8),
+ 'doubt': dict(chords=['Bm', 'Em', 'G', 'F#m'], arp=[0, None, 2, None, 1, None, 3, None], arpg=.38, kick=.0, mel=[(0, 6, 3), (3, 4, 1)], melg=.5, pad=1.0),
+ 'stop': dict(chords=['Em', 'Asus'], arp=[0, None, None, 2, None, None, 1, None], arpg=.3, kick=.0, mel=[], melg=0, pad=.9),
+ 'listen': dict(chords=['G', 'D/F#', 'Em', 'Asus'], arp=[0, 1, 2, 3, 2, 1, 2, 3], arpg=.42, kick=.35, mel=[(0, 7, 2), (2, 9, 1.5), (3.5, 11, .5)], melg=.75, pad=.9),
+ 'build': dict(chords=['D', 'A/C#', 'Bm', 'G'], arp=[0, 2, 1, 3, 0, 2, 3, 1], arpg=.6, kick=.7, mel=[(0, 9, 1), (1, 11, 1), (2, 14, 1.5), (3.5, 11, .5)], melg=.85, pad=.85),
+ 'release': dict(chords=['G', 'A', 'D', 'Bm'], arp=[0, 1, 2, 3, 3, 2, 1, 2], arpg=.6, kick=.8, mel=[(0, 14, 1.5), (1.5, 11, .5), (2, 12, 1), (3, 9, 1)], melg=1.0, pad=1.0),
+ 'resolve': dict(chords=['Gadd9', 'Dadd9', 'Dadd9'], arp=[0, None, 2, None, 1, None, 3, None], arpg=.4, kick=.0, mel=[(0, 9, 2), (2, 14, 2)], melg=.9, pad=1.0)}
+PLAN = m.get('moods') or [dict(name=n, start=W[i]) for n, i in [('confident', 0), ('doubt', 1), ('stop', 2), ('listen', 3), ('build', 5), ('release', 6), ('resolve', 7)]]
+SECT = [dict(MOODS[x['name']], name=x['name'], start=x['start']) for x in PLAN]
 SCALE = [50, 52, 54, 57, 59, 62, 64, 66, 69, 71, 74, 76, 78, 81, 83, 86]   # D major pentatonic degrees
 dry = np.zeros(N); wet_in = np.zeros(N)
 def add(buf, start, sig):
@@ -63,7 +66,7 @@ for b in range(nb):
     if s['kick'] > 0:
         for j in range(4):
             st = t0 + j * BEAT
-            if any(abs(st - c) < .45 for c in m['ev']['cuts']) or st > W[7] - .4: continue
+            if any(abs(st - c) < .45 for c in m['ev']['cuts']) or st > W[-1] - .4: continue
             Lk = int(.25 * SR); tk = np.arange(Lk) / SR; f = 46 + 50 * np.exp(-tk * 30)
             add(dry, st, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tk * 15) * .34 * s['kick'] * (1 if j % 2 == 0 else .7))
             Lh = int(.12 * SR); h = rng.standard_normal(Lh) * np.exp(-np.arange(Lh) / SR * 38); h = sosfilt(butter(2, 5000, 'hp', fs=SR, output='sos'), h)
@@ -76,11 +79,17 @@ def bell(at, n, g=.3):
 def whoosh(at, dur=.9, g=.12):
     L = int(dur * SR); x = rng.standard_normal(L); x = sosfilt(butter(2, [500, 5000], 'bp', fs=SR, output='sos'), x); tb = np.arange(L) / SR
     add(dry, at - dur / 2, x * np.exp(-((tb - dur / 2) / (dur / 5)) ** 2) * g)
-bell(m['ev']['clock'], 81, .22); bell(m['ev']['clock'] + .12, 76, .16)
-for i, c in enumerate(m['ev']['cards']): bell(c + .2, [74, 78, 81][i], .24)
-for c in m['ev']['cuts']: whoosh(c)
-whoosh(m['ev']['ice'] + .1, .5, .22); bell(m['ev']['ice'] + .05, 93, .13); bell(m['ev']['ice'] + .16, 88, .11)
-bell(m['ev']['end'], 74, .24); bell(m['ev']['end'] + .1, 81, .2)
+if 'sfx' in m['ev']:   # a film from records: its props say which sounds they want
+    for e in m['ev']['sfx']:
+        if e['kind'] == 'bell': bell(e['t'], e['n'], e.get('g', .2))
+        else: whoosh(e['t'], .5, e.get('g', .16))
+    for c in m['ev']['cuts']: whoosh(c)
+else:                  # the pilot's hand-placed sounds
+    bell(m['ev']['clock'], 81, .22); bell(m['ev']['clock'] + .12, 76, .16)
+    for i, c in enumerate(m['ev']['cards']): bell(c + .2, [74, 78, 81][i], .24)
+    for c in m['ev']['cuts']: whoosh(c)
+    whoosh(m['ev']['ice'] + .1, .5, .22); bell(m['ev']['ice'] + .05, 93, .13); bell(m['ev']['ice'] + .16, 88, .11)
+    bell(m['ev']['end'], 74, .24); bell(m['ev']['end'] + .1, 81, .2)
 # reverb: one soft hall glues the layers together
 Lr = int(2.4 * SR); ir = rng.standard_normal(Lr) * np.exp(-np.arange(Lr) / SR * 2.6); ir = sosfilt(butter(2, [250, 4200], 'bp', fs=SR, output='sos'), ir); ir /= np.sqrt(np.sum(ir ** 2))
 wet = fftconvolve(wet_in, ir)[:N]
@@ -98,7 +107,17 @@ k = int(.5 * SR); duck = np.convolve(duck, np.hanning(k) / np.hanning(k).sum(), 
 mus = mus / np.abs(mus).max() * .52 * duck
 fi = int(.5 * SR); fo = int(2.2 * SR); mus[:fi] *= np.linspace(0, 1, fi); mus[-fo:] *= np.linspace(1, 0, fo) ** 1.5
 vo = vo / np.abs(vo).max() * .86
-mix = np.tanh(mus + vo); mix = mix / np.abs(mix).max() * .89
+mix = np.tanh(mus + vo); mix = mix / np.abs(mix).max() * .86
+# A peaky voice (the English one) leaves the mix well under the target level even with the peak at the ceiling.
+# Then, and only then, raise it with a look-ahead limiter: gain up to the target, peaks held under the ceiling.
+def level(x): return 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
+if level(mix) < -20:
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
+    for _ in range(3):
+        g = 10 ** ((-19 - level(mix)) / 20); y = mix * g
+        red = np.minimum(1, .8 / np.maximum(np.abs(y), 1e-9)); red = minimum_filter1d(red, int(.006 * SR)); red = uniform_filter1d(red, int(.004 * SR)); red = np.minimum(red, minimum_filter1d(uniform_filter1d(red, int(.08 * SR)), int(.004 * SR)))
+        mix = y * red
+    mix = np.clip(mix, -.8, .8)   # the AAC encode adds up to half a dB on peaks: leave room under -1 dB
 sf.write(out, np.stack([mix, mix], 1), SR); sf.write(out.replace('.wav', '_music.wav'), mus / np.abs(mus).max() * .7, SR)
 print(' | '.join(f"{a}s {20 * np.log10(np.sqrt(np.mean(mix[a * SR:(a + 4) * SR] ** 2)) + 1e-9):.1f}" for a in range(0, int(total), 4)))
 print('music only:', ' | '.join(f"{20 * np.log10(np.sqrt(np.mean(mus[a * SR:(a + 4) * SR] ** 2)) + 1e-9):.1f}" for a in range(0, int(total), 4)))

@@ -2,7 +2,7 @@
 # Build one short in one language.
 #   scripts/build.sh content/perdi-a-sala pt duarte "Perdi a sala PT"
 #   scripts/build.sh content/perdi-a-sala en fable  "I lost the room EN"
-# Add SKIP_VOICE=1 to reuse narration already in build/voice.
+# Add SKIP_VOICE=1 to reuse narration already made. VOICE_DIR=build/voice-<slug> keeps one video's narration apart from another's.
 set -euo pipefail
 CONTENT=$1; LANG_=$2; VOICE=$3; NAME=${4:-short-$LANG_}
 
@@ -29,12 +29,14 @@ command -v ffmpeg >/dev/null 2>&1 && command -v ffprobe >/dev/null 2>&1 || { ech
 export PATH
 
 mkdir -p build out
+# A script.json with a "cast" is a film in records: it plays in the generic player (src/film.html), not in the pilot's page.
+if grep -q '"cast"' "$CONTENT/script.json"; then export FILM="$CONTENT" FILM_LANG="$LANG_"; fi
 [ "${SKIP_VOICE:-0}" = 1 ] || "$PYTHON" src/voice.py "$CONTENT" "$LANG_" "$VOICE"
 cp "$CONTENT/timing_$LANG_.js" src/timing.js
 node src/render.js meta
 echo "--- motion check (FLAG lines need a look) ---"
 node src/render.js check
-"$PYTHON" src/audio.py "$VOICE" build/meta.json build/mix.wav build/voice
+"$PYTHON" src/audio.py "$VOICE" build/meta.json build/mix.wav "${VOICE_DIR:-build/voice}"
 FRAMES=$("$PYTHON" -c "import json;print(round(json.load(open('build/meta.json'))['total']*30))"); HALF=$((FRAMES/2))
 node src/render.js video build/a.mp4 0 "$HALF" & node src/render.js video build/b.mp4 "$HALF" "$FRAMES" & wait
 printf "file 'a.mp4'\nfile 'b.mp4'\n" > build/list.txt

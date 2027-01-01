@@ -1,0 +1,3251 @@
+{
+ "slug": "a-montanha-do-meu-avo",
+ "title": {
+  "pt": "A montanha que o meu avô me ensinou",
+  "en": "The mountain my grandfather taught me"
+ },
+ "source": {
+  "title": "How to Win Over Every Audience: The 5 Stages of Successful Storytelling",
+  "author": "Ricardo Luiz",
+  "url": "https://medium.com/outsystems-experts/how-to-win-over-every-audience-the-5-stages-of-successful-storytelling-84f2d6bebd49",
+  "published": "2017-04-05"
+ },
+ "format": {
+  "w": 1920,
+  "h": 1080
+ },
+ "voices_used": {
+  "pt": "duarte",
+  "en": "fable"
+ },
+ "castRule": "listed",
+ "cast": {
+  "avo": {
+   "look": "avo"
+  },
+  "menino": {
+   "look": "kid"
+  },
+  "eu": {
+   "look": "presenter"
+  },
+  "c1": {
+   "look": "client-1"
+  },
+  "c2": {
+   "look": "client-2"
+  },
+  "c3": {
+   "look": "client-3"
+  },
+  "n1": {
+   "look": "v-scarf-coral"
+  },
+  "n2": {
+   "look": "v-cap-teal"
+  },
+  "n3": {
+   "look": "v-beard-must"
+  },
+  "a1": {
+   "look": "v-curls-navy"
+  },
+  "a2": {
+   "look": "v-bob-teal"
+  },
+  "a3": {
+   "look": "v-short-must"
+  },
+  "m1": {
+   "look": "mate-1"
+  },
+  "m2": {
+   "look": "mate-2"
+  }
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "sees": "O avô, um homem rijo do campo, sentado, a criança a ouvir. Ao fundo, montanhas.",
+   "pt": "O meu avô andou na escola apenas quatro anos, mas prendia uma sala cheia de pessoas durante horas.",
+   "en": "My grandfather went to school for just four years, but he could hold a room full of people for hours.",
+   "staging": "w-hearth",
+   "music": "confident",
+   "hl": {
+    "pt": [
+     "apenas quatro anos",
+     "durante horas"
+    ],
+    "en": [
+     "just four years",
+     "for hours"
+    ]
+   },
+   "props": [
+    {
+     "prop": "bench",
+     "persist": true,
+     "front": true,
+     "args": {
+      "x": 1180,
+      "y": 684,
+      "w": 800
+     }
+    }
+   ],
+   "cast": {
+    "avo": {
+     "slot": "teller",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "warm"
+      },
+      {
+       "at": 0.2,
+       "pose": "tell-wide",
+       "ease": "over"
+      },
+      {
+       "at": 0.62,
+       "pose": "tell-high",
+       "ease": "over",
+       "dur": 0.9
+      },
+      {
+       "at": 0.96,
+       "pose": "tell-hush",
+       "ease": "over"
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "menino": {
+     "slot": "child",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 0.66,
+       "pose": "awe",
+       "ease": "over",
+       "dur": 0.6
+      }
+     ]
+    },
+    "n1": {
+     "slot": "n1",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 0.7,
+       "pose": "lean-in",
+       "ease": "over",
+       "dur": 0.6
+      }
+     ]
+    },
+    "n2": {
+     "slot": "n2",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 0.76,
+       "pose": "lean-in",
+       "ease": "over",
+       "dur": 0.6
+      }
+     ]
+    },
+    "n3": {
+     "slot": "n3",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 0.82,
+       "pose": "lean-in",
+       "ease": "over",
+       "dur": 0.6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 2,
+   "sees": "O avô gesticula, balões com imagens de outro tempo.",
+   "pt": "Era um homem simples do campo, a contar histórias de quando era novo e o mundo era outro.",
+   "en": "He was a simple country man, telling stories of when he was young and the world was a different place.",
+   "staging": "w-hearth",
+   "music": "listen",
+   "hl": {
+    "pt": [
+     "homem simples do campo",
+     "o mundo era outro"
+    ],
+    "en": [
+     "simple country man",
+     "a different place"
+    ]
+   },
+   "props": [
+    {
+     "prop": "bubbles",
+     "args": {
+      "items": [
+       {
+        "x": 930,
+        "y": 150,
+        "r": 82,
+        "kind": "house",
+        "at": 0.3,
+        "tail": [
+         -150,
+         60
+        ]
+       },
+       {
+        "x": 1125,
+        "y": 118,
+        "r": 82,
+        "kind": "wheel",
+        "at": 0.5
+       },
+       {
+        "x": 1320,
+        "y": 150,
+        "r": 82,
+        "kind": "tree",
+        "at": 0.7
+       }
+      ]
+     }
+    }
+   ],
+   "cast": {
+    "avo": {
+     "slot": "teller",
+     "keys": [
+      {
+       "at": 0.3,
+       "pose": "tell-wide",
+       "ease": "over"
+      },
+      {
+       "at": 0.78,
+       "pose": "tell-high",
+       "ease": "over",
+       "dur": 0.9
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "menino": {
+     "slot": "child",
+     "keys": [
+      {
+       "at": 0.4,
+       "pose": "awe",
+       "ease": "over",
+       "dur": 0.6
+      }
+     ]
+    },
+    "n1": {
+     "slot": "n1",
+     "keys": [
+      {
+       "at": 0.1,
+       "pose": "lean-in"
+      }
+     ]
+    },
+    "n2": {
+     "slot": "n2",
+     "keys": [
+      {
+       "at": 0.1,
+       "pose": "lean-in"
+      }
+     ]
+    },
+    "n3": {
+     "slot": "n3",
+     "keys": [
+      {
+       "at": 0.1,
+       "pose": "lean-in"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 3,
+   "sees": "Corpo inteiro do avô em movimento, a criança reage a cada gesto.",
+   "pt": "Fazia-o com a voz e com o corpo todo. Uma montanha-russa de emoções.",
+   "en": "He did it with his voice and his whole body. A rollercoaster of emotions.",
+   "staging": "w-hearth",
+   "music": "build",
+   "hl": {
+    "pt": [
+     "o corpo todo",
+     "montanha-russa de emoções"
+    ],
+    "en": [
+     "his whole body",
+     "rollercoaster of emotions"
+    ]
+   },
+   "cast": {
+    "avo": {
+     "slot": "teller",
+     "keys": [
+      {
+       "at": 0.14,
+       "pose": "tell-hush",
+       "ease": "over"
+      },
+      {
+       "at": 0.42,
+       "pose": "tell-wide",
+       "ease": "over"
+      },
+      {
+       "at": 0.72,
+       "pose": "tell-high",
+       "ease": "over",
+       "dur": 0.9
+      },
+      {
+       "at": 1.0,
+       "pose": "warm",
+       "dur": 0.5
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "menino": {
+     "slot": "child",
+     "keys": [
+      {
+       "at": 0.16,
+       "pose": "lean-in",
+       "ease": "over",
+       "dur": 0.5
+      },
+      {
+       "at": 0.46,
+       "pose": "awe",
+       "ease": "over",
+       "dur": 0.5
+      },
+      {
+       "at": 0.86,
+       "pose": "happy",
+       "dur": 0.4
+      }
+     ]
+    },
+    "n1": {
+     "slot": "n1",
+     "keys": [
+      {
+       "at": 0.18,
+       "pose": "lean-in",
+       "ease": "over",
+       "dur": 0.5
+      },
+      {
+       "at": 0.5,
+       "pose": "awe",
+       "ease": "over",
+       "dur": 0.5
+      },
+      {
+       "at": 0.9,
+       "pose": "happy",
+       "dur": 0.4
+      }
+     ]
+    },
+    "n2": {
+     "slot": "n2",
+     "keys": [
+      {
+       "at": 0.22,
+       "pose": "lean-in",
+       "ease": "over",
+       "dur": 0.5
+      },
+      {
+       "at": 0.54,
+       "pose": "awe",
+       "ease": "over",
+       "dur": 0.5
+      },
+      {
+       "at": 0.93,
+       "pose": "happy",
+       "dur": 0.4
+      }
+     ]
+    },
+    "n3": {
+     "slot": "n3",
+     "keys": [
+      {
+       "at": 0.2,
+       "pose": "lean-in",
+       "ease": "over",
+       "dur": 0.5
+      },
+      {
+       "at": 0.52,
+       "pose": "awe",
+       "ease": "over",
+       "dur": 0.5
+      },
+      {
+       "at": 0.96,
+       "pose": "happy",
+       "dur": 0.4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 4,
+   "sees": "Vizinhos a aplaudir, um rótulo \"nato\" que cai.",
+   "pt": "Um contador de histórias nato, diziam. Nada mais longe da verdade.",
+   "en": "A natural born storyteller, people would say. Nothing could be further from the truth.",
+   "staging": "w-hearth",
+   "music": "confident",
+   "hl": {
+    "pt": [
+     "nato",
+     "Nada mais longe da verdade"
+    ],
+    "en": [
+     "natural born",
+     "Nothing could be further from the truth"
+    ]
+   },
+   "props": [
+    {
+     "prop": "sign",
+     "args": {
+      "x": 960,
+      "y": 170,
+      "text": {
+       "pt": "nato",
+       "en": "a natural"
+      },
+      "fall": 0.6
+     }
+    }
+   ],
+   "cast": {
+    "avo": {
+     "slot": "teller",
+     "keys": [
+      {
+       "at": 0.25,
+       "pose": "humble",
+       "dur": 0.8
+      },
+      {
+       "at": 0.8,
+       "pose": "rest",
+       "dur": 0.6,
+       "with": {
+        "smile": 0.3
+       }
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "menino": {
+     "slot": "child",
+     "keys": [
+      {
+       "at": 0.1,
+       "pose": "happy"
+      }
+     ]
+    },
+    "n1": {
+     "slot": "n1",
+     "keys": [
+      {
+       "at": 0.14,
+       "pose": "clap",
+       "dur": 0.45
+      },
+      {
+       "at": 0.23,
+       "pose": "clap-open",
+       "dur": 0.1
+      },
+      {
+       "at": 0.32,
+       "pose": "clap",
+       "dur": 0.1
+      },
+      {
+       "at": 0.41,
+       "pose": "clap-open",
+       "dur": 0.1
+      },
+      {
+       "at": 0.5,
+       "pose": "clap",
+       "dur": 0.1
+      },
+      {
+       "at": 0.64,
+       "pose": "happy",
+       "dur": 0.3
+      }
+     ]
+    },
+    "n2": {
+     "slot": "n2",
+     "keys": [
+      {
+       "at": 0.18,
+       "pose": "clap",
+       "dur": 0.45
+      },
+      {
+       "at": 0.27,
+       "pose": "clap-open",
+       "dur": 0.1
+      },
+      {
+       "at": 0.36,
+       "pose": "clap",
+       "dur": 0.1
+      },
+      {
+       "at": 0.45,
+       "pose": "clap-open",
+       "dur": 0.1
+      },
+      {
+       "at": 0.54,
+       "pose": "clap",
+       "dur": 0.1
+      },
+      {
+       "at": 0.68,
+       "pose": "happy",
+       "dur": 0.3
+      }
+     ]
+    },
+    "n3": {
+     "slot": "n3",
+     "keys": [
+      {
+       "at": 0.16,
+       "pose": "clap",
+       "dur": 0.45
+      },
+      {
+       "at": 0.25,
+       "pose": "clap-open",
+       "dur": 0.1
+      },
+      {
+       "at": 0.34,
+       "pose": "clap",
+       "dur": 0.1
+      },
+      {
+       "at": 0.43,
+       "pose": "clap-open",
+       "dur": 0.1
+      },
+      {
+       "at": 0.52,
+       "pose": "clap",
+       "dur": 0.1
+      },
+      {
+       "at": 0.66,
+       "pose": "happy",
+       "dur": 0.3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 5,
+   "sees": "O avô observa as pessoas, pequenas engrenagens sobre as cabeças.",
+   "pt": "O que ele tinha era jeito para perceber o que move as pessoas.",
+   "en": "What he had was a talent for understanding what makes people tick.",
+   "staging": "w-hearth",
+   "music": "listen",
+   "hl": {
+    "pt": [
+     "o que move as pessoas"
+    ],
+    "en": [
+     "what makes people tick"
+    ]
+   },
+   "props": [
+    {
+     "prop": "gears",
+     "args": {
+      "items": [
+       {
+        "x": 1290,
+        "y": 236,
+        "r": 46,
+        "at": 0.42
+       },
+       {
+        "x": 1500,
+        "y": 216,
+        "r": 46,
+        "at": 0.56
+       },
+       {
+        "x": 1710,
+        "y": 236,
+        "r": 46,
+        "at": 0.7
+       }
+      ]
+     }
+    }
+   ],
+   "cast": {
+    "avo": {
+     "slot": "teller",
+     "keys": [
+      {
+       "at": 0.22,
+       "pose": "wonder",
+       "ease": "over"
+      },
+      {
+       "at": 0.78,
+       "pose": "measure",
+       "ease": "over"
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "menino": {
+     "slot": "child",
+     "keys": [
+      {
+       "at": 0.1,
+       "pose": "attentive"
+      }
+     ]
+    },
+    "n1": {
+     "slot": "n1",
+     "keys": [
+      {
+       "at": 0.1,
+       "pose": "attentive"
+      }
+     ]
+    },
+    "n2": {
+     "slot": "n2",
+     "keys": [
+      {
+       "at": 0.1,
+       "pose": "chin",
+       "dur": 0.6
+      }
+     ]
+    },
+    "n3": {
+     "slot": "n3",
+     "keys": [
+      {
+       "at": 0.1,
+       "pose": "attentive"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 6,
+   "sees": "Os três ofícios do avô em sequência: a terra, a madeira, a mesa de alfaiate. Sobre a mesa um casaco, e por trás dele abre-se uma cena.",
+   "pt": "Para vender o seu trabalho, os seus produtos e as suas ideias menos convencionais, aprendeu que o que conta é a história por trás das coisas.",
+   "en": "To sell his work, his products and his less conventional ideas, he learned that what matters is the story behind the thing.",
+   "staging": "w-trades",
+   "music": "build",
+   "hl": {
+    "pt": [
+     "a história por trás das coisas"
+    ],
+    "en": [
+     "the story behind the thing"
+    ]
+   },
+   "props": [
+    {
+     "prop": "reveal",
+     "args": {
+      "x": 1000,
+      "y": 42,
+      "w": 576,
+      "h": 230,
+      "at": 0.06,
+      "note": 72
+     }
+    },
+    {
+     "prop": "reveal",
+     "args": {
+      "x": 1000,
+      "y": 312,
+      "w": 576,
+      "h": 230,
+      "at": 0.2,
+      "note": 76
+     }
+    },
+    {
+     "prop": "reveal",
+     "args": {
+      "x": 1000,
+      "y": 582,
+      "w": 576,
+      "h": 230,
+      "at": 0.33,
+      "note": 79
+     }
+    }
+   ],
+   "cast": {
+    "avo": {
+     "slot": "host",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "hold"
+      },
+      {
+       "at": 0.14,
+       "pose": "measure",
+       "ease": "over"
+      },
+      {
+       "at": 0.62,
+       "pose": "chest",
+       "dur": 0.6
+      },
+      {
+       "at": 0.88,
+       "pose": "tell-hush",
+       "ease": "over"
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 7,
+   "sees": "Plateia distraída, o avô pára e inclina a cabeça, ponto de interrogação.",
+   "pt": "Uma das primeiras lições dele: quando não te prestam atenção, tenta perceber porquê.",
+   "en": "One of his first lessons: when people don't pay attention to you, try to understand why.",
+   "staging": "w-hearth",
+   "music": "doubt",
+   "hl": {
+    "pt": [
+     "tenta perceber porquê"
+    ],
+    "en": [
+     "try to understand why"
+    ]
+   },
+   "props": [
+    {
+     "prop": "qmark",
+     "args": {
+      "x": 812,
+      "y": 130,
+      "at": 0.72
+     }
+    }
+   ],
+   "cast": {
+    "avo": {
+     "slot": "teller",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "tell-wide"
+      },
+      {
+       "at": 0.34,
+       "pose": "pause",
+       "ease": "over"
+      },
+      {
+       "at": 0.78,
+       "pose": "wonder",
+       "ease": "over"
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "menino": {
+     "slot": "child",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      }
+     ]
+    },
+    "n1": {
+     "slot": "n1",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "away"
+      }
+     ]
+    },
+    "n2": {
+     "slot": "n2",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "away"
+      },
+      {
+       "at": 0.3,
+       "pose": "yawn",
+       "dur": 0.5
+      },
+      {
+       "at": 0.6,
+       "pose": "away",
+       "dur": 0.5
+      }
+     ]
+    },
+    "n3": {
+     "slot": "n3",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "chin"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 8,
+   "sees": "Plano aberto: a aldeia entre montanhas. O avô aponta para a maior.",
+   "pt": "Cresceu no campo, rodeado de montanhas. E era assim que explicava.",
+   "en": "He grew up in the countryside, surrounded by mountains. So that is how he explained it.",
+   "staging": "w-map",
+   "music": "listen",
+   "hl": {
+    "pt": [
+     "rodeado de montanhas"
+    ],
+    "en": [
+     "surrounded by mountains"
+    ]
+   },
+   "props": [
+    {
+     "prop": "mountain",
+     "persist": true,
+     "args": {
+      "x": 700,
+      "y": 100,
+      "w": 1060,
+      "h": 700,
+      "trail": [
+       9,
+       0.08
+      ],
+      "numbers": [
+       13,
+       0.55
+      ],
+      "lit": [
+       [
+        14,
+        0.03
+       ],
+       [
+        18,
+        0.25
+       ],
+       [
+        21,
+        0.2
+       ],
+       [
+        25,
+        0.12
+       ],
+       [
+        28,
+        0.1
+       ]
+      ],
+      "dot": [
+       [
+        10,
+        0.1,
+        0.015
+       ],
+       [
+        10,
+        0.95,
+        0.1
+       ],
+       [
+        11,
+        0.1,
+        0.11
+       ],
+       [
+        11,
+        0.8,
+        0.5
+       ],
+       [
+        12,
+        0.25,
+        0.5
+       ],
+       [
+        12,
+        0.9,
+        0.97
+       ],
+       [
+        13,
+        0.12,
+        0.97
+       ],
+       [
+        13,
+        0.42,
+        0.015
+       ],
+       [
+        18,
+        0.02,
+        0.015
+       ],
+       [
+        18,
+        0.25,
+        0.27
+       ],
+       [
+        18,
+        0.95,
+        0.44
+       ],
+       [
+        21,
+        0,
+        0.45
+       ],
+       [
+        21,
+        0.2,
+        0.5
+       ],
+       [
+        25,
+        0.5,
+        0.5
+       ],
+       [
+        25,
+        0.95,
+        0.73
+       ],
+       [
+        27,
+        0.1,
+        0.73
+       ],
+       [
+        27,
+        0.55,
+        0.9
+       ],
+       [
+        28,
+        0,
+        0.9
+       ],
+       [
+        28,
+        0.1,
+        0.985
+       ]
+      ],
+      "glow": [
+       [
+        11,
+        0.55,
+        0
+       ],
+       [
+        11,
+        0.95,
+        1
+       ],
+       [
+        12,
+        0.5,
+        1
+       ],
+       [
+        12,
+        0.9,
+        0
+       ],
+       [
+        21,
+        0.15,
+        0
+       ],
+       [
+        21,
+        0.45,
+        1
+       ],
+       [
+        25,
+        0.5,
+        1
+       ],
+       [
+        25,
+        0.9,
+        0.3
+       ],
+       [
+        31,
+        0,
+        0.3
+       ],
+       [
+        31,
+        0.5,
+        0.8
+       ]
+      ],
+      "loop": [
+       27,
+       0.12
+      ],
+      "labels": {
+       "pt": [
+        "contexto",
+        "subida",
+        "cume",
+        "descida",
+        "chegada"
+       ],
+       "en": [
+        "background",
+        "rising action",
+        "climax",
+        "falling action",
+        "resolution"
+       ]
+      }
+     }
+    },
+    {
+     "prop": "houses",
+     "args": {
+      "x": 760,
+      "y": 802,
+      "s": 1
+     }
+    }
+   ],
+   "cast": {
+    "avo": {
+     "slot": "guide",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "warm"
+      },
+      {
+       "at": 0.24,
+       "pose": "tell-wide",
+       "ease": "over"
+      },
+      {
+       "at": 0.82,
+       "pose": "point",
+       "dur": 0.7,
+       "with": {
+        "ptr": 0,
+        "pointF": 1
+       }
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "menino": {
+     "slot": "kid",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 0.88,
+       "pose": "awe",
+       "ease": "over",
+       "dur": 0.5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 9,
+   "sees": "A montanha passa a mapa: um trilho tracejado com cinco marcos vazios.",
+   "pt": "Contar uma história é como subir uma montanha. Faz-se por etapas.",
+   "en": "Telling a story is like climbing a mountain. You do it in stages.",
+   "staging": "w-map",
+   "music": "build",
+   "hl": {
+    "pt": [
+     "subir uma montanha",
+     "por etapas"
+    ],
+    "en": [
+     "climbing a mountain",
+     "in stages"
+    ]
+   },
+   "cast": {
+    "avo": {
+     "slot": "guide",
+     "keys": [
+      {
+       "at": 0.5,
+       "pose": "tell-high",
+       "ease": "over",
+       "dur": 0.9
+      },
+      {
+       "at": 0.95,
+       "pose": "warm",
+       "dur": 0.6
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "menino": {
+     "slot": "kid",
+     "keys": [
+      {
+       "at": 0.2,
+       "pose": "awe"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 10,
+   "sees": "O ponto no trilho arranca devagar, na base.",
+   "pt": "Começas devagar, a um ritmo certo.",
+   "en": "You start slow, with a steady rhythm.",
+   "staging": "w-map",
+   "music": "listen",
+   "hl": {
+    "pt": [
+     "devagar"
+    ],
+    "en": [
+     "slow"
+    ]
+   },
+   "cast": {
+    "avo": {
+     "slot": "guide",
+     "keys": [
+      {
+       "at": 0.45,
+       "pose": "tell-hush",
+       "ease": "over"
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "menino": {
+     "slot": "kid",
+     "keys": [
+      {
+       "at": 0.3,
+       "pose": "attentive",
+       "dur": 0.5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 11,
+   "sees": "O ponto acelera na encosta, o cimo ilumina-se.",
+   "pt": "Quanto mais sobes, mais te entusiasmas, e corres para o cimo por causa da vista.",
+   "en": "As you get higher, you get excited and rush to the top for the view.",
+   "staging": "w-map",
+   "music": "build",
+   "hl": {
+    "pt": [
+     "corres para o cimo"
+    ],
+    "en": [
+     "rush to the top"
+    ]
+   },
+   "cast": {
+    "avo": {
+     "slot": "guide",
+     "keys": [
+      {
+       "at": 0.3,
+       "pose": "tell-wide",
+       "ease": "over"
+      },
+      {
+       "at": 0.74,
+       "pose": "tell-high",
+       "ease": "over",
+       "dur": 0.9
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "menino": {
+     "slot": "kid",
+     "keys": [
+      {
+       "at": 0.78,
+       "pose": "happy",
+       "dur": 0.4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 12,
+   "sees": "Do cimo, o trilho continua a descer pelo outro lado.",
+   "pt": "E lá em cima ainda falta descer em segurança, de uma forma que honre o que acabaste de ver.",
+   "en": "And once you are there, you still have to get down safely, in a way that honours what you just saw.",
+   "staging": "w-map",
+   "music": "release",
+   "hl": {
+    "pt": [
+     "descer em segurança"
+    ],
+    "en": [
+     "get down safely"
+    ]
+   },
+   "cast": {
+    "avo": {
+     "slot": "guide",
+     "keys": [
+      {
+       "at": 0.3,
+       "pose": "humble",
+       "ease": "over"
+      },
+      {
+       "at": 0.92,
+       "pose": "warm",
+       "dur": 0.6
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "menino": {
+     "slot": "kid",
+     "keys": [
+      {
+       "at": 0.3,
+       "pose": "attentive",
+       "dur": 0.5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 13,
+   "sees": "A criança cresce e é agora o apresentador do piloto. Os cinco marcos ganham números. Texto no ecrã: \"Arco dramático de Gustav Freytag, século XIX\".",
+   "pt": "Anos mais tarde aprendi que as etapas têm nomes. São cinco.",
+   "en": "Years later I learned the stages have names. Five of them.",
+   "staging": "w-map",
+   "music": "confident",
+   "hl": {
+    "pt": [
+     "São cinco"
+    ],
+    "en": [
+     "Five of them"
+    ]
+   },
+   "props": [
+    {
+     "prop": "tag",
+     "args": {
+      "x": 560,
+      "y": 60,
+      "fs": 34,
+      "at": 0.5,
+      "text": {
+       "pt": "Arco dramático de Gustav Freytag, século XIX",
+       "en": "Gustav Freytag's dramatic arc, 19th century"
+      }
+     }
+    }
+   ],
+   "cast": {
+    "eu": {
+     "slot": "me",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "warm"
+      },
+      {
+       "at": 0.3,
+       "pose": "chest",
+       "dur": 0.6
+      },
+      {
+       "at": 0.86,
+       "pose": "tell-high",
+       "ease": "over",
+       "dur": 1.15
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 14,
+   "sees": "Marco 1 acende na base. Um relógio pequeno: 1 a 2 min.",
+   "pt": "Um: o contexto. Antes de começar, diz porque estás ali e o que queres alcançar. Um ou dois minutos, não mais.",
+   "en": "One: background. Before you start, say why you are there and what you want to achieve. A minute or two, no more.",
+   "staging": "w-map",
+   "music": "listen",
+   "hl": {
+    "pt": [
+     "o contexto",
+     "Um ou dois minutos"
+    ],
+    "en": [
+     "background",
+     "A minute or two"
+    ]
+   },
+   "props": [
+    {
+     "prop": "clock",
+     "args": {
+      "x": 160,
+      "y": 250,
+      "r": 96,
+      "at": 0.72,
+      "text": {
+       "pt": "1 a 2 min",
+       "en": "1 to 2 min"
+      }
+     }
+    }
+   ],
+   "cast": {
+    "eu": {
+     "slot": "me",
+     "keys": [
+      {
+       "at": -0.1,
+       "pose": "warm"
+      },
+      {
+       "at": 0.3,
+       "pose": "give",
+       "dur": 0.7
+      },
+      {
+       "at": 0.62,
+       "pose": "warm",
+       "dur": 0.6
+      },
+      {
+       "at": 0.9,
+       "pose": "stop",
+       "dur": 0.6
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 15,
+   "sees": "Sala do cliente (piloto): relógio em 02:00, caras fechadas.",
+   "pt": "Uma vez, num cliente, dois minutos depois de começar, vi-o nas caras deles: estava a contar a história errada às pessoas certas.",
+   "en": "Once, at a client's, two minutes in, I saw it on their faces: I was telling the wrong story to the right people.",
+   "staging": "w-room",
+   "music": "doubt",
+   "hl": {
+    "pt": [
+     "a história errada às pessoas certas"
+    ],
+    "en": [
+     "the wrong story to the right people"
+    ]
+   },
+   "props": [
+    {
+     "prop": "slide",
+     "scenes": [
+      15,
+      16,
+      17
+     ],
+     "args": {
+      "x": 470,
+      "y": 130,
+      "w": 360,
+      "h": 230,
+      "content": "chart",
+      "off": [
+       16,
+       0.42
+      ]
+     }
+    },
+    {
+     "prop": "ice",
+     "persist": true,
+     "args": {
+      "x": 975,
+      "y0": 350,
+      "y1": 800,
+      "w": 140,
+      "grow": [
+       15,
+       0.5
+      ],
+      "crack": [
+       23,
+       0.55
+      ],
+      "shatter": [
+       23,
+       0.85
+      ]
+     }
+    },
+    {
+     "prop": "clock",
+     "args": {
+      "x": 975,
+      "y": 140,
+      "r": 88,
+      "at": 0.28,
+      "turn": 0.033,
+      "text": {
+       "pt": "2 minutos",
+       "en": "2 minutes"
+      }
+     }
+    }
+   ],
+   "cast": {
+    "eu": {
+     "slot": "stage",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "point"
+      },
+      {
+       "at": 0.55,
+       "pose": "neck",
+       "dur": 0.7
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       0.5
+      ]
+     ]
+    },
+    "c1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "cross"
+      }
+     ]
+    },
+    "c2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "chin"
+      }
+     ]
+    },
+    "c3": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "away"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 16,
+   "sees": "Um balão com o avô aparece sobre o apresentador. Ele baixa os braços e pergunta.",
+   "pt": "Lembrei-me do meu avô. Parei, e perguntei o que é que esperavam ver.",
+   "en": "I remembered my grandfather. So I stopped, and asked what they were expecting to see.",
+   "staging": "w-room",
+   "music": "stop",
+   "hl": {
+    "pt": [
+     "Parei",
+     "perguntei"
+    ],
+    "en": [
+     "stopped",
+     "asked"
+    ]
+   },
+   "props": [
+    {
+     "prop": "bubbles",
+     "args": {
+      "items": [
+       {
+        "x": 610,
+        "y": 235,
+        "r": 104,
+        "kind": "avo",
+        "at": 0.08,
+        "tail": [
+         -150,
+         -30
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "cast": {
+    "eu": {
+     "slot": "stage",
+     "keys": [
+      {
+       "at": 0.42,
+       "pose": "stop",
+       "dur": 0.6
+      },
+      {
+       "at": 0.8,
+       "pose": "ask",
+       "ease": "over",
+       "dur": 0.7
+      }
+     ],
+     "talk": [
+      [
+       0.6,
+       1.05
+      ]
+     ]
+    },
+    "c1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": 0.1,
+       "pose": "cross"
+      }
+     ]
+    },
+    "c2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": 0.1,
+       "pose": "chin"
+      }
+     ]
+    },
+    "c3": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": 0.7,
+       "pose": "table",
+       "dur": 0.6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 17,
+   "sees": "Os clientes falam, ele toma notas. No mapa, a base fica marcada.",
+   "pt": "Ouvi. Agora conhecia a dor deles, e esse é o verdadeiro ponto de partida.",
+   "en": "I listened. Now I knew their pain, and that is the real starting point.",
+   "staging": "w-room",
+   "music": "listen",
+   "hl": {
+    "pt": [
+     "a dor deles",
+     "ponto de partida"
+    ],
+    "en": [
+     "their pain",
+     "starting point"
+    ]
+   },
+   "props": [
+    {
+     "prop": "pain",
+     "args": {
+      "x": 1470,
+      "y": 170,
+      "r": 84,
+      "at": 0.42
+     }
+    }
+   ],
+   "cast": {
+    "eu": {
+     "slot": "stage",
+     "keys": [
+      {
+       "at": 0.12,
+       "pose": "listen",
+       "dur": 0.6
+      },
+      {
+       "at": 0.5,
+       "pose": "notes",
+       "dur": 0.7
+      }
+     ]
+    },
+    "c1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": 0.12,
+       "pose": "ask",
+       "dur": 0.6
+      },
+      {
+       "at": 0.7,
+       "pose": "attentive",
+       "dur": 0.6
+      }
+     ],
+     "talk": [
+      [
+       0.05,
+       0.5
+      ]
+     ]
+    },
+    "c2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": 0.4,
+       "pose": "ask",
+       "dur": 0.6
+      }
+     ],
+     "talk": [
+      [
+       0.45,
+       0.95
+      ]
+     ]
+    },
+    "c3": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": 0.3,
+       "pose": "attentive",
+       "dur": 0.6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 18,
+   "sees": "Marco 2 acende, o ponto começa a subir.",
+   "pt": "Dois: a subida. É a etapa mais crítica, e o ritmo é tudo.",
+   "en": "Two: rising action. The climb. It is the most critical step, and pacing is everything.",
+   "staging": "w-map",
+   "music": "build",
+   "hl": {
+    "pt": [
+     "a subida",
+     "o ritmo é tudo"
+    ],
+    "en": [
+     "rising action",
+     "pacing is everything"
+    ]
+   },
+   "cast": {
+    "eu": {
+     "slot": "me",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "warm"
+      },
+      {
+       "at": 0.3,
+       "pose": "tell-wide",
+       "ease": "over"
+      },
+      {
+       "at": 0.8,
+       "pose": "point",
+       "dur": 0.7
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 19,
+   "sees": "Cartas viradas para baixo, uma vira de cada vez. Um espectador quase a adormecer acorda.",
+   "pt": "Não entregues os melhores pormenores todos de uma vez. Mas também não os adormeças.",
+   "en": "Don't give away the juicy details all at once. But don't put them to sleep either.",
+   "staging": "w-room",
+   "set": "tips",
+   "music": "listen",
+   "hl": {
+    "pt": [
+     "todos de uma vez",
+     "não os adormeças"
+    ],
+    "en": [
+     "all at once",
+     "put them to sleep"
+    ]
+   },
+   "props": [
+    {
+     "prop": "cards",
+     "args": {
+      "x": 620,
+      "y": 430,
+      "n": 3,
+      "w": 160,
+      "h": 224,
+      "gap": 40,
+      "at": 0.0,
+      "flips": [
+       0.3,
+       0.5,
+       null
+      ]
+     }
+    }
+   ],
+   "cast": {
+    "a1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      }
+     ]
+    },
+    "a2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 0.62,
+       "pose": "yawn",
+       "dur": 0.5
+      },
+      {
+       "at": 0.92,
+       "pose": "attentive",
+       "dur": 0.35
+      }
+     ]
+    },
+    "a3": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 0.4,
+       "pose": "lean-in",
+       "ease": "over",
+       "dur": 0.6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 20,
+   "sees": "Sobre os clientes, o símbolo da dor deles pulsa. Eles inclinam-se para a frente.",
+   "pt": "Lembra-lhes a dor que têm, para estar viva quando a solução chegar. E deixa-os a querer mais.",
+   "en": "Remind them of their pain, so it is alive in their minds when the solution arrives. And leave them wanting more.",
+   "staging": "w-room",
+   "set": "tips",
+   "music": "doubt",
+   "hl": {
+    "pt": [
+     "a dor que têm",
+     "a querer mais"
+    ],
+    "en": [
+     "their pain",
+     "wanting more"
+    ]
+   },
+   "props": [
+    {
+     "prop": "pain",
+     "args": {
+      "x": 1470,
+      "y": 180,
+      "r": 90,
+      "at": 0.14
+     }
+    }
+   ],
+   "cast": {
+    "eu": {
+     "slot": "stage",
+     "keys": [
+      {
+       "at": -0.1,
+       "pose": "warm"
+      },
+      {
+       "at": 0.2,
+       "pose": "point",
+       "dur": 0.7
+      },
+      {
+       "at": 0.8,
+       "pose": "tell-hush",
+       "ease": "over"
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "a1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": 0.78,
+       "pose": "lean-in",
+       "ease": "over",
+       "dur": 0.6
+      }
+     ]
+    },
+    "a2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": 0.82,
+       "pose": "lean-in",
+       "ease": "over",
+       "dur": 0.6
+      }
+     ]
+    },
+    "a3": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": 0.86,
+       "pose": "lean-in",
+       "ease": "over",
+       "dur": 0.6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 21,
+   "sees": "Marco 3 acende no cimo, luz a abrir.",
+   "pt": "Três: o cume. O momento eureka. Aquele que decide tudo.",
+   "en": "Three: the climax. The eureka moment. The one that makes or breaks everything.",
+   "staging": "w-map",
+   "music": "release",
+   "hl": {
+    "pt": [
+     "o cume",
+     "momento eureka"
+    ],
+    "en": [
+     "the climax",
+     "eureka moment"
+    ]
+   },
+   "cast": {
+    "eu": {
+     "slot": "me",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "warm"
+      },
+      {
+       "at": 0.32,
+       "pose": "up",
+       "dur": 0.7
+      },
+      {
+       "at": 0.9,
+       "pose": "chest",
+       "dur": 0.7
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 22,
+   "sees": "Calendário: 2 dias. A equipa à volta de uma mesa.",
+   "pt": "A minha equipa e eu tivemos dois dias para voltar com um conceito novo.",
+   "en": "My team and I had two days to come back with a fresh concept.",
+   "staging": "w-room",
+   "set": "team",
+   "music": "build",
+   "hl": {
+    "pt": [
+     "dois dias"
+    ],
+    "en": [
+     "two days"
+    ]
+   },
+   "props": [
+    {
+     "prop": "calendar",
+     "args": {
+      "x": 620,
+      "y": 400,
+      "w": 300,
+      "big": "2",
+      "text": {
+       "pt": "dias",
+       "en": "days"
+      },
+      "at": 0.42
+     }
+    }
+   ],
+   "cast": {
+    "m1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "chin"
+      },
+      {
+       "at": 0.6,
+       "pose": "attentive",
+       "dur": 0.6
+      }
+     ]
+    },
+    "eu": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "notes"
+      },
+      {
+       "at": 0.5,
+       "pose": "ask",
+       "ease": "over",
+       "dur": 0.7
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "m2": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "notes"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 23,
+   "sees": "Os cartões de problema viram maquetes, um a um. O gelo estala e quebra.",
+   "pt": "Mostrámos como cada maquete respondia a um dos problemas deles. Provava que eu tinha ouvido. E o gelo quebrou.",
+   "en": "We showed how each mockup answered one of their problems. It proved I had listened. And the ice broke.",
+   "staging": "w-room",
+   "music": "release",
+   "hl": {
+    "pt": [
+     "tinha ouvido",
+     "o gelo quebrou"
+    ],
+    "en": [
+     "I had listened",
+     "the ice broke"
+    ]
+   },
+   "props": [
+    {
+     "prop": "cards",
+     "args": {
+      "x": 1470,
+      "y": 165,
+      "n": 3,
+      "w": 124,
+      "h": 170,
+      "gap": 44,
+      "style": "problem",
+      "at": -0.15,
+      "flips": [
+       0.12,
+       0.24,
+       0.36
+      ]
+     }
+    }
+   ],
+   "cast": {
+    "eu": {
+     "slot": "stage",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "warm"
+      },
+      {
+       "at": 0.14,
+       "pose": "give",
+       "dur": 0.7
+      },
+      {
+       "at": 0.62,
+       "pose": "chest",
+       "dur": 0.7
+      },
+      {
+       "at": 0.95,
+       "pose": "warm",
+       "dur": 0.5
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "c1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "cross"
+      },
+      {
+       "at": 0.3,
+       "pose": "attentive",
+       "dur": 0.6
+      },
+      {
+       "at": 0.93,
+       "pose": "happy",
+       "dur": 0.4
+      }
+     ]
+    },
+    "c2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "chin"
+      },
+      {
+       "at": 0.4,
+       "pose": "attentive",
+       "dur": 0.6
+      },
+      {
+       "at": 0.96,
+       "pose": "happy",
+       "dur": 0.4
+      }
+     ]
+    },
+    "c3": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "table"
+      },
+      {
+       "at": 0.5,
+       "pose": "attentive",
+       "dur": 0.6
+      },
+      {
+       "at": 0.99,
+       "pose": "happy",
+       "dur": 0.4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 24,
+   "sees": "Ecrã dividido: o apresentador e o avô no mesmo gesto largo.",
+   "pt": "Aqui é a tua voz que tem de levar a energia. O meu avô usava a voz e o corpo para nos levar até lá.",
+   "en": "Here your voice has to carry the energy. My grandfather used his voice and his body to take us there.",
+   "staging": "w-duo",
+   "music": "confident",
+   "hl": {
+    "pt": [
+     "a tua voz",
+     "a voz e o corpo"
+    ],
+    "en": [
+     "your voice",
+     "his voice and his body"
+    ]
+   },
+   "cast": {
+    "eu": {
+     "slot": "a",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "warm"
+      },
+      {
+       "at": 0.2,
+       "pose": "tell-wide",
+       "ease": "over"
+      },
+      {
+       "at": 0.7,
+       "pose": "tell-high",
+       "ease": "over",
+       "dur": 0.9
+      },
+      {
+       "at": 1.0,
+       "pose": "warm",
+       "dur": 0.5
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "avo": {
+     "slot": "b",
+     "like": "eu"
+    }
+   }
+  },
+  {
+   "n": 25,
+   "sees": "Marco 4 acende na descida. O ponto olha para baixo.",
+   "pt": "Quatro: a descida. Estás no cimo da montanha. Agora olha para o caminho de volta.",
+   "en": "Four: falling action. You are on top of the mountain. Now look at the way down.",
+   "staging": "w-map",
+   "music": "listen",
+   "hl": {
+    "pt": [
+     "a descida",
+     "o caminho de volta"
+    ],
+    "en": [
+     "falling action",
+     "the way down"
+    ]
+   },
+   "cast": {
+    "eu": {
+     "slot": "me",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "warm"
+      },
+      {
+       "at": 0.66,
+       "pose": "point-low",
+       "dur": 0.7
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 26,
+   "sees": "A solução abre-se em peças que encaixam. A última encaixa no símbolo da dor.",
+   "pt": "Não largues o público depois da grande ideia. Mostra como funciona, peça a peça, e volta à maior dor de que falaste no início.",
+   "en": "Don't drop your audience after the big idea. Show how it works, piece by piece, and come back to the biggest pain you named at the start.",
+   "staging": "w-room",
+   "set": "tips",
+   "music": "build",
+   "hl": {
+    "pt": [
+     "peça a peça",
+     "a maior dor"
+    ],
+    "en": [
+     "piece by piece",
+     "the biggest pain"
+    ]
+   },
+   "props": [
+    {
+     "prop": "pieces",
+     "args": {
+      "x": 660,
+      "y": 440,
+      "s": 170,
+      "start": 0.3,
+      "end": 0.74
+     }
+    },
+    {
+     "prop": "pain",
+     "args": {
+      "x": 660,
+      "y": 440,
+      "r": 62,
+      "at": 0.84
+     }
+    }
+   ],
+   "cast": {
+    "eu": {
+     "slot": "stage",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "warm"
+      },
+      {
+       "at": 0.34,
+       "pose": "give",
+       "dur": 0.7
+      },
+      {
+       "at": 0.9,
+       "pose": "hold",
+       "dur": 0.6
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "a1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 0.9,
+       "pose": "happy",
+       "dur": 0.4
+      }
+     ]
+    },
+    "a2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 0.6,
+       "pose": "lean-in",
+       "ease": "over",
+       "dur": 0.6
+      }
+     ]
+    },
+    "a3": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 0.95,
+       "pose": "happy",
+       "dur": 0.4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 27,
+   "sees": "Um círculo fecha-se no mapa. O apresentador entrega a ideia aos clientes.",
+   "pt": "Assim a história fecha o círculo. Afinal, a solução era deles, não minha.",
+   "en": "That brings the story full circle. After all, it was their solution, not mine.",
+   "staging": "w-map",
+   "music": "release",
+   "hl": {
+    "pt": [
+     "fecha o círculo",
+     "era deles, não minha"
+    ],
+    "en": [
+     "full circle",
+     "their solution, not mine"
+    ]
+   },
+   "cast": {
+    "eu": {
+     "slot": "me",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "warm"
+      },
+      {
+       "at": 0.66,
+       "pose": "give",
+       "dur": 0.7
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 28,
+   "sees": "Marco 5 acende na chegada. Fotografias do cimo em leque.",
+   "pt": "Cinco: a chegada. O grande final. É como mostrar as fotografias que tiraste lá em cima.",
+   "en": "Five: resolution. The grand finale. It is like showing the photos you took at the top.",
+   "staging": "w-map",
+   "music": "confident",
+   "hl": {
+    "pt": [
+     "a chegada",
+     "O grande final"
+    ],
+    "en": [
+     "resolution",
+     "The grand finale"
+    ]
+   },
+   "props": [
+    {
+     "prop": "photos",
+     "args": {
+      "x": 205,
+      "y": 330,
+      "w": 128,
+      "n": 4,
+      "at": 0.55
+     }
+    }
+   ],
+   "cast": {
+    "eu": {
+     "slot": "me",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "warm"
+      },
+      {
+       "at": 0.3,
+       "pose": "chest",
+       "dur": 0.6
+      },
+      {
+       "at": 0.66,
+       "pose": "ask",
+       "dur": 0.7
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 29,
+   "sees": "Os clientes olham para as fotografias, interessados.",
+   "pt": "Só são boas se as pessoas ainda as quiserem ver. E é disto que toda a gente se vai lembrar.",
+   "en": "They are only great if people still want to see them. And this is what everyone will remember.",
+   "staging": "w-room",
+   "music": "listen",
+   "hl": {
+    "pt": [
+     "toda a gente se vai lembrar"
+    ],
+    "en": [
+     "what everyone will remember"
+    ]
+   },
+   "props": [
+    {
+     "prop": "photos",
+     "args": {
+      "x": 650,
+      "y": 430,
+      "w": 170,
+      "n": 4,
+      "at": 0.04
+     }
+    }
+   ],
+   "cast": {
+    "eu": {
+     "slot": "stage",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "warm"
+      },
+      {
+       "at": 0.2,
+       "pose": "give",
+       "dur": 0.7
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "c1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 0.3,
+       "pose": "lean-in",
+       "ease": "over",
+       "dur": 0.6
+      }
+     ]
+    },
+    "c2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 0.36,
+       "pose": "lean-in",
+       "ease": "over",
+       "dur": 0.6
+      },
+      {
+       "at": 0.9,
+       "pose": "happy",
+       "dur": 0.4
+      }
+     ]
+    },
+    "c3": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 0.42,
+       "pose": "lean-in",
+       "ease": "over",
+       "dur": 0.6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 30,
+   "sees": "O ecrã da sala mostra o conceito a funcionar.",
+   "pt": "No meu caso, foi uma demonstração do conceito, com tudo a que tinha direito.",
+   "en": "For me, that meant a demo of the concept, with all the bells and whistles.",
+   "staging": "w-room",
+   "music": "confident",
+   "hl": {
+    "pt": [
+     "uma demonstração do conceito"
+    ],
+    "en": [
+     "a demo of the concept"
+    ]
+   },
+   "props": [
+    {
+     "prop": "slide",
+     "args": {
+      "x": 470,
+      "y": 130,
+      "w": 360,
+      "h": 230,
+      "content": "demo",
+      "warm": [
+       [
+        30,
+        0,
+        1
+       ],
+       [
+        30,
+        1,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "cast": {
+    "eu": {
+     "slot": "stage",
+     "keys": [
+      {
+       "at": 0.2,
+       "pose": "point",
+       "dur": 0.7
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "c1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": 0.1,
+       "pose": "happy"
+      }
+     ]
+    },
+    "c2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": 0.55,
+       "pose": "clap",
+       "dur": 0.45
+      },
+      {
+       "at": 0.64,
+       "pose": "clap-open",
+       "dur": 0.1
+      },
+      {
+       "at": 0.73,
+       "pose": "clap",
+       "dur": 0.1
+      },
+      {
+       "at": 0.8200000000000001,
+       "pose": "clap-open",
+       "dur": 0.1
+      },
+      {
+       "at": 0.91,
+       "pose": "clap",
+       "dur": 0.1
+      },
+      {
+       "at": 1.05,
+       "pose": "happy",
+       "dur": 0.3
+      }
+     ]
+    },
+    "c3": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": 0.1,
+       "pose": "happy"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 31,
+   "sees": "O mapa completo, cinco marcos acesos. O ponto pára.",
+   "pt": "É este o segredo do meu avô. Falta só uma coisa.",
+   "en": "So that is my grandfather's secret. Except for one more thing.",
+   "staging": "w-map",
+   "music": "listen",
+   "hl": {
+    "pt": [
+     "o segredo do meu avô",
+     "só uma coisa"
+    ],
+    "en": [
+     "my grandfather's secret",
+     "one more thing"
+    ]
+   },
+   "cast": {
+    "eu": {
+     "slot": "me",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "warm"
+      },
+      {
+       "at": 0.24,
+       "pose": "chest",
+       "dur": 0.6
+      },
+      {
+       "at": 0.84,
+       "pose": "tell-high",
+       "ease": "over",
+       "dur": 1.15
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 32,
+   "sees": "Fórmulas e receitas caem do ecrã. Fica só o apresentador.",
+   "pt": "Mais do que receitas ou fórmulas, o elemento principal és tu. As pessoas ligam-se a pessoas verdadeiras.",
+   "en": "More than any recipe or formula, the key element is you. People relate to real people.",
+   "staging": "w-solo",
+   "music": "build",
+   "hl": {
+    "pt": [
+     "o elemento principal és tu",
+     "pessoas verdadeiras"
+    ],
+    "en": [
+     "the key element is you",
+     "real people"
+    ]
+   },
+   "props": [
+    {
+     "prop": "formulas",
+     "args": {
+      "fs": 40,
+      "fall": 0.3,
+      "items": [
+       [
+        420,
+        210,
+        "a + b = c"
+       ],
+       [
+        1500,
+        190,
+        "1 · 2 · 3"
+       ],
+       [
+        300,
+        500,
+        "x² + y²"
+       ],
+       [
+        1620,
+        490,
+        "∑ n"
+       ],
+       [
+        600,
+        90,
+        "3 × 7"
+       ],
+       [
+        1340,
+        90,
+        "A → B"
+       ]
+      ]
+     }
+    }
+   ],
+   "cast": {
+    "eu": {
+     "slot": "solo",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "rest"
+      },
+      {
+       "at": 0.5,
+       "pose": "chest",
+       "dur": 0.7
+      },
+      {
+       "at": 0.86,
+       "pose": "give",
+       "dur": 0.7
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 33,
+   "sees": "Ele sozinho e calado num canto. Um foco acende e ele transforma-se.",
+   "pt": "Eu costumo ser um tipo calado. Até estar debaixo dos holofotes. Aí conto a história como se fosse a primeira vez.",
+   "en": "I am usually a quiet guy. Until I am in the spotlight. Then I tell the story like it is the first time.",
+   "staging": "w-solo",
+   "music": "stop",
+   "hl": {
+    "pt": [
+     "um tipo calado",
+     "debaixo dos holofotes",
+     "a primeira vez"
+    ],
+    "en": [
+     "a quiet guy",
+     "in the spotlight",
+     "the first time"
+    ]
+   },
+   "props": [
+    {
+     "prop": "spotlight",
+     "args": {
+      "x": 960,
+      "y": 800,
+      "w": 340,
+      "at": 0.36
+     }
+    }
+   ],
+   "cast": {
+    "eu": {
+     "slot": "solo",
+     "keys": [
+      {
+       "at": -0.1,
+       "pose": "rest",
+       "dur": 0.5,
+       "with": {
+        "lid": 0.4,
+        "head": 7,
+        "smile": -0.1,
+        "py": 5
+       }
+      },
+      {
+       "at": 0.44,
+       "pose": "warm",
+       "dur": 0.5
+      },
+      {
+       "at": 0.7,
+       "pose": "tell-wide",
+       "ease": "over"
+      },
+      {
+       "at": 0.97,
+       "pose": "tell-high",
+       "ease": "over",
+       "dur": 1.05
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 34,
+   "sees": "A criança do início, sentada a observar o avô.",
+   "pt": "Isso não veio do nada. Observei o meu avô, estudei a maneira dele, e as pessoas à minha volta.",
+   "en": "That did not come from nowhere. I watched my grandfather, studied his ways, and the people around me.",
+   "staging": "w-hearth",
+   "music": "listen",
+   "hl": {
+    "pt": [
+     "Observei o meu avô",
+     "estudei a maneira dele"
+    ],
+    "en": [
+     "watched my grandfather",
+     "studied his ways"
+    ]
+   },
+   "cast": {
+    "avo": {
+     "slot": "teller",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "tell-wide"
+      },
+      {
+       "at": 0.34,
+       "pose": "tell-hush",
+       "ease": "over"
+      },
+      {
+       "at": 0.8,
+       "pose": "tell-high",
+       "ease": "over",
+       "dur": 0.9
+      }
+     ]
+    },
+    "menino": {
+     "slot": "child",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 0.5,
+       "pose": "chin",
+       "dur": 0.7,
+       "with": {
+        "lid": 0.1,
+        "smile": 0.2
+       }
+      }
+     ]
+    },
+    "n1": {
+     "slot": "n1",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "lean-in"
+      }
+     ]
+    },
+    "n2": {
+     "slot": "n2",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      }
+     ]
+    },
+    "n3": {
+     "slot": "n3",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "lean-in"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 35,
+   "sees": "O apresentador no mesmo gesto do avô, plateia atenta.",
+   "pt": "E depois fui eu conquistar o meu público.",
+   "en": "And then I went and won over my audience too.",
+   "staging": "w-room",
+   "set": "tips",
+   "music": "build",
+   "hl": {
+    "pt": [
+     "o meu público"
+    ],
+    "en": [
+     "my audience"
+    ]
+   },
+   "cast": {
+    "eu": {
+     "slot": "stage",
+     "keys": [
+      {
+       "at": -0.4,
+       "pose": "warm"
+      },
+      {
+       "at": 0.4,
+       "pose": "tell-wide",
+       "dur": 0.65
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "a1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": -0.4,
+       "pose": "lean-in"
+      },
+      {
+       "at": 0.85,
+       "pose": "happy",
+       "dur": 0.35
+      }
+     ]
+    },
+    "a2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": -0.4,
+       "pose": "lean-in"
+      },
+      {
+       "at": 0.9,
+       "pose": "happy",
+       "dur": 0.35
+      }
+     ]
+    },
+    "a3": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": -0.4,
+       "pose": "lean-in"
+      },
+      {
+       "at": 0.95,
+       "pose": "happy",
+       "dur": 0.35
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 36,
+   "sees": "Cartão final: a montanha com o trilho completo.",
+   "pt": "Acima de tudo, sê tu.",
+   "en": "Above all else, be yourself.",
+   "staging": "endcard",
+   "music": "resolve",
+   "hl": {
+    "pt": [
+     "sê tu"
+    ],
+    "en": [
+     "be yourself"
+    ]
+   },
+   "props": [
+    {
+     "prop": "mountain",
+     "args": {
+      "x": 560,
+      "y": 110,
+      "w": 800,
+      "h": 620,
+      "lit": [
+       [
+        36,
+        -0.3
+       ],
+       [
+        36,
+        -0.2
+       ],
+       [
+        36,
+        -0.1
+       ],
+       [
+        36,
+        0
+       ],
+       [
+        36,
+        0.1
+       ]
+      ],
+      "dot": [
+       [
+        36,
+        -0.3,
+        0.985
+       ],
+       [
+        36,
+        1,
+        0.985
+       ]
+      ],
+      "glow": [
+       [
+        36,
+        0,
+        0.4
+       ],
+       [
+        36,
+        0.8,
+        0.9
+       ]
+      ],
+      "loop": [
+       36,
+       0.15
+      ],
+      "labels": {
+       "pt": [
+        "contexto",
+        "subida",
+        "cume",
+        "descida",
+        "chegada"
+       ],
+       "en": [
+        "background",
+        "rising action",
+        "climax",
+        "falling action",
+        "resolution"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "note": "Played by src/film.html from these records, in 16:9. Lines approved as guioes-artigo-storytelling-v5.md. New pieces: the mountain as a map that runs through the film, the wall of ice, the wide stagings. Every picture detail (bubbles, cogs, cards, photos, the room, the team) is set dressing, not from the source."
+}

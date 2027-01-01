@@ -4,7 +4,7 @@
     python3 src/voice.py content/perdi-a-sala pt raquel
     python3 src/voice.py content/perdi-a-sala en fable
 
-Reads <content>/script.json, writes build/voice/<voice>_<n>.wav (trimmed, 24 kHz mono),
+Reads <content>/script.json, writes build/voice/<voice>_<n>.wav (trimmed, 24 kHz mono; set VOICE_DIR for another folder),
 build/voice/<voice>_full.wav and <content>/timing_<lang>.js with the measured line lengths.
 
 Voices
@@ -67,7 +67,7 @@ def main():
     content, lang, voice = sys.argv[1], sys.argv[2], sys.argv[3]
     v = VOICES[voice]
     lines = [s[lang] for s in json.load(open(f'{content}/script.json', encoding='utf-8'))['scenes']]
-    outdir = 'build/voice'; os.makedirs(outdir, exist_ok=True)
+    outdir = os.environ.get('VOICE_DIR', 'build/voice'); os.makedirs(outdir, exist_ok=True)
     (edge_lines if v['engine'] == 'edge' else kokoro_lines)(lines, v, outdir, voice)
     durs, parts = [], []
     for i in range(len(lines)):
