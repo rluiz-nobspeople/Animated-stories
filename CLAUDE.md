@@ -21,6 +21,8 @@ This is Ricardo Luiz's pipeline for animated story shorts (Idea H in his idea ba
 - Characters: stylised figures (tall head, column body, tube arms), warm paper palette. Do not go back to paper-cut blobs or realistic busts; both were rejected. See `docs/MOTION.md`.
 - A new gesture goes into the library with anticipation, eased action, overshoot, settle and return, and must pass `node src/render.js check`.
 - Each video brings one or two new pieces (staging, prop, gesture) so the channel does not look templated.
+- Every video opens by stating a problem, and that problem is the one the video answers at the end (Ricardo, 2027-01-01).
+- Every video ends on the NBP card: the NBP logo, a QR code to nobspeople.com, and the invitation to visit nobspeople.com for more examples of how to build products, effective teams, AI and agents (Ricardo, 2027-01-01). The brand rules are in the `nbp-brand` skill; the logo is typographic, never an approximated image. Shape and wording of the card: docs/DECISIONS.md.
 
 ## Where sessions run
 
