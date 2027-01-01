@@ -70,7 +70,7 @@ node src/gestures.js video out/gestures.mp4  # the gesture reel
 
 ## Before publishing anything
 
-- Narration uses an unofficial route to the Microsoft voices. Switch to Azure Speech first. See [docs/VOICES.md](docs/VOICES.md).
+- PT-PT narration for a published video goes through Azure Speech: put the key in `.env` (see `.env.example`) and build with `VOICE_ROUTE=azure`. Without a key the build uses an unofficial route, for drafts only. See [docs/VOICES.md](docs/VOICES.md).
 - Music is a generated placeholder. See [docs/MUSIC.md](docs/MUSIC.md).
 
 ## Credits
