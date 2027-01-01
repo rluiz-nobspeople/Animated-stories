@@ -9,3 +9,6 @@ src/timing.js
 *.mp3
 __pycache__/
 .venv/
+
+# frozen copies of the player made while a build runs
+src/.film-build-*.html
