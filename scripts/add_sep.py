@@ -8,7 +8,7 @@ d = json.load(open(f'{src}/script.json', encoding='utf-8'))
 if any(s.get('sep') for s in d['scenes']): raise SystemExit('These records already open with a separator. Nothing was written.')
 def shift(v):
     if isinstance(v, list) and v and isinstance(v[0], list): return [shift(x) for x in v]
-    if isinstance(v, list) and len(v) in (2, 3) and type(v[0]) is int: return [v[0] + 1] + v[1:]
+    if isinstance(v, list) and len(v) in (2, 3) and type(v[0]) is int and all(type(x) in (int, float) for x in v[1:]): return [v[0] + 1] + v[1:]   # a label in it ("a + b = c") means a position, not a time
     return v
 moved = []
 for s in d['scenes']:
