@@ -1453,13 +1453,13 @@
     {
      "prop": "clock",
      "args": {
-      "x": 175,
+      "x": 160,
       "y": 250,
-      "r": 92,
+      "r": 96,
       "at": 0.72,
       "text": {
-       "pt": "1 a 2 minutos",
-       "en": "1 to 2 minutes"
+       "pt": "1 a 2 min",
+       "en": "1 to 2 min"
       }
      }
     }
