@@ -1,7 +1,7 @@
 // node src/render.js meta | stills <t...> | check | video <out.mp4> <fromFrame> <toFrame>
 // Run from the repo root. Reads src/timing.js (copy the language's timing file there first) and writes to build/.
 // With FILM=content/<slug> (and FILM_LANG=pt|en) it plays that folder's script.json in the generic player, src/film.html,
-// instead of the pilot's hand-made src/short.html.
+// instead of the pilot's hand-made src/short.html. FILM_PAGE names another player file in src/ (a frozen copy, so a long build is not disturbed by edits).
 const { chromium } = require('./pw.js'); const { spawn } = require('child_process'); const path = require('path'); const fs = require('fs');
 (async () => {
   const [mode, ...rest] = process.argv.slice(2);
@@ -9,7 +9,7 @@ const { chromium } = require('./pw.js'); const { spawn } = require('child_proces
   const browser = await chromium.launch(); const page = await browser.newPage({ viewport: { width: fmt.w, height: fmt.h } });
   if (film) { await page.addInitScript({ content: 'window.FILM=' + JSON.stringify(rec) + ';' }); await page.addInitScript({ path: path.join(film, 'timing_' + (process.env.FILM_LANG || 'pt') + '.js') }); }
   page.on('pageerror', e => console.log('ERR', e.message)); page.on('console', m => { if (m.type() === 'error') console.log('CONSOLE', m.text()); });
-  await page.goto('file://' + path.resolve(__dirname, film ? 'film.html' : 'short.html')); await page.evaluate(() => document.fonts.ready);
+  await page.goto('file://' + path.resolve(__dirname, film ? (process.env.FILM_PAGE || 'film.html') : 'short.html')); await page.evaluate(() => document.fonts.ready);
   const total = await page.evaluate(() => window.TOTAL), meta = await page.evaluate(() => window.META), fps = 30;
   fs.mkdirSync('build', { recursive: true });
   if (mode === 'meta') { fs.writeFileSync('build/meta.json', JSON.stringify({ total, ...meta })); console.log('total', total.toFixed(2)); }

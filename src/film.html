@@ -15,7 +15,7 @@ svg{position:absolute;left:0;top:0}
 </style></head><body><div id="stage"></div>
 <script>
 var FILM = window.FILM, LANG = window.TIMING.lang, D = window.TIMING.durs, PRE = .35, POST = .45, TAIL = 1.4;
-var WD = FILM.format.w, HT = FILM.format.h, SC = FILM.scenes;
+var WD = FILM.format.w, HT = FILM.format.h, SC = FILM.scenes, LAND = WD > HT, LISTED = FILM.castRule == 'listed';
 var S = [], acc = 0; D.forEach(function (d) { S.push(acc + PRE); acc += PRE + d + POST; }); var TOTAL = acc + TAIL;
 function T(i, f) { return S[i - 1] + D[i - 1] * f; } function W(i) { return i > D.length ? acc : S[i - 1] - PRE; }
 
@@ -60,7 +60,8 @@ function fig(id, o) {
   if (o.moustache) g += `<path d="M-50,-250 Q-34,-266 -16,-256 Q0,-266 18,-250 Q2,-244 -16,-248 Q-34,-242 -50,-250Z" fill="${o.moustache}"/>`;
   if (o.glasses) g += `<g fill="none" stroke="${INK}" stroke-width="5"><circle cx="-36" cy="-300" r="19"/><circle cx="8" cy="-300" r="19"/><path d="M-17,-302 Q-14,-306 -11,-302 M27,-302 L62,-296"/></g>`;
   if (o.sweat) g += `<path id="${id}sw" d="M56,-352 q15,22 0,38 q-15,-16 0,-38Z" fill="#8FC4EA" opacity="0"/>`;
-  return g + `</g>` + armEl('N') + `</g></g></g>`;
+  g += `</g>` + armEl('N') + `</g></g></g>`;
+  return o.sil ? g.split('#fff').join(o.skin) : g;   // a silhouette: no eye whites
 }
 var GREY = '#C9C4BB', TAN = '#DDA77A', TANS = '#C08A5C', SHIRT = '#9DB3BF', SHIRTS = '#7F97A4';
 var LOOKS = {
@@ -77,6 +78,11 @@ var LOOKS = {
   // the narrator as a child: same hair and colours as the presenter, so the two read as one person
   'kid': { skin: '#F2CBA8', skinS: '#DDA982', hair: '#3A2A22', hairFront: HAIRS.wavy, top: TEAL, topS: '#2F665D', legs: NAVY },
   'grown': { skin: '#F2CBA8', skinS: '#DDA982', hair: '#3A2A22', hairFront: HAIRS.wavy, top: TEAL, topS: '#2F665D' },
+  // an elder by the fire, in firelight (short 4): nobody in particular
+  'elder': { skin: '#D08A5E', skinS: '#B06E45', hair: '#E9D9C4', hairFront: HAIRS.short, beard: 1, top: '#7A3F38', topS: '#5E2E2A', legs: '#3A2A34', shoes: '#2A1E24' },
+  // two colleagues for the team scene of the main video
+  'mate-1': { skin: '#E8BE98', skinS: '#CFA079', hair: '#2A2A33', hairFront: HAIRS.short, top: '#6E7FA8', topS: '#55648A' },
+  'mate-2': { skin: '#B9805A', skinS: '#9C6642', hair: '#3A2A22', hairBack: HAIRS.bobBack, hairFront: HAIRS.bobFront, top: '#B5533C', topS: '#94412E' },
   // villagers: the people in the room. Set dressing, not from the source.
   'v-scarf-coral': { skin: '#F2CBA8', skinS: '#DDA982', hair: '#B5533C', hairBack: HAIRS.bobBack, hairFront: HAIRS.bobFront, knot: 1, brow: '#6A4A3A', top: '#8C6A4F', topS: '#735440' },
   'v-scarf-navy': { skin: '#E8BE98', skinS: '#CFA079', hair: NAVY, hairBack: HAIRS.bobBack, hairFront: HAIRS.bobFront, knot: 1, brow: '#4A3A30', top: CORAL, topS: '#BC4F37' },
@@ -108,7 +114,7 @@ var POSES = {
   'clap': { F: [-74, -176], N: [-30, -176], smile: 1, browY: -8, brow: .5, lean: -5 }, 'table': { F: [-66, -18], N: [62, -18], lid: .4, brow: -.2, browY: 2, smile: -.1, py: 3 },
   // storyteller gestures (new with short 2)
   'tell-wide': { F: [-198, -204], N: [196, -206], smile: .9, brow: .5, browY: -8, lean: -2, head: -3, px: -2, py: -1, antic: { F: [18, -14], N: [-18, -14], bob: 4, lean: 1.5 } },
-  'tell-high': { F: [-112, -366], pointF: 1, N: [74, -52], head: -7, lean: -3, brow: .6, browY: -9, smile: .5, px: -2, py: -4, antic: { F: [8, 26], bob: 5, head: 3 } },
+  'tell-high': { F: [-112, -366], pointF: 1, N: [74, -52], head: -7, lean: -3, brow: .6, browY: -9, smile: .5, px: -2, py: -4, antic: { F: [12, -16], bob: 5, head: 3 } },
   'tell-hush': { F: [-150, -112], N: [-28, -98], lean: -10, head: 4, bob: 6, lid: .1, brow: .35, browY: -5, smile: .55, px: -3, py: 3, antic: { lean: 2.5, bob: -3 } },
   'humble': { F: [-150, -150], N: [60, -12], head: 6, smile: .5, brow: .6, browY: -6, py: 4, px: -2, lean: 1, antic: { F: [8, -12], bob: 3 } },
   'pause': { F: [-84, -34], N: [86, -34], head: 6, brow: .4, browY: -5, smile: -.15, py: 4, px: -1, lean: 1, antic: { bob: -3 } },
@@ -163,6 +169,35 @@ var STAGINGS = {
     return { places: { teller: { x: 350, y: 826, sc: .76, dir: -1 }, child: { x: 690, y: 908, sc: .5, dir: 1 }, adult: { x: 560, y: 1732, sc: 1.12, dir: 1 } }, order: ['teller', 'child', 'adult'],
       back: `<g filter="url(#soft)"><rect x="60" y="470" width="960" height="610" rx="28" fill="#E9D2A8"/></g><circle cx="350" cy="800" r="250" fill="${MUST}" opacity=".28"/><rect x="60" y="1052" width="960" height="28" fill="#D9BE8E"/><g filter="url(#soft)"><rect x="60" y="1130" width="960" height="610" rx="28" fill="#E3E4DC"/></g>`, front: '' };
   },
+  // the mountain fills the frame (it is a prop, so it can carry its state from scene to scene); below it, room for a figure or an object
+  'peak': function () { return { places: { guide: { x: 300, y: 1664, sc: .8, dir: -1 }, kid: { x: 640, y: 1740, sc: .54, dir: 1 }, 'row-1': { x: 240, y: 1946, sc: .8, dir: -1 }, 'row-2': { x: 540, y: 1946, sc: .8, dir: 1 }, 'row-3': { x: 840, y: 1946, sc: .8, dir: 1 } }, order: ['guide', 'kid', 'row-1', 'row-2', 'row-3'],
+      back: `<circle cx="540" cy="900" r="600" fill="#E9DCC6"/><rect x="-60" y="1330" width="${WD + 120}" height="700" fill="#E4D5BC"/><path d="M-60,1330 H${WD + 60}" stroke="#D6C4A6" stroke-width="6"/>`, front: '' }; },
+  // a meeting room: the presenter by the screen (the screen is a prop), three people at the table in front
+  'meeting': function () { return { places: { speaker: { x: 770, y: 972, sc: 1, dir: 1 }, 'seat-1': { x: 200, y: 1850, sc: 1.12, dir: -1 }, 'seat-2': { x: 540, y: 1850, sc: 1.12, dir: -1 }, 'seat-3': { x: 880, y: 1850, sc: 1.12, dir: 1 } }, order: ['speaker', 'seat-1', 'seat-2', 'seat-3'],
+      back: `<circle cx="540" cy="900" r="560" fill="#E6E1D4"/><rect x="-60" y="1270" width="${WD + 120}" height="800" fill="#DDD5C4"/><path d="M-60,1270 H${WD + 60}" stroke="#CFC5B0" stroke-width="6"/>`, front: benchRow(1810) }; },
+  // night outdoors: the fire, the circle of people and the tellers are props and cast
+  'campfire': function () { var st = ''; [[.1, .07], [.3, .15], [.5, .05], [.72, .13], [.9, .06], [.18, .27], [.64, .24], [.86, .3], [.4, .2], [.06, .38], [.94, .42]].forEach(function (q, i) { st += `<circle cx="${q[0] * WD}" cy="${q[1] * HT}" r="${i % 3 ? 3 : 4.5}" fill="${PAPER}" opacity=".7"/>`; });
+    return { places: { elder: { x: 316, y: 1093, sc: .66, dir: -1 }, teller: { x: 270, y: 1322, sc: .92, dir: -1 }, child: { x: 850, y: 1420, sc: .6, dir: 1 } }, order: ['elder', 'teller', 'child'],
+      back: `<rect x="-80" y="-80" width="${WD + 160}" height="${HT + 160}" fill="#1A2036"/>${st}<ellipse cx="540" cy="1600" rx="760" ry="380" fill="#232A40"/>`, front: '' }; },
+  // two people, close, eye to eye across a table
+  'twoshot': function () { return { places: { left: { x: 270, y: 1610, sc: 1.55, dir: -1 }, right: { x: 810, y: 1610, sc: 1.55, dir: 1 } }, order: ['left', 'right'], back: `<circle cx="540" cy="1120" r="580" fill="#F0DDB4"/>`, front: benchRow(1580) }; },
+  // ----- landscape (1920 x 1080, picture in the top 866) -----
+  // the grandfather telling at home: he stands on the left, the child in front of him, neighbours on a bench to the right (the bench is a prop)
+  'w-hearth': function () { var p = { teller: { x: 640, y: 502, sc: 1, dir: -1 }, child: { x: 1010, y: 621, sc: .6, dir: 1 } }; [1290, 1500, 1710].forEach(function (x, i) { p['n' + (i + 1)] = { x: x, y: 716, sc: .98, dir: 1 }; });
+    return { places: p, order: ['teller', 'n1', 'n2', 'n3', 'child'], back: `<circle cx="960" cy="420" r="620" fill="#E9DCC6"/><rect x="-80" y="800" width="${WD + 160}" height="300" fill="#E4D5BC"/><path d="M-80,800 H${WD + 80}" stroke="#D6C4A6" stroke-width="6"/>`, front: '' }; },
+  // the three trades (the art of "trades", smaller) on the right, a host on the left
+  'w-trades': function (id) { var t = STAGINGS['trades'](id); return { places: { host: { x: 470, y: 502, sc: 1, dir: -1 } }, order: ['host'], back: `<circle cx="700" cy="420" r="600" fill="#E9DCC6"/><rect x="-80" y="800" width="${WD + 160}" height="300" fill="#E4D5BC"/><g transform="translate(964,-252) scale(.6)">${t.back}</g>`, front: '' }; },
+  // the mountain (a prop) on the right, people and objects on the left
+  'w-map': function () { return { places: { guide: { x: 240, y: 517, sc: .95, dir: -1 }, kid: { x: 500, y: 627, sc: .58, dir: 1 }, me: { x: 330, y: 502, sc: 1, dir: -1 } }, order: ['guide', 'kid', 'me'],
+      back: `<circle cx="1260" cy="420" r="640" fill="#E9DCC6"/><path d="M560,800 L750,480 L900,800Z M1640,800 L1800,430 L1980,800Z" fill="#BCCFC2"/><rect x="-80" y="800" width="${WD + 160}" height="300" fill="#E4D5BC"/><path d="M-80,800 H${WD + 80}" stroke="#D6C4A6" stroke-width="6"/>`, front: '' }; },
+  // the client's room from the side: presenter on the left by the screen (a prop), three people at the table on the right
+  'w-room': function () { var p = { stage: { x: 400, y: 502, sc: 1, dir: -1 } }; [1230, 1470, 1710].forEach(function (x, i) { p['seat-' + (i + 1)] = { x: x, y: 716, sc: .98, dir: 1 }; });
+    return { places: p, order: ['stage', 'seat-1', 'seat-2', 'seat-3'], back: `<circle cx="960" cy="420" r="640" fill="#E6E1D4"/><rect x="-80" y="800" width="${WD + 160}" height="300" fill="#DDD5C4"/><path d="M-80,800 H${WD + 80}" stroke="#CFC5B0" stroke-width="6"/>`,
+      front: `<g filter="url(#soft)"><rect x="1090" y="684" width="960" height="300" rx="10" fill="${BROWN}"/></g><rect x="1090" y="684" width="960" height="12" fill="#fff" opacity=".12"/>` }; },
+  // two panels side by side, one person in each
+  'w-duo': function () { return { places: { a: { x: 510, y: 522, sc: .95, dir: -1 }, b: { x: 1410, y: 522, sc: .95, dir: 1 } }, order: ['a', 'b'], back: `<g filter="url(#soft)"><rect x="100" y="56" width="820" height="764" rx="28" fill="#E3E4DC"/></g><g filter="url(#soft)"><rect x="1000" y="56" width="820" height="764" rx="28" fill="#E9D2A8"/></g><circle cx="1410" cy="430" r="300" fill="${MUST}" opacity=".25"/>`, front: '' }; },
+  // one person alone in the middle
+  'w-solo': function () { return { places: { solo: { x: 960, y: 502, sc: 1, dir: 1 } }, order: ['solo'], back: `<circle cx="960" cy="420" r="560" fill="#E9DCC6"/><rect x="-80" y="800" width="${WD + 160}" height="300" fill="#E4D5BC"/><path d="M-80,800 H${WD + 80}" stroke="#D6C4A6" stroke-width="6"/>`, front: '' }; },
   // end card: plain ground for the caption and one object
   'endcard': function () { return { places: {}, order: [], back: `<circle cx="540" cy="960" r="600" fill="#E9DCC6"/>`, front: '' }; },
   // one to three figures side by side on a plain ground: for proposals and key-pose sheets
@@ -174,7 +209,89 @@ var STAGINGS = {
 
 // ---------- library: props. svg(id, args) draws it; draw(id, t, c) animates it. c.T(f) maps a fraction of its scene's line to seconds. ----------
 function mix(a, b, u) { var pa = [1, 3, 5].map(function (i) { return parseInt(a.substr(i, 2), 16); }), pb = [1, 3, 5].map(function (i) { return parseInt(b.substr(i, 2), 16); }); return 'rgb(' + pa.map(function (v, i) { return Math.round(v + (pb[i] - v) * u); }).join(',') + ')'; }
+function tAt(p) { return T(p[0], p[1]); }   // [scene, fraction of its line] to seconds: for props that live across scenes
+function track(pts, t, ease) { if (!pts || !pts.length) return 0; if (t <= tAt(pts[0])) return pts[0][2]; for (var i = 1; i < pts.length; i++) { var b = tAt(pts[i]); if (t <= b) { var a = tAt(pts[i - 1]); return pts[i - 1][2] + (pts[i][2] - pts[i - 1][2]) * EASE[ease || 'io']((t - a) / Math.max(1e-6, b - a)); } } return pts[pts.length - 1][2]; }
+function pop(id, t, t0, x, y, d) { var u = EASE.back(seg(t, t0, t0 + (d || .35))); $(id).setAttribute('transform', `translate(${x},${y}) scale(${Math.max(.001, u)}) translate(${-x},${-y})`); $(id).setAttribute('opacity', t < t0 ? 0 : 1); }
+function pill(x, y, txt, fs, bg, fg) { var w = txt.length * fs * .56 + fs * 1.3; return `<g filter="url(#soft)"><rect x="${x - w / 2}" y="${y - fs * .95}" width="${w}" height="${fs * 1.7}" rx="${fs * .85}" fill="${bg || PAPER}"/></g><text x="${x}" y="${y + fs * .22}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="${fs}" fill="${fg || NAVY}">${txt}</text>`; }
+function star(cx, cy, r, n, inner) { n = n || 5; var d = ''; for (var i = 0; i < n * 2; i++) { var an = i * Math.PI / n - Math.PI / 2, rr = i % 2 ? r * (inner || .45) : r; d += (i ? 'L' : 'M') + (cx + Math.cos(an) * rr).toFixed(1) + ',' + (cy + Math.sin(an) * rr).toFixed(1); } return d + 'Z'; }
+var MT = {};
+function gear(r) { var d = '', n = 8; for (var i = 0; i < n * 2; i++) { var a0 = (i - .25) * Math.PI / n, a1 = (i + .25) * Math.PI / n, rr = i % 2 ? r * .76 : r; d += (i ? 'L' : 'M') + (Math.cos(a0) * rr).toFixed(1) + ',' + (Math.sin(a0) * rr).toFixed(1) + 'L' + (Math.cos(a1) * rr).toFixed(1) + ',' + (Math.sin(a1) * rr).toFixed(1); } return d + 'Z'; }
+function icon(kind, x, y, r) {   // small pictures for bubbles
+  if (kind == 'house') return `<rect x="${x - r * .6}" y="${y - r * .1}" width="${r * 1.2}" height="${r * .8}" fill="#EAD9C0" stroke="${NAVY}" stroke-width="4"/><path d="M${x - r * .8},${y - r * .1} L${x},${y - r * .8} L${x + r * .8},${y - r * .1}Z" fill="${CORAL}"/><rect x="${x - r * .14}" y="${y + r * .25}" width="${r * .28}" height="${r * .45}" fill="${BROWN}"/>`;
+  if (kind == 'wheel') { var s = `<circle cx="${x}" cy="${y}" r="${r * .78}" fill="none" stroke="${BROWN}" stroke-width="${r * .16}"/><circle cx="${x}" cy="${y}" r="${r * .14}" fill="${BROWN}"/>`; for (var i = 0; i < 4; i++) { var an = i * Math.PI / 4; s += `<path d="M${x - Math.cos(an) * r * .72},${y - Math.sin(an) * r * .72} L${x + Math.cos(an) * r * .72},${y + Math.sin(an) * r * .72}" stroke="${BROWN}" stroke-width="${r * .08}"/>`; } return s; }
+  if (kind == 'tree') return `<rect x="${x - r * .1}" y="${y + r * .3}" width="${r * .2}" height="${r * .5}" fill="${BROWN}"/><path d="M${x},${y - r * .85} l${r * .55},${r * .7} h${-r * .3} l${r * .4},${r * .55} h${-r * 1.3} l${r * .4},${-r * .55} h${-r * .3}Z" fill="${TEAL}"/>`;
+  if (kind == 'avo') { var k = r / 100; return `<g transform="translate(${x},${y + 290 * k}) scale(${k})"><ellipse cx="64" cy="-286" rx="10" ry="17" fill="${TANS}"/><path d="${HEAD}" fill="${TAN}"/><path d="${HAIRS.bald}" fill="${GREY}"/><path d="M-70,-342 L-102,-334 Q-106,-344 -94,-348 L-68,-352Z" fill="#2E2420"/><path d="M-88,-344 C-84,-382 -36,-398 18,-396 C60,-394 82,-378 78,-336 L-66,-338Z" fill="#4A3B32"/><circle cx="-36" cy="-300" r="7" fill="${INK}"/><circle cx="8" cy="-300" r="7" fill="${INK}"/><path d="M-34,-246 Q-16,-232 2,-246" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M-20,-292 L-32,-266 L-18,-262" fill="none" stroke="${TANS}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>`; }
+  return '';
+}
 var PROPS = {
+  // the mountain with its trail and five markers. Lives across scenes ("persist"): every time is a [scene, fraction] pair.
+  // trail: when the dotted trail and the empty markers appear; numbers: when the markers get numbers; lit: when each flag is planted;
+  // dot: [scene, fraction, position 0..1 along the trail]; glow: light behind the top; loop: the line that closes the circle under the mountain.
+  'mountain': { svg: function (id, a) { var x = a.x, y = a.y, w = a.w, h = a.h, k = w / 1000;
+      function pt(p) { return (x + p[0] * w).toFixed(1) + ',' + (y + p[1] * h).toFixed(1); }
+      var tp = [[.10, .98], [.33, .84], [.27, .66], [.45, .50], [.40, .33], [.50, .13], [.60, .33], [.55, .50], [.73, .66], [.67, .84], [.90, .98]];
+      var d = 'M' + pt(tp[0]) + ' L' + pt([(tp[0][0] + tp[1][0]) / 2, (tp[0][1] + tp[1][1]) / 2]);
+      for (var i = 1; i < tp.length - 1; i++) d += ' Q' + pt(tp[i]) + ' ' + pt([(tp[i][0] + tp[i + 1][0]) / 2, (tp[i][1] + tp[i + 1][1]) / 2]);
+      d += ' L' + pt(tp[tp.length - 1]);
+      var s = `<g id="${id}"><circle id="${id}gl" cx="${x + .5 * w}" cy="${y + .1 * h}" r="10" fill="${MUST}" opacity="0"/>
+        <g filter="url(#soft)"><path d="M${pt([-.04, 1])} L${pt([.18, .62])} L${pt([.25, .70])} L${pt([.5, .02])} L${pt([.72, .60])} L${pt([.80, .50])} L${pt([1.04, 1])}Z" fill="#8FB09C"/></g>
+        <path d="M${pt([.5, .02])} L${pt([.72, .60])} L${pt([.80, .50])} L${pt([1.04, 1])} L${pt([.56, 1])} L${pt([.62, .62])}Z" fill="#6F9482" opacity=".8"/>
+        <path d="M${pt([.5, .02])} L${pt([.434, .20])} L${pt([.47, .17])} L${pt([.50, .215])} L${pt([.535, .17])} L${pt([.568, .20])}Z" fill="${PAPER}"/>
+        <path id="${id}lp" d="M${pt(tp[10])} Q${pt([.5, 1.2])} ${pt(tp[0])}" fill="none" stroke="${CORAL}" stroke-width="${9 * k}" stroke-linecap="round" opacity="0"/>
+        <path id="${id}tr" d="${d}" fill="none" stroke="${PAPER}" stroke-width="${9 * k}" stroke-linecap="round" stroke-dasharray="${2 * k} ${22 * k}"/>
+        <path id="${id}tv" d="${d}" fill="none" stroke="${CORAL}" stroke-width="${12 * k}" stroke-linecap="round" stroke-dasharray="0 99999"/>`;
+      for (var j = 0; j < 5; j++) s += `<g id="${id}m${j}"><circle id="${id}mc${j}" r="${15 * k}" fill="${PAPER}" stroke="${NAVY}" stroke-width="${5 * k}"/><text id="${id}mn${j}" y="${-26 * k}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="${32 * k}" fill="${NAVY}" opacity="0">${j + 1}</text>
+        <g id="${id}f${j}"><path d="M0,0 V${-104 * k}" stroke="${NAVY}" stroke-width="${7 * k}" stroke-linecap="round"/><path d="M${3 * k},${-104 * k} h${66 * k} l${-14 * k},${22 * k} l${14 * k},${22 * k} h${-66 * k}Z" fill="${CORAL}"/><text x="${30 * k}" y="${-70 * k}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="${34 * k}" fill="${PAPER}">${j + 1}</text>${a.labels ? pill(0, -150 * k, a.labels[LANG][j], 32 * k) : ''}</g></g>`;
+      return s + `<g id="${id}d"><circle r="${24 * k}" fill="${PAPER}"/><circle r="${15 * k}" fill="${CORAL}"/></g></g>`; },
+    draw: function (id, t, c, a) { var tr = $(id + 'tr'), M = MT[id]; if (!M) { var L = tr.getTotalLength(); M = { L: L, P: [.015, .27, .5, .73, .985].map(function (f) { var p = tr.getPointAtLength(L * f); return [p.x, p.y]; }) }; if (L > 0) MT[id] = M; }
+      var t0 = a.trail ? tAt(a.trail) : -9, k = a.w / 1000; tr.setAttribute('opacity', EASE.io(seg(t, t0, t0 + .7)));
+      M.P.forEach(function (p, j) { var tl = a.lit && a.lit[j] ? tAt(a.lit[j]) : 1e9, lit = t >= tl, tm = t0 + .25 + j * .13, um = EASE.back(seg(t, tm, tm + .3)), tn = a.numbers ? tAt(a.numbers) + j * .14 : 1e9, uf = EASE.back(seg(t, tl, tl + .4));
+        $(id + 'm' + j).setAttribute('transform', `translate(${p[0]},${p[1]})`); $(id + 'mc' + j).setAttribute('transform', `scale(${Math.max(.001, um)})`); $(id + 'mc' + j).setAttribute('fill', lit ? CORAL : PAPER);
+        $(id + 'mn' + j).setAttribute('opacity', lit ? 0 : seg(t, tn, tn + .2)); $(id + 'f' + j).setAttribute('transform', `scale(${Math.max(.001, uf)})`); $(id + 'f' + j).setAttribute('opacity', lit ? 1 : 0); });
+      var pos = a.dot ? track(a.dot, t) : 0, td = a.dot ? tAt(a.dot[0]) : 1e9, p = tr.getPointAtLength(M.L * pos);
+      $(id + 'd').setAttribute('transform', `translate(${p.x},${p.y})`); $(id + 'd').setAttribute('opacity', seg(t, td - .4, td - .1));
+      $(id + 'tv').setAttribute('stroke-dasharray', `${Math.max(.01, M.L * pos)} ${M.L * 2}`); $(id + 'tv').setAttribute('opacity', pos > .001 ? 1 : 0);
+      var g = !a.glow ? 0 : Array.isArray(a.glow[0]) ? track(a.glow, t) : EASE.io(seg(t, tAt(a.glow), tAt(a.glow) + 1)); $(id + 'gl').setAttribute('r', a.w * (.15 + .16 * g + .01 * Math.sin(t * 3))); $(id + 'gl').setAttribute('opacity', .42 * g);
+      var lp = $(id + 'lp'), ul = a.loop ? EASE.io(seg(t, tAt(a.loop), tAt(a.loop) + 1.2)) : 0, ll = lp.getTotalLength(); lp.setAttribute('stroke-dasharray', `${Math.max(.01, ll * ul)} ${ll * 2}`); lp.setAttribute('opacity', ul > .001 ? 1 : 0); },
+    sound: function (a) { var e = []; (a.lit || []).forEach(function (l, j) { if (l && tAt(l) > 0) e.push({ kind: 'bell', t: tAt(l), n: [69, 71, 76, 74, 81][j], g: .2 }); }); if (a.glow && !Array.isArray(a.glow[0])) e.push({ kind: 'bell', t: tAt(a.glow) + .1, n: 88, g: .12 }); return e; } },
+  // a clock face with a coloured wedge and a label under it
+  'clock': { svg: function (id, a) { var r = a.r || 90, x = a.x, y = a.y, s = `<g id="${id}"><g filter="url(#soft)"><circle cx="${x}" cy="${y}" r="${r}" fill="${PAPER}" stroke="${NAVY}" stroke-width="${r * .09}"/></g><path id="${id}w" fill="${CORAL}" opacity=".85"/>`;
+      for (var j = 0; j < 12; j++) { var an = j * Math.PI / 6; s += `<path d="M${x + Math.sin(an) * r * .72},${y - Math.cos(an) * r * .72} L${x + Math.sin(an) * r * .84},${y - Math.cos(an) * r * .84}" stroke="${NAVY}" stroke-width="${r * .05}" stroke-linecap="round" opacity=".55"/>`; }
+      return s + `<path id="${id}h" d="M${x},${y} V${y - r * .6}" stroke="${NAVY}" stroke-width="${r * .08}" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="${r * .09}" fill="${NAVY}"/>${a.text ? pill(x, y + r + 62, a.text[LANG], a.fs || 40) : ''}</g>`; },
+    draw: function (id, t, c, a) { var r = a.r || 90, x = a.x, y = a.y, t0 = c.T(a.at); pop(id, t, t0, x, y); var an = EASE.io(seg(t, t0 + .25, t0 + 1.5)) * 2 * Math.PI * (a.turn || .14), R = r * .68;
+      $(id + 'w').setAttribute('d', `M${x},${y} L${x},${y - R} A${R},${R} 0 0 1 ${x + Math.sin(an) * R},${y - Math.cos(an) * R}Z`); $(id + 'h').setAttribute('transform', `rotate(${an * 180 / Math.PI},${x},${y})`); },
+    sound: function (a, c) { return [{ kind: 'bell', t: c.T(a.at), n: 81, g: .18 }]; } },
+  // a row of cards that flip one by one. style "problem": a problem card that turns into a mockup
+  'cards': { svg: function (id, a) { var w = a.w || 150, h = a.h || 210, n = a.n || 3, gap = a.gap || 36, x0 = a.x - (n * w + (n - 1) * gap) / 2 + w / 2, s = `<g id="${id}">`, pr = a.style == 'problem';
+      for (var i = 0; i < n; i++) { var cx = x0 + i * (w + gap), y = a.y;
+        s += `<g id="${id}k${i}"><g filter="url(#soft)"><rect id="${id}r${i}" x="${cx - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="16"/></g><g id="${id}b${i}">` +
+          (pr ? `<path d="${star(cx, y - h * .06, w * .3, 10, .72)}" fill="${CORAL}"/><text x="${cx}" y="${y + h * .04}" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="${w * .36}" fill="${PAPER}">!</text><path d="M${cx - w * .28},${y + h * .3} h${w * .56}" stroke="${NAVY}" stroke-width="6" stroke-linecap="round" opacity=".35"/>`
+            : `<rect x="${cx - w / 2 + 14}" y="${y - h / 2 + 14}" width="${w - 28}" height="${h - 28}" rx="9" fill="none" stroke="${MUST}" stroke-width="5" opacity=".7"/><circle cx="${cx}" cy="${y}" r="${w * .16}" fill="${MUST}" opacity=".7"/>`) + `</g><g id="${id}f${i}">` +
+          (pr ? `<rect x="${cx - w * .36}" y="${y - h * .36}" width="${w * .72}" height="${h * .5}" rx="8" fill="#DCE6EE" stroke="${NAVY}" stroke-width="5"/><path d="M${cx - w * .36},${y - h * .24} h${w * .72} M${cx - w * .26},${y - h * .1} h${w * .3} M${cx - w * .26},${y} h${w * .44}" stroke="${NAVY}" stroke-width="5" opacity=".6"/><circle cx="${cx}" cy="${y + h * .3}" r="${w * .15}" fill="${TEAL}"/><path d="M${cx - w * .07},${y + h * .3} l${w * .05},${w * .05} l${w * .09},${-w * .1}" fill="none" stroke="${PAPER}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`
+            : `<path d="${star(cx, y, w * .3)}" fill="${CORAL}"/>`) + `</g></g>`; }
+      return s + '</g>'; },
+    draw: function (id, t, c, a) { var w = a.w || 150, n = a.n || 3, gap = a.gap || 36, x0 = a.x - (n * w + (n - 1) * gap) / 2 + w / 2, pr = a.style == 'problem', t0 = a.at != null ? c.T(a.at) : -9;
+      for (var i = 0; i < n; i++) { var cx = x0 + i * (w + gap), tf = a.flips && a.flips[i] != null ? c.T(a.flips[i]) : 1e9, u = seg(t, tf, tf + .45), face = u > .5, ti = t0 + i * .1, ua = EASE.back(seg(t, ti, ti + .3));
+        $(id + 'k' + i).setAttribute('transform', `translate(${cx},${a.y}) scale(${Math.max(.001, Math.abs(Math.cos(u * Math.PI)) * ua)},${Math.max(.001, ua)}) translate(${-cx},${-a.y})`); $(id + 'k' + i).setAttribute('opacity', t < ti ? 0 : 1);
+        $(id + 'r' + i).setAttribute('fill', face || pr ? PAPER : NAVY); $(id + 'b' + i).setAttribute('opacity', face ? 0 : 1); $(id + 'f' + i).setAttribute('opacity', face ? 1 : 0); } },
+    sound: function (a, c) { return (a.flips || []).filter(function (f) { return f != null; }).map(function (f, i) { return { kind: 'bell', t: c.T(f) + .2, n: [74, 78, 81, 83][i % 4], g: .2 }; }); } },
+  // the audience's pain: a burst that keeps pulsing
+  'pain': { svg: function (id, a) { var r = a.r || 80; return `<g id="${id}"><g id="${id}p"><g filter="url(#soft)"><path d="${star(a.x, a.y, r, 11, .68)}" fill="${CORAL}"/></g><path d="M${a.x + r * .12},${a.y - r * .42} L${a.x - r * .2},${a.y + r * .06} H${a.x + r * .04} L${a.x - r * .1},${a.y + r * .44} L${a.x + r * .24},${a.y - r * .08} H${a.x + r * .02}Z" fill="${PAPER}"/></g></g>`; },
+    draw: function (id, t, c, a) { var t0 = c.T(a.at); pop(id, t, t0, a.x, a.y); var s = 1 + .09 * Math.sin((t - t0) * 7.5); $(id + 'p').setAttribute('transform', `translate(${a.x},${a.y}) scale(${s}) translate(${-a.x},${-a.y})`); },
+    sound: function (a, c) { return [{ kind: 'bell', t: c.T(a.at), n: 62, g: .16 }]; } },
+  // the big idea: a star with turning rays
+  'spark': { svg: function (id, a) { var r = a.r || 110, s = `<g id="${id}"><g id="${id}r">`; for (var j = 0; j < 12; j++) { var an = j * Math.PI / 6, r2 = r * (j % 2 ? 1.45 : 1.7); s += `<path d="M${a.x + Math.cos(an) * r * 1.15},${a.y + Math.sin(an) * r * 1.15} L${a.x + Math.cos(an) * r2},${a.y + Math.sin(an) * r2}" stroke="${MUST}" stroke-width="${r * .09}" stroke-linecap="round"/>`; }
+      return s + `</g><g filter="url(#soft)"><path d="${star(a.x, a.y, r, 8, .6)}" fill="${MUST}"/></g><circle cx="${a.x}" cy="${a.y}" r="${r * .34}" fill="${PAPER}"/></g>`; },
+    draw: function (id, t, c, a) { pop(id, t, c.T(a.at), a.x, a.y, .45); $(id + 'r').setAttribute('transform', `rotate(${t * 14},${a.x},${a.y})`); } },
+  // four pieces that come together, the last one in the colour of the pain
+  'pieces': { svg: function (id, a) { var s = a.s || 150, cols = [TEAL, MUST, NAVY, CORAL], g = `<g id="${id}">`; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q, i) { g += `<g id="${id}p${i}"><g filter="url(#soft)"><rect x="${a.x + (q[0] < 0 ? -s : 0) + 5}" y="${a.y + (q[1] < 0 ? -s : 0) + 5}" width="${s - 10}" height="${s - 10}" rx="18" fill="${cols[i]}"/></g><circle cx="${a.x + q[0] * s * .5}" cy="${a.y + q[1] * s * .5}" r="${s * .13}" fill="${PAPER}" opacity=".35"/></g>`; }); return g + '</g>'; },
+    draw: function (id, t, c, a) { var t0 = c.T(a.start), t1 = c.T(a.end); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q, i) { var ti = t0 + (t1 - t0) * i / 4, u = EASE.over(seg(t, ti, ti + .55)); $(id + 'p' + i).setAttribute('transform', `translate(${q[0] * 230 * (1 - u)},${q[1] * 150 * (1 - u)}) rotate(${q[0] * 18 * (1 - u)},${a.x},${a.y})`); $(id + 'p' + i).setAttribute('opacity', seg(t, ti, ti + .15)); }); },
+    sound: function (a, c) { return [{ kind: 'bell', t: c.T(a.end) + .3, n: 79, g: .2 }]; } },
+  // photographs from the top, fanned out
+  'photos': { svg: function (id, a) { var w = a.w || 170, h = w * 1.2, g = `<g id="${id}">`; for (var i = 0; i < (a.n || 4); i++) { var sk = ['#BFE3F3', '#E9C9A0', '#CFE3D3', '#F0D9B0'][i % 4], bx = a.x - w / 2 + 12, by = a.y - h + 12 + h * .68;
+        g += `<g id="${id}p${i}"><g filter="url(#soft)"><rect x="${a.x - w / 2}" y="${a.y - h}" width="${w}" height="${h}" rx="8" fill="${PAPER}"/></g><rect x="${bx}" y="${a.y - h + 12}" width="${w - 24}" height="${h * .68}" fill="${sk}"/><circle cx="${a.x + w * (.24 - .13 * i)}" cy="${a.y - h * .76}" r="${w * .08}" fill="${i == 1 ? CORAL : MUST}"/><path d="M${bx},${by} l${w * .3},${-h * (.3 + .05 * i)} l${w * .2},${h * .16} l${w * .16},${-h * .12} L${bx + w - 24},${by}Z" fill="${i % 2 ? TEAL : '#6F9482'}"/></g>`; } return g + '</g>'; },
+    draw: function (id, t, c, a) { var n = a.n || 4, t0 = c.T(a.at); for (var i = 0; i < n; i++) { var u = EASE.over(seg(t, t0 + i * .09, t0 + i * .09 + .6)), ang = (i - (n - 1) / 2) * (a.spread || 15) * u; $(id + 'p' + i).setAttribute('transform', `rotate(${ang},${a.x},${a.y + (a.w || 170) * .9})`); $(id + 'p' + i).setAttribute('opacity', seg(t, t0, t0 + .2)); } },
+    sound: function (a, c) { return [{ kind: 'whoosh', t: c.T(a.at) + .3, g: .12 }]; } },
   // a window whose sky goes from day to night between two fractions of the line: "for hours"
   'window': { svg: function (id, a) { var x = a.x, y = a.y, w = a.w || 230, h = a.h || 280;
       return `<g id="${id}"><defs><clipPath id="${id}cl"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/></clipPath></defs><g filter="url(#soft)"><rect x="${x - 16}" y="${y - 16}" width="${w + 32}" height="${h + 32}" rx="18" fill="${BROWN}"/></g><rect id="${id}sky" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>
@@ -205,27 +322,96 @@ var PROPS = {
       return `<g id="${id}"><defs><clipPath id="${id}cl"><rect id="${id}r" x="0" y="${y - 200}" width="0" height="400"/></clipPath></defs><g clip-path="url(#${id}cl)" fill="none"><path d="${d}" stroke="#000" stroke-width="46" opacity=".08" transform="translate(0,12)"/><path d="${d}" stroke="${MUST}" stroke-width="44"/><path d="${d}" stroke="${NAVY}" stroke-width="20" stroke-dasharray="3 27" opacity=".75"/><path d="${d}" stroke="${NAVY}" stroke-width="34" stroke-dasharray="4 146" opacity=".75"/></g></g>`; },
     draw: function (id, t, c, a) { $(id + 'r').setAttribute('width', WD * EASE.io(seg(t, c.T(a.from), c.T(a.to)))); },
     sound: function (a, c) { return [{ kind: 'bell', t: c.T(a.to), n: 74, g: .24 }, { kind: 'bell', t: c.T(a.to) + .1, n: 81, g: .2 }]; } },
+  // the screen in the room: bullet points that give way to one figure ("swap"); its light goes from cold to warm ("warm"); "vis" hides it. Lives across scenes.
+  'slide': { svg: function (id, a) { var x = a.x, y = a.y, w = a.w, h = a.h, s = `<g id="${id}"><circle id="${id}l" cx="${x + w / 2}" cy="${y + h / 2}" r="${w * .8}" opacity=".55"/><g filter="url(#soft)"><rect x="${x - 12}" y="${y - 12}" width="${w + 24}" height="${h + 24}" rx="14" fill="${INK}"/></g><rect id="${id}s" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><g id="${id}b">`;
+      if (a.content == 'chart') { [.35, .55, .42, .7, .85].forEach(function (v, j) { s += `<rect x="${x + w * (.14 + j * .16)}" y="${y + h * (.86 - v * .66)}" width="${w * .1}" height="${h * v * .66}" rx="4" fill="${j == 4 ? CORAL : NAVY}" opacity="${j == 4 ? .9 : .4}"/>`; }); s += `<path d="M${x + w * .08},${y + h * .86} H${x + w * .92}" stroke="${NAVY}" stroke-width="5" opacity=".5"/>`; }
+      else if (a.content == 'demo') s += `<rect x="${x + w * .06}" y="${y + h * .1}" width="${w * .88}" height="${h * .14}" rx="6" fill="${TEAL}"/><rect x="${x + w * .06}" y="${y + h * .3}" width="${w * .26}" height="${h * .58}" rx="6" fill="${NAVY}" opacity=".25"/><rect x="${x + w * .36}" y="${y + h * .3}" width="${w * .58}" height="${h * .26}" rx="6" fill="${MUST}" opacity=".8"/><rect x="${x + w * .36}" y="${y + h * .62}" width="${w * .27}" height="${h * .26}" rx="6" fill="${CORAL}" opacity=".8"/><rect x="${x + w * .67}" y="${y + h * .62}" width="${w * .27}" height="${h * .26}" rx="6" fill="${NAVY}" opacity=".4"/><path id="${id}cu" d="M0,0 l0,${h * .15} l${h * .04},${-h * .04} l${h * .05},${h * .08} l${h * .03},${-h * .02} l${-h * .05},${-h * .08} l${h * .06},0Z" fill="${INK}" stroke="${PAPER}" stroke-width="2"/>`;
+      else for (var j = 0; j < 4; j++) s += `<circle cx="${x + w * .12}" cy="${y + h * (.2 + j * .2)}" r="${h * .035}" fill="${NAVY}" opacity=".55"/><rect x="${x + w * .2}" y="${y + h * (.2 + j * .2) - h * .03}" width="${w * [.62, .5, .66, .42][j]}" height="${h * .06}" rx="${h * .03}" fill="${NAVY}" opacity=".35"/>`;
+      return s + `</g><g id="${id}f"><circle cx="${x + w / 2}" cy="${y + h * .36}" r="${h * .17}" fill="${TEAL}"/><path d="M${x + w * .5 - h * .34},${y + h * .94} q0,${-h * .36} ${h * .34},${-h * .36} q${h * .34},0 ${h * .34},${h * .36}Z" fill="${TEAL}"/></g></g>`; },
+    draw: function (id, t, c, a) { var wm = a.warm ? track(a.warm, t) : 0, sw = a.swap ? EASE.io(seg(t, tAt(a.swap), tAt(a.swap) + .6)) : 0;
+      var off = a.off ? EASE.io(seg(t, tAt(a.off), tAt(a.off) + .4)) : 0, cu = $(id + 'cu'); if (cu) cu.setAttribute('transform', `translate(${a.x + a.w * (.55 + .22 * Math.sin(t * 1.3))},${a.y + a.h * (.5 + .16 * Math.cos(t * 1.7))})`);
+      $(id + 'l').setAttribute('fill', mix('#CFE0EE', '#F3D08A', wm)); $(id + 'l').setAttribute('opacity', .55 * (1 - off)); $(id + 's').setAttribute('fill', off > 0 ? mix('#E6EEF4', '#39414F', off) : mix('#E6EEF4', '#FBEBC4', wm)); $(id + 'b').setAttribute('opacity', (1 - sw) * (1 - off)); $(id + 'f').setAttribute('opacity', sw); $(id).setAttribute('opacity', a.vis ? track(a.vis, t) : 1); },
+    sound: function (a) { return a.swap ? [{ kind: 'bell', t: tAt(a.swap) + .2, n: 79, g: .18 }] : []; } },
+  // the night coming up over a room ("op" is a track), with a few stars
+  'night': { svg: function (id, a) { var s = `<g id="${id}"><rect x="-80" y="-80" width="${WD + 160}" height="${HT + 160}" fill="#1A2036"/>`; [[.12, .08], [.3, .16], [.52, .06], [.74, .14], [.9, .07], [.2, .27], [.66, .25], [.86, .3], [.42, .21]].forEach(function (q, i) { s += `<circle cx="${q[0] * WD}" cy="${q[1] * HT}" r="${i % 3 ? 3 : 4.5}" fill="${PAPER}" opacity=".7"/>`; }); return s + '</g>'; },
+    draw: function (id, t, c, a) { $(id).setAttribute('opacity', a.op ? track(a.op, t) : 1); } },
+  // a flame that flickers; "size" is a track (0 hides it), "logs" puts wood under it
+  'flame': { svg: function (id, a) { var L = 'M0,0 C-96,0 -84,-116 0,-240 C84,-116 96,0 0,0Z';
+      return `<g id="${id}"><circle id="${id}g" cx="${a.x}" cy="${a.y - 90}" r="10" fill="${MUST}" opacity="0"/><g id="${id}s">${a.logs ? `<g stroke="#4A3020" stroke-width="30" stroke-linecap="round"><path d="M-112,14 L112,-16"/><path d="M-112,-16 L112,14"/></g>` : ''}<path id="${id}a" d="${L}" fill="${CORAL}"/><path id="${id}b" d="${L}" fill="#EE9A4B"/><path id="${id}c" d="${L}" fill="${MUST}"/></g></g>`; },
+    draw: function (id, t, c, a) { var s = (a.size ? track(a.size, t) : 1) * (a.s || 1); $(id + 's').setAttribute('transform', `translate(${a.x},${a.y}) scale(${Math.max(.001, s)})`); $(id).setAttribute('opacity', s > .01 ? 1 : 0);
+      [['a', 1, 0], ['b', .7, 1.3], ['c', .42, 2.6]].forEach(function (l) { $(id + l[0]).setAttribute('transform', `skewX(${5 * Math.sin(t * 5.1 + l[2])}) scale(${l[1] * (1 + .07 * Math.sin(t * 9 + l[2]))},${l[1] * (1 + .1 * Math.sin(t * 7.3 + l[2] * 2))})`); });
+      $(id + 'g').setAttribute('r', (a.glow || 330) * s * (1 + .04 * Math.sin(t * 6))); $(id + 'g').setAttribute('opacity', s > .01 ? (a.glowOp || .28) : 0); } },
+  // people sitting round a fire. arc "back": those behind it, lit by the flame; arc "front": dark backs in the foreground. "skip" leaves gaps
+  'sil-circle': { svg: function (id, a) { var n = a.n || 5, back = a.arc == 'back', s = `<g id="${id}">`; for (var i = 0; i < n; i++) { if ((a.skip || []).indexOf(i) >= 0) { s += `<g id="${id}p${i}"></g>`; continue; }
+        var u = n == 1 ? .5 : i / (n - 1), an = back ? Math.PI * (1.12 + .76 * u) : Math.PI * (.14 + .72 * u), px = a.x + Math.cos(an) * a.rx, py = a.y + Math.sin(an) * a.ry, k = (a.s || 1) * (back ? .78 : 1.12), col = back ? ['#B8694A', '#A85A44', '#C27A52'][i % 3] : '#10152A';
+        s += `<g id="${id}p${i}"><path d="M${px - 62 * k},${py} C${px - 66 * k},${py - 120 * k} ${px - 40 * k},${py - 150 * k} ${px},${py - 150 * k} C${px + 40 * k},${py - 150 * k} ${px + 66 * k},${py - 120 * k} ${px + 62 * k},${py}Z" fill="${col}"/><circle cx="${px}" cy="${py - 192 * k}" r="${44 * k}" fill="${back ? ['#E0A070', '#D4905F', '#E8AE7C'][i % 3] : col}"/>${back ? `<path d="M${px - 44 * k},${py - 196 * k} a${44 * k},${44 * k} 0 0 1 ${88 * k},0 q${-44 * k},${-22 * k} ${-88 * k},0Z" fill="#3A2A2E"/>` : ''}</g>`; } return s + '</g>'; },
+    draw: function (id, t, c, a) { for (var i = 0; i < (a.n || 5); i++) $(id + 'p' + i).setAttribute('transform', `translate(0,${2.5 * Math.sin(t * 1.7 + i * 1.9)})`); } },
+  // the same fire, generation after generation: groups that get smaller with distance; a spark travels from the farthest to the nearest and lights each fire in turn
+  'generations': { svg: function (id, a) { var n = a.n || 4, s = `<g id="${id}">`, B = 'C-66,-120 -40,-150 0,-150 C40,-150 66,-120 62,0Z'; for (var i = 0; i < n; i++) { var u = i / (n - 1), k = .46 + .54 * u * u, x = a.x + (a.dx || 0) * (1 - u) * (i % 2 ? 1 : -1), y = a.y0 + (a.y1 - a.y0) * Math.pow(u, 1.5);
+        s += `<g transform="translate(${x},${y}) scale(${k})"><circle id="${id}h${i}" r="270" cy="-60" fill="${MUST}" opacity="0"/>` + [-250, 250].map(function (q) { return `<g transform="translate(${q},0)"><path d="M-62,0 ${B}" fill="#0B0F20" stroke="#3A4260" stroke-width="4"/><circle cy="-192" r="44" fill="#0B0F20" stroke="#3A4260" stroke-width="4"/></g>`; }).join('') + `<g stroke="#4A3020" stroke-width="26" stroke-linecap="round"><path d="M-90,12 L90,-12"/><path d="M-90,-12 L90,12"/></g><g id="${id}f${i}"><path d="M0,0 C-80,0 -70,-96 0,-200 C70,-96 80,0 0,0Z" fill="${CORAL}"/><path d="M0,0 C-80,0 -70,-96 0,-200 C70,-96 80,0 0,0Z" fill="${MUST}" transform="scale(.55)"/></g></g>`; }
+      return s + `<g id="${id}t"><circle r="34" fill="${MUST}" opacity=".35"/><circle r="15" fill="${PAPER}"/></g></g>`; },
+    draw: function (id, t, c, a) { var n = a.n || 4, t0 = c.T(a.start), t1 = c.T(a.end), P = []; for (var i = 0; i < n; i++) { var u = i / (n - 1), k = .46 + .54 * u * u; P.push([a.x + (a.dx || 0) * (1 - u) * (i % 2 ? 1 : -1), a.y0 + (a.y1 - a.y0) * Math.pow(u, 1.5) - 90 * k]); }
+      var v = seg(t, t0, t1) * (n - 1), j = Math.min(n - 2, Math.floor(v)), f = EASE.io(v - j); $(id + 't').setAttribute('transform', `translate(${P[j][0] + (P[j + 1][0] - P[j][0]) * f},${P[j][1] + (P[j + 1][1] - P[j][1]) * f - 60 * Math.sin(f * Math.PI)})`); $(id + 't').setAttribute('opacity', t > t0 - .2 && t < t1 ? 1 : 0);
+      for (i = 0; i < n; i++) { var ti = t0 + (t1 - t0) * i / (n - 1), on = i == 0 ? 1 : EASE.back(seg(t, ti - .05, ti + .35)); $(id + 'f' + i).setAttribute('transform', `scale(${Math.max(.001, on * (1 + .08 * Math.sin(t * 8 + i)))})`); $(id + 'h' + i).setAttribute('opacity', .22 * cl(on)); } },
+    sound: function (a, c) { var e = [], n = a.n || 4; for (var i = 1; i < n; i++) e.push({ kind: 'bell', t: c.T(a.start) + (c.T(a.end) - c.T(a.start)) * i / (n - 1), n: [69, 72, 76, 81][i % 4], g: .16 }); return e; } },
+  // a soft circle of light ("op" may be a track)
+  'glow': { svg: function (id, a) { return `<circle id="${id}" cx="${a.x}" cy="${a.y}" r="${a.r}" fill="${a.col || MUST}"/>`; }, draw: function (id, t, c, a) { $(id).setAttribute('opacity', (Array.isArray(a.op) ? track(a.op, t) : (a.op || .3)) * (1 + .05 * Math.sin(t * 5))); } },
+  // small houses at the foot of the mountain
+  'houses': { svg: function (id, a) { var s = `<g id="${id}">`; [[0, 1], [74, .8], [150, 1.1], [236, .85]].forEach(function (h, i) { var x = a.x + h[0], k = (a.s || 1) * h[1], y = a.y; s += `<rect x="${x}" y="${y - 44 * k}" width="${60 * k}" height="${44 * k}" fill="${i % 2 ? '#F3E3C8' : PAPER}"/><path d="M${x - 8 * k},${y - 44 * k} L${x + 30 * k},${y - 78 * k} L${x + 68 * k},${y - 44 * k}Z" fill="${i % 2 ? CORAL : '#B5533C'}"/><rect x="${x + 22 * k}" y="${y - 24 * k}" width="${14 * k}" height="${24 * k}" fill="${BROWN}"/>`; }); return s + '</g>'; }, draw: function () {} },
+  // a line of text on a pill that pops in
+  'tag': { svg: function (id, a) { return `<g id="${id}">${pill(a.x, a.y, a.text[LANG], a.fs || 34, a.bg, a.fg)}</g>`; }, draw: function (id, t, c, a) { pop(id, t, c.T(a.at), a.x, a.y); } },
+  // bubbles with small pictures that pop one after another; "tail" points at the one who is thinking
+  'bubbles': { svg: function (id, a) { return `<g id="${id}">` + a.items.map(function (b, i) { var r = b.r || 80; return `<g id="${id}b${i}">` + (b.tail ? `<circle cx="${b.x + b.tail[0] * .58}" cy="${b.y + b.tail[1] * .58}" r="${r * .17}" fill="${PAPER}" stroke="${NAVY}" stroke-width="4"/><circle cx="${b.x + b.tail[0] * .82}" cy="${b.y + b.tail[1] * .82}" r="${r * .1}" fill="${PAPER}" stroke="${NAVY}" stroke-width="4"/>` : '') + `<g filter="url(#soft)"><circle cx="${b.x}" cy="${b.y}" r="${r}" fill="${PAPER}" stroke="${NAVY}" stroke-width="5"/></g>${icon(b.kind, b.x, b.y, r * .62)}</g>`; }).join('') + '</g>'; },
+    draw: function (id, t, c, a) { a.items.forEach(function (b, i) { pop(id + 'b' + i, t, c.T(b.at), b.x, b.y); }); },
+    sound: function (a, c) { return a.items.map(function (b, i) { return { kind: 'bell', t: c.T(b.at), n: [76, 79, 83][i % 3], g: .14 }; }); } },
+  // small turning cogs: what makes people tick
+  'gears': { svg: function (id, a) { return `<g id="${id}">` + a.items.map(function (g, i) { var r = g.r || 40; return `<g id="${id}g${i}"><g id="${id}r${i}"><path d="${gear(r)}" fill="${[MUST, TEAL, CORAL][i % 3]}"/><circle r="${r * .3}" fill="${PAPER}"/></g></g>`; }).join('') + '</g>'; },
+    draw: function (id, t, c, a) { a.items.forEach(function (g, i) { var t0 = c.T(g.at), u = EASE.back(seg(t, t0, t0 + .35)); $(id + 'g' + i).setAttribute('transform', `translate(${g.x},${g.y}) scale(${Math.max(.001, u)})`); $(id + 'g' + i).setAttribute('opacity', t < t0 ? 0 : 1); $(id + 'r' + i).setAttribute('transform', `rotate(${(i % 2 ? -1 : 1) * t * 50})`); }); },
+    sound: function (a, c) { return a.items.map(function (g, i) { return { kind: 'bell', t: c.T(g.at), n: [72, 76, 79][i % 3], g: .12 }; }); } },
+  // a wall of ice between two sides. Lives across scenes: it grows, cracks and shatters at [scene, fraction] times
+  'ice': { svg: function (id, a) { var x = a.x, w = a.w || 150, y0 = a.y0, y1 = a.y1, h = y1 - y0, s = `<g id="${id}"><g id="${id}w"><path d="M${x - w / 2},${y1} L${x - w / 2 + 10},${y0 + h * .16} L${x - w * .2},${y0} L${x + w * .06},${y0 + h * .1} L${x + w * .3},${y0 + h * .03} L${x + w / 2},${y0 + h * .2} L${x + w / 2 - 6},${y1}Z" fill="#CFE6F2" opacity=".9"/><path d="M${x - w * .28},${y0 + h * .2} L${x - w * .3},${y1 - 30} M${x + w * .18},${y0 + h * .16} L${x + w * .2},${y0 + h * .6}" stroke="${PAPER}" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+        <path id="${id}c" d="M${x},${y0 + h * .1} l${-w * .2},${h * .2} l${w * .3},${h * .16} l${-w * .34},${h * .2} l${w * .26},${h * .2}" fill="none" stroke="#6E9DB8" stroke-width="6" stroke-linejoin="round" stroke-dasharray="0 9999"/></g>`;
+      for (var i = 0; i < 8; i++) { var cx = x + (i % 2 ? .22 : -.22) * w, cy = y0 + h * (.14 + .24 * Math.floor(i / 2)); s += `<path id="${id}s${i}" d="M${cx - w * .24},${cy - h * .1} L${cx + w * .2},${cy - h * .13} L${cx + w * .26},${cy + h * .1} L${cx - w * .18},${cy + h * .12}Z" fill="#CFE6F2" stroke="${PAPER}" stroke-width="4" opacity="0"/>`; } return s + '</g>'; },
+    draw: function (id, t, c, a) { var g = a.grow ? EASE.out(seg(t, tAt(a.grow), tAt(a.grow) + 1.1)) : 1, d = t - (a.shatter ? tAt(a.shatter) : 1e9), x = a.x, y1 = a.y1;
+      $(id + 'w').setAttribute('transform', `translate(${x},${y1}) scale(1,${Math.max(.001, g)}) translate(${-x},${-y1})`); $(id + 'w').setAttribute('opacity', d > 0 ? 0 : 1);
+      $(id + 'c').setAttribute('stroke-dasharray', `${(a.crack ? EASE.io(seg(t, tAt(a.crack), tAt(a.crack) + .8)) : 0) * 900} 9999`);
+      for (var i = 0; i < 8; i++) { var el = $(id + 's' + i); el.setAttribute('opacity', d > 0 ? cl(1 - (d - .5) * 2.5) : 0); if (d > 0) el.setAttribute('transform', `translate(${(i % 2 ? 1 : -1) * (160 + 60 * (i % 3)) * d},${(-260 + 70 * (i % 4)) * d + 1100 * d * d}) rotate(${(i % 2 ? 1 : -1) * 140 * d},${x},${(a.y0 + y1) / 2})`); } },
+    sound: function (a) { var e = []; if (a.grow) e.push({ kind: 'whoosh', t: tAt(a.grow) + .4, g: .12 }); if (a.crack) e.push({ kind: 'bell', t: tAt(a.crack) + .1, n: 93, g: .1 }); if (a.shatter) e.push({ kind: 'whoosh', t: tAt(a.shatter) + .1, g: .22 }, { kind: 'bell', t: tAt(a.shatter) + .05, n: 93, g: .13 }, { kind: 'bell', t: tAt(a.shatter) + .16, n: 88, g: .11 }); return e; } },
+  // a calendar page: a big number and a word under it
+  'calendar': { svg: function (id, a) { var w = a.w || 170, x = a.x, y = a.y; return `<g id="${id}"><g filter="url(#soft)"><rect x="${x - w / 2}" y="${y - w * .55}" width="${w}" height="${w * 1.1}" rx="14" fill="${PAPER}"/></g><path d="M${x - w / 2},${y - w * .55 + 14} q0,-14 14,-14 h${w - 28} q14,0 14,14 v${w * .2} h${-w}Z" fill="${CORAL}"/><text x="${x}" y="${y + w * .2}" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="${w * .56}" fill="${NAVY}">${a.big}</text><text x="${x}" y="${y + w * .43}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="${w * .17}" fill="${NAVY}">${a.text[LANG]}</text></g>`; },
+    draw: function (id, t, c, a) { pop(id, t, c.T(a.at), a.x, a.y); }, sound: function (a, c) { return [{ kind: 'bell', t: c.T(a.at), n: 78, g: .16 }]; } },
+  // formulas and recipes that drop away at a fraction of the line
+  'formulas': { svg: function (id, a) { return `<g id="${id}">` + a.items.map(function (f, i) { return `<g id="${id}f${i}">${pill(f[0], f[1], f[2], a.fs || 36, i % 2 ? '#EFE6D6' : PAPER)}</g>`; }).join('') + '</g>'; },
+    draw: function (id, t, c, a) { var t0 = c.T(a.fall); a.items.forEach(function (f, i) { var d = Math.max(0, t - t0 - i * .12); $(id + 'f' + i).setAttribute('transform', `translate(0,${1400 * d * d}) rotate(${(i % 2 ? 1 : -1) * 60 * d},${f[0]},${f[1]})`); $(id + 'f' + i).setAttribute('opacity', 1 - cl((d - .5) * 3)); }); },
+    sound: function (a, c) { return [{ kind: 'whoosh', t: c.T(a.fall) + .3, g: .16 }]; } },
+  // the room goes dark and a cone of light falls on one spot
+  'spotlight': { svg: function (id, a) { var x = a.x, y = a.y, w = a.w || 330; return `<g id="${id}"><rect x="-80" y="-80" width="${WD + 160}" height="${HT + 160}" fill="#1A2036"/><path d="M${x - 60},-40 L${x + 60},-40 L${x + w},${y} L${x - w},${y}Z" fill="#F7E6B8" opacity=".5"/><ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w * .2}" fill="#F7E6B8" opacity=".8"/></g>`; },
+    draw: function (id, t, c, a) { $(id).setAttribute('opacity', .92 * EASE.io(seg(t, c.T(a.at), c.T(a.at) + .5))); }, sound: function (a, c) { return [{ kind: 'bell', t: c.T(a.at) + .1, n: 84, g: .18 }]; } },
+  // a bench or table in front of seated figures; with x and w it covers only part of the width
+  'bench': { svg: function (id, a) { return `<g id="${id}">` + (a.x == null ? benchRow(a.y) : `<g filter="url(#soft)"><rect x="${a.x}" y="${a.y}" width="${a.w}" height="${HT}" rx="10" fill="${BROWN}"/></g><rect x="${a.x}" y="${a.y}" width="${a.w}" height="12" fill="#fff" opacity=".12"/>`) + '</g>'; }, draw: function () {} },
   // a small text label under a place: for proposal sheets
   'label': { svg: function (id, a) { return `<g id="${id}"><g filter="url(#soft)"><rect x="${a.x - 56}" y="${a.y - 56}" width="112" height="112" rx="56" fill="${NAVY}"/></g><text x="${a.x}" y="${a.y + 22}" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="64" fill="${PAPER}">${a.text}</text></g>`; }, draw: function () {} }
 };
 
 // ---------- build the page from the records ----------
-function stOf(s) { return s.staging || 'blank'; }
+function stOf(s) { return (s.staging || 'blank') + (s.set ? ':' + s.set : ''); }   // "set" makes a second instance of the same staging
 var STS = [], stages = {};
-SC.forEach(function (s, i) { var k = stOf(s); if (!stages[k]) { stages[k] = { key: k, def: STAGINGS[k]('st' + STS.length), chars: {}, props: [] }; STS.push(k); }
-  var st = stages[k]; for (var c in (s.cast || {})) if (!st.chars[c]) st.chars[c] = { slot: s.cast[c].slot };
+SC.forEach(function (s, i) { var k = stOf(s); if (!stages[k]) { stages[k] = { key: k, def: STAGINGS[s.staging || 'blank']('st' + STS.length, s.stagingArgs || {}), chars: {}, props: [] }; STS.push(k); }
+  var st = stages[k]; for (var c in (s.cast || {})) { if (!st.chars[c]) st.chars[c] = { slot: s.cast[c].slot, scenes: [] }; st.chars[c].scenes.push(i + 1); }
   (s.props || []).forEach(function (p, j) { st.props.push({ id: 'pr' + (i + 1) + '_' + j, n: i + 1, rec: p }); }); });
 var html = `<svg width="${WD}" height="${HT}" viewBox="0 0 ${WD} ${HT}"><defs>
   <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .1  0 0 0 .1 0"/></filter>
   <filter id="soft" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".14"/></filter></defs><g id="world">`;
 var CH = [];
-STS.forEach(function (k, si) { var st = stages[k], d = st.def; html += `<g id="S${si}">` + d.back + st.props.filter(function (p) { return !p.rec.front; }).map(function (p) { return PROPS[p.rec.prop].svg(p.id, p.rec.args || {}); }).join('');
+function propSvg(p) { return `<g id="w_${p.id}">` + PROPS[p.rec.prop].svg(p.id, p.rec.args || {}) + `</g>`; }
+STS.forEach(function (k, si) { var st = stages[k], d = st.def; html += `<g id="S${si}">` + d.back + st.props.filter(function (p) { return !p.rec.front; }).map(propSvg).join('');
   var ids = Object.keys(st.chars).sort(function (a, b) { return d.order.indexOf(st.chars[a].slot) - d.order.indexOf(st.chars[b].slot); });
   var frontFrom = d.frontFrom ? d.order.indexOf(d.frontFrom) : -1;
-  ids.forEach(function (c, j) { var look = LOOKS[FILM.cast[c].look], id = 'c' + si + '_' + j; html += fig(id, look); CH.push({ id: id, name: c, st: k, look: look, place: d.places[st.chars[c].slot], n: CH.length }); });
-  html += d.front + st.props.filter(function (p) { return p.rec.front; }).map(function (p) { return PROPS[p.rec.prop].svg(p.id, p.rec.args || {}); }).join('') + `</g>`; st.i = si; });
-html += `</g><rect id="fade" width="${WD}" height="${HT}" fill="${BG}" opacity="0"/><rect width="${WD}" height="${HT}" filter="url(#grain)"/></svg><div id="cap"></div>`;
+  ids.forEach(function (c, j) { var look = LOOKS[FILM.cast[c].look], id = 'c' + si + '_' + j; html += fig(id, look); CH.push({ id: id, name: c, st: k, look: look, place: d.places[st.chars[c].slot], n: CH.length, scenes: st.chars[c].scenes }); });
+  html += d.front + st.props.filter(function (p) { return p.rec.front; }).map(propSvg).join('') + `</g>`; st.i = si; });
+html += `</g>${LAND ? `<rect y="${HT - 214}" width="${WD}" height="214" fill="${BG}"/>` : ''}<rect id="fade" width="${WD}" height="${HT}" fill="${BG}" opacity="0"/><rect width="${WD}" height="${HT}" filter="url(#grain)"/></svg><div id="cap"></div>`;
 var stage = document.getElementById('stage'); stage.style.width = WD + 'px'; stage.style.height = HT + 'px'; stage.innerHTML = html;
+if (LAND) { var cs = document.getElementById('cap').style; cs.left = cs.right = '150px'; cs.fontSize = '54px'; cs.lineHeight = '1.14'; }   // landscape: captions as a band under the picture
 
 // ---------- engine (same rig and easing as the pilot) ----------
 function $(i) { return document.getElementById(i); }
@@ -299,7 +485,14 @@ CH.forEach(function (ch) {
 });
 
 // ---------- captions: chunks shown one at a time, timed by character count; *...* is the highlight ----------
-function chunks(s) { return ((s.captions && s.captions[LANG]) || [s[LANG]]).map(function (c) { return c.replace(/\*([^*]+)\*/g, '<b>$1</b>'); }); }
+var CAPMAX = FILM.capMax || (LAND ? 60 : 32);
+function autoChunks(txt) { var out = [], cur = ''; txt.split(' ').forEach(function (x) { var nx = cur ? cur + ' ' + x : x; if (cur && nx.length > CAPMAX) { out.push(cur); cur = x; } else cur = nx; if (/[,.:;?!]$/.test(x) && cur.length >= CAPMAX * .4) { out.push(cur); cur = ''; } }); if (cur) out.push(cur);
+  if (out.length > 1 && out[out.length - 1].length < 12 && (out[out.length - 2] + out[out.length - 1]).length < CAPMAX * 1.3) { var l = out.pop(); out[out.length - 1] += ' ' + l; } return out; }
+// captions written by hand win; otherwise the line is cut at punctuation. "hl" lists phrases to highlight in either case.
+function chunks(s) { var hl = (s.hl && s.hl[LANG]) || []; return ((s.captions && s.captions[LANG]) || autoChunks(s[LANG])).map(function (c) { hl.forEach(function (h) { c = c.split(h).join('*' + h + '*'); }); return c.replace(/\*([^*]+)\*/g, '<b>$1</b>'); }); }
+// with "castRule": "listed" a figure shows only in the scenes that list it, and a prop only in its own; both fade where no cut hides the change
+function fadeOf(n, t, listed) { var pv = n > 1 && stOf(SC[n - 2]) == stOf(SC[n - 1]) && !(listed && listed.indexOf(n - 1) >= 0), nx = n < SC.length && stOf(SC[n]) == stOf(SC[n - 1]) && !(listed && listed.indexOf(n + 1) >= 0);
+  return Math.min(pv ? seg(t, W(n), W(n) + .3) : 1, nx ? 1 - seg(t, W(n + 1) - .25, W(n + 1)) : 1); }
 function scene(t) { for (var i = D.length; i >= 1; i--) if (t >= W(i)) return i; return 1; }
 var CUTS = []; for (var i = 2; i <= SC.length; i++) if (stOf(SC[i - 1]) != stOf(SC[i - 2]) || SC[i - 1].cut == 'fade') CUTS.push(i);
 window.seek = function (t) {
@@ -310,9 +503,10 @@ window.seek = function (t) {
   var ch = chunks(SC[sc - 1]), tot = ch.reduce(function (s, c) { return s + c.replace(/<[^>]+>/g, '').length + 6; }, 0), accu = 0, cu = 0, st = 0;
   for (var i = 0; i < ch.length; i++) { var len = ch[i].replace(/<[^>]+>/g, '').length + 6, a0 = T(sc, accu / tot); if (t >= a0 - .12) { cu = i; st = a0 - .12; } accu += len; }
   var e = EASE.out(seg(t, st, st + .28)); $('cap').innerHTML = (t < W(sc) + .1 || SC[sc - 1].nocap) ? '' : `<span style="display:block;opacity:${e};transform:translateY(${(1 - e) * 30}px)">${ch[cu]}</span>`;
-  var mid = SC[sc - 1].cap == 'center'; $('cap').style.top = mid ? '640px' : '150px'; $('cap').style.textAlign = mid ? 'center' : 'left';
-  PROBE = {}; CH.forEach(function (c) { if (c.st == cur) drawChar(c, t); });
-  stages[cur].props.forEach(function (p) { var n = p.n, a = p.rec.args || {}, on = p.rec.persist || n == sc; $(p.id).setAttribute('display', on ? '' : 'none'); if (on) PROPS[p.rec.prop].draw(p.id, t, { T: function (fr) { return T(n, fr); }, sc: sc, n: n, probe: PROBE }, a); });
+  var mid = SC[sc - 1].cap == 'center', dk = SC[sc - 1].dark, du = dk === true ? 1 : dk ? EASE.io(seg(t, T(sc, dk.from), T(sc, dk.to))) : 0;
+  $('cap').style.top = LAND ? (mid ? '400px' : (HT - 196) + 'px') : (mid ? '640px' : '150px'); $('cap').style.textAlign = mid || LAND ? 'center' : 'left'; $('cap').style.color = du > 0 ? mix(NAVY, PAPER, du) : NAVY;
+  PROBE = {}; CH.forEach(function (c) { if (c.st != cur) return; var o = !LISTED ? 1 : c.scenes.indexOf(sc) < 0 ? 0 : fadeOf(sc, t, c.scenes); $(c.id).setAttribute('display', o > 0 ? '' : 'none'); $(c.id).setAttribute('opacity', o); if (o > 0) drawChar(c, t); });
+  stages[cur].props.forEach(function (p) { var n = p.n, a = p.rec.args || {}, on = p.rec.persist || n == sc || (p.rec.scenes && p.rec.scenes.indexOf(sc) >= 0), w = $('w_' + p.id); w.setAttribute('display', on ? '' : 'none'); if (on && LISTED && !p.rec.persist) w.setAttribute('opacity', fadeOf(sc, t, p.rec.scenes || [n])); if (on) PROPS[p.rec.prop].draw(p.id, t, { T: function (fr) { return T(n, fr); }, sc: sc, n: n, probe: PROBE }, a); });
   return { sc: sc, probe: PROBE };
 };
 var SFX = []; STS.forEach(function (k) { stages[k].props.forEach(function (p) { var d = PROPS[p.rec.prop]; if (d.sound) SFX = SFX.concat(d.sound(p.rec.args || {}, { T: function (fr) { return T(p.n, fr); } })); }); });

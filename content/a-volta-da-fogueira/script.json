@@ -1,0 +1,790 @@
+{
+ "slug": "a-volta-da-fogueira",
+ "title": {
+  "pt": "À volta da fogueira",
+  "en": "Around the fire"
+ },
+ "source": {
+  "title": "How to Win Over Every Audience: The 5 Stages of Successful Storytelling",
+  "author": "Ricardo Luiz",
+  "url": "https://medium.com/outsystems-experts/how-to-win-over-every-audience-the-5-stages-of-successful-storytelling-84f2d6bebd49",
+  "published": "2017-04-05"
+ },
+ "format": {
+  "w": 1080,
+  "h": 1920
+ },
+ "voices_used": {
+  "pt": "duarte",
+  "en": "fable"
+ },
+ "castRule": "listed",
+ "cast": {
+  "eu": {
+   "look": "presenter"
+  },
+  "c1": {
+   "look": "client-1"
+  },
+  "c2": {
+   "look": "client-2"
+  },
+  "c3": {
+   "look": "client-3"
+  },
+  "velho": {
+   "look": "elder"
+  },
+  "avo": {
+   "look": "avo"
+  },
+  "menino": {
+   "look": "kid"
+  }
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "sees": "Sala de reunião fria, diapositivo de tópicos, plateia distraída. O apresentador põe a mão no peito e a luz do projector aquece.",
+   "pt": "Queres conquistar uma sala logo no primeiro minuto? Começa por: isto aconteceu-me a mim.",
+   "en": "Want to win a room in the very first minute? Start with: this happened to me.",
+   "captions": {
+    "pt": [
+     "Queres conquistar uma sala",
+     "logo no *primeiro minuto?*",
+     "Começa por:",
+     "*isto aconteceu-me a mim.*"
+    ],
+    "en": [
+     "Want to win a room",
+     "in the very *first minute?*",
+     "Start with:",
+     "*this happened to me.*"
+    ]
+   },
+   "music": "doubt",
+   "staging": "meeting",
+   "props": [
+    {
+     "prop": "slide",
+     "persist": true,
+     "args": {
+      "x": 70,
+      "y": 590,
+      "w": 440,
+      "h": 300,
+      "swap": [
+       2,
+       0.12
+      ],
+      "warm": [
+       [
+        1,
+        0.62,
+        0
+       ],
+       [
+        1,
+        1.0,
+        1
+       ]
+      ],
+      "vis": [
+       [
+        3,
+        -0.25,
+        1
+       ],
+       [
+        3,
+        0.0,
+        0
+       ],
+       [
+        6,
+        0,
+        0
+       ],
+       [
+        6,
+        0.5,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "night",
+     "persist": true,
+     "args": {
+      "op": [
+       [
+        3,
+        -0.25,
+        0
+       ],
+       [
+        3,
+        0.1,
+        0.96
+       ],
+       [
+        6,
+        0,
+        0.96
+       ],
+       [
+        6,
+        0.5,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "flame",
+     "persist": true,
+     "args": {
+      "x": 290,
+      "y": 860,
+      "size": [
+       [
+        3,
+        -0.2,
+        0
+       ],
+       [
+        3,
+        0.5,
+        1.15
+       ],
+       [
+        6,
+        0,
+        1.15
+       ],
+       [
+        6,
+        0.5,
+        0
+       ]
+      ],
+      "glow": 250,
+      "glowOp": 0.22
+     }
+    }
+   ],
+   "cast": {
+    "eu": {
+     "slot": "speaker",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "point"
+      },
+      {
+       "at": 0.5,
+       "pose": "stop",
+       "dur": 0.7
+      },
+      {
+       "at": 0.8,
+       "pose": "chest",
+       "ease": "over",
+       "dur": 0.7
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       0.42
+      ],
+      [
+       0.74,
+       1.05
+      ]
+     ]
+    },
+    "c1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "phone"
+      }
+     ]
+    },
+    "c2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "chin"
+      }
+     ]
+    },
+    "c3": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "cross",
+       "with": {
+        "brow": 0,
+        "browY": 2,
+        "smile": -0.12,
+        "lid": 0.45
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 2,
+   "sees": "Os tópicos do diapositivo dão lugar a uma só figura: ele. As cabeças sobem.",
+   "pt": "Uma história contada na primeira pessoa tem um valor brutal, porque transmite credibilidade.",
+   "en": "A story told in the first person is worth a great deal, because it carries credibility.",
+   "captions": {
+    "pt": [
+     "Uma história contada",
+     "na *primeira pessoa*",
+     "tem um valor brutal,",
+     "porque transmite *credibilidade.*"
+    ],
+    "en": [
+     "A story told",
+     "in the *first person*",
+     "is worth a great deal,",
+     "because it carries *credibility.*"
+    ]
+   },
+   "music": "listen",
+   "staging": "meeting",
+   "cast": {
+    "eu": {
+     "slot": "speaker",
+     "keys": [
+      {
+       "at": -0.1,
+       "pose": "chest"
+      },
+      {
+       "at": 0.42,
+       "pose": "tell-wide",
+       "ease": "over"
+      },
+      {
+       "at": 0.86,
+       "pose": "warm",
+       "dur": 0.6
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "c1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": 0.3,
+       "pose": "attentive",
+       "dur": 0.6
+      }
+     ]
+    },
+    "c2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": 0.4,
+       "pose": "attentive",
+       "dur": 0.6
+      }
+     ]
+    },
+    "c3": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": 0.5,
+       "pose": "attentive",
+       "dur": 0.6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 3,
+   "sees": "A luz do projector passa a chama. As paredes da sala dissolvem-se em noite.",
+   "pt": "E porque toca no nosso gene de tribo.",
+   "en": "And because it touches the tribe gene in all of us.",
+   "captions": {
+    "pt": [
+     "E porque toca",
+     "no nosso *gene de tribo.*"
+    ],
+    "en": [
+     "And because it touches",
+     "the *tribe gene*",
+     "in all of us."
+    ]
+   },
+   "music": "build",
+   "staging": "meeting",
+   "dark": {
+    "from": -0.25,
+    "to": 0.1
+   },
+   "cast": {
+    "eu": {
+     "slot": "speaker",
+     "keys": [
+      {
+       "at": 0.5,
+       "pose": "tell-hush",
+       "ease": "over",
+       "dur": 0.7
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "c1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": 0.5,
+       "pose": "lean-in",
+       "ease": "over",
+       "dur": 0.6
+      }
+     ]
+    },
+    "c2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": 0.58,
+       "pose": "lean-in",
+       "ease": "over",
+       "dur": 0.6
+      }
+     ]
+    },
+    "c3": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": 0.54,
+       "pose": "lean-in",
+       "ease": "over",
+       "dur": 0.6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 4,
+   "sees": "Fogueira ao centro, silhuetas sentadas em círculo, um mais velho a contar com as mãos.",
+   "pt": "Aquele momento à volta da fogueira, a ouvir as estórias dos mais velhos.",
+   "en": "That moment around the fire, listening to the elders tell their stories.",
+   "captions": {
+    "pt": [
+     "Aquele momento",
+     "*à volta da fogueira,*",
+     "a ouvir as estórias",
+     "dos mais velhos."
+    ],
+    "en": [
+     "That moment",
+     "*around the fire,*",
+     "listening to the elders",
+     "tell their stories."
+    ]
+   },
+   "music": "listen",
+   "staging": "campfire",
+   "dark": true,
+   "props": [
+    {
+     "prop": "sil-circle",
+     "args": {
+      "arc": "back",
+      "x": 540,
+      "y": 1400,
+      "rx": 400,
+      "ry": 150,
+      "n": 5,
+      "skip": [
+       1
+      ]
+     }
+    },
+    {
+     "prop": "flame",
+     "args": {
+      "x": 540,
+      "y": 1450,
+      "s": 1.3,
+      "logs": true,
+      "glow": 380
+     }
+    },
+    {
+     "prop": "sil-circle",
+     "front": true,
+     "args": {
+      "arc": "front",
+      "x": 540,
+      "y": 1440,
+      "rx": 430,
+      "ry": 330,
+      "n": 4
+     }
+    }
+   ],
+   "cast": {
+    "velho": {
+     "slot": "elder",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "warm"
+      },
+      {
+       "at": 0.2,
+       "pose": "tell-wide",
+       "ease": "over"
+      },
+      {
+       "at": 0.62,
+       "pose": "tell-high",
+       "ease": "over",
+       "dur": 0.9
+      },
+      {
+       "at": 0.98,
+       "pose": "tell-hush",
+       "ease": "over"
+      }
+     ],
+     "talk": [
+      [
+       0.0,
+       1.1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 5,
+   "sees": "O círculo repete-se em fila para trás, cada geração mais pequena, a mesma chama a passar de mão em mão.",
+   "pt": "Estórias que passavam de geração em geração.",
+   "en": "Stories passed down from generation to generation.",
+   "captions": {
+    "pt": [
+     "Estórias que passavam",
+     "*de geração em geração.*"
+    ],
+    "en": [
+     "Stories passed down",
+     "*from generation to generation.*"
+    ]
+   },
+   "music": "build",
+   "staging": "campfire",
+   "set": "gen",
+   "dark": true,
+   "props": [
+    {
+     "prop": "generations",
+     "args": {
+      "x": 540,
+      "y0": 730,
+      "y1": 1730,
+      "n": 4,
+      "dx": 150,
+      "start": 0.05,
+      "end": 0.95
+     }
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "sees": "O avô junto à chama, a criança a ouvir, sem se mexer.",
+   "pt": "Eu ouvi as do meu avô durante horas.",
+   "en": "I listened to my grandfather's for hours.",
+   "captions": {
+    "pt": [
+     "Eu ouvi as do *meu avô*",
+     "durante horas."
+    ],
+    "en": [
+     "I listened to *my grandfather's*",
+     "for hours."
+    ]
+   },
+   "music": "release",
+   "staging": "campfire",
+   "set": "avo",
+   "dark": true,
+   "props": [
+    {
+     "prop": "flame",
+     "args": {
+      "x": 585,
+      "y": 1600,
+      "s": 1.05,
+      "logs": true,
+      "glow": 420
+     }
+    }
+   ],
+   "cast": {
+    "avo": {
+     "slot": "teller",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "tell-wide"
+      },
+      {
+       "at": 0.55,
+       "pose": "tell-hush",
+       "ease": "over"
+      }
+     ],
+     "talk": [
+      [
+       -0.2,
+       1.2
+      ]
+     ]
+    },
+    "menino": {
+     "slot": "child",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive",
+       "with": {
+        "py": -4
+       }
+      },
+      {
+       "at": 0.5,
+       "pose": "awe",
+       "ease": "over",
+       "dur": 0.6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 7,
+   "sees": "Volta a sala de reunião, agora com a luz quente. A plateia está sentada em meia-lua, inclinada para a frente.",
+   "pt": "É por isso que a personalização acrescenta um valor brutal a qualquer apresentação.",
+   "en": "That is why making it personal adds so much to any presentation.",
+   "captions": {
+    "pt": [
+     "É por isso que",
+     "*a personalização*",
+     "acrescenta um valor brutal",
+     "a qualquer apresentação."
+    ],
+    "en": [
+     "That is why",
+     "*making it personal*",
+     "adds so much",
+     "to any presentation."
+    ]
+   },
+   "music": "confident",
+   "staging": "meeting",
+   "props": [
+    {
+     "prop": "glow",
+     "args": {
+      "x": 540,
+      "y": 1000,
+      "r": 720,
+      "col": "#F3D08A",
+      "op": 0.3
+     }
+    }
+   ],
+   "cast": {
+    "eu": {
+     "slot": "speaker",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "warm"
+      },
+      {
+       "at": 0.3,
+       "pose": "tell-wide",
+       "ease": "over"
+      },
+      {
+       "at": 0.8,
+       "pose": "give",
+       "ease": "over",
+       "dur": 0.7
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "c1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "lean-in"
+      },
+      {
+       "at": 0.85,
+       "pose": "happy",
+       "dur": 0.6
+      }
+     ]
+    },
+    "c2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "lean-in"
+      },
+      {
+       "at": 0.9,
+       "pose": "happy",
+       "dur": 0.6
+      }
+     ]
+    },
+    "c3": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "lean-in"
+      },
+      {
+       "at": 0.8,
+       "pose": "happy",
+       "dur": 0.6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 8,
+   "sees": "Plano aproximado: o apresentador e um cliente, olhos nos olhos.",
+   "pt": "As pessoas ligam-se a pessoas verdadeiras.",
+   "en": "People relate to real people.",
+   "captions": {
+    "pt": [
+     "As pessoas ligam-se",
+     "a *pessoas verdadeiras.*"
+    ],
+    "en": [
+     "People relate",
+     "to *real people.*"
+    ]
+   },
+   "music": "release",
+   "staging": "twoshot",
+   "cast": {
+    "eu": {
+     "slot": "left",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "warm"
+      },
+      {
+       "at": 0.35,
+       "pose": "chest",
+       "ease": "over",
+       "dur": 0.7
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.05
+      ]
+     ]
+    },
+    "c1": {
+     "slot": "right",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 0.6,
+       "pose": "happy",
+       "dur": 0.6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 9,
+   "sees": "Cartão final com a chama.",
+   "pt": "Conta a tua história. Na primeira pessoa.",
+   "en": "Tell your story. In the first person.",
+   "captions": {
+    "pt": [
+     "Conta a tua história.",
+     "*Na primeira pessoa.*"
+    ],
+    "en": [
+     "Tell your story.",
+     "*In the first person.*"
+    ]
+   },
+   "music": "resolve",
+   "staging": "endcard",
+   "cap": "center",
+   "props": [
+    {
+     "prop": "flame",
+     "args": {
+      "x": 540,
+      "y": 1380,
+      "s": 1.35,
+      "logs": true,
+      "glow": 360,
+      "glowOp": 0.35
+     }
+    }
+   ]
+  }
+ ],
+ "note": "Played by src/film.html from these records. The ideas are Ricardo's (his request of 2027-01-01); lines 6 and 8 come from the article. New pieces: the fire (it starts as the light of the screen), the circle of people and the chain of generations. Lines approved as guioes-artigo-storytelling-v5.md."
+}

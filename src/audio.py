@@ -107,7 +107,7 @@ k = int(.5 * SR); duck = np.convolve(duck, np.hanning(k) / np.hanning(k).sum(), 
 mus = mus / np.abs(mus).max() * .52 * duck
 fi = int(.5 * SR); fo = int(2.2 * SR); mus[:fi] *= np.linspace(0, 1, fi); mus[-fo:] *= np.linspace(1, 0, fo) ** 1.5
 vo = vo / np.abs(vo).max() * .86
-mix = np.tanh(mus + vo); mix = mix / np.abs(mix).max() * .89
+mix = np.tanh(mus + vo); mix = mix / np.abs(mix).max() * .86
 # A peaky voice (the English one) leaves the mix well under the target level even with the peak at the ceiling.
 # Then, and only then, raise it with a look-ahead limiter: gain up to the target, peaks held under the ceiling.
 def level(x): return 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
@@ -115,9 +115,9 @@ if level(mix) < -20:
     from scipy.ndimage import minimum_filter1d, uniform_filter1d
     for _ in range(3):
         g = 10 ** ((-19 - level(mix)) / 20); y = mix * g
-        red = np.minimum(1, .84 / np.maximum(np.abs(y), 1e-9)); red = minimum_filter1d(red, int(.006 * SR)); red = uniform_filter1d(red, int(.004 * SR)); red = np.minimum(red, minimum_filter1d(uniform_filter1d(red, int(.08 * SR)), int(.004 * SR)))
+        red = np.minimum(1, .8 / np.maximum(np.abs(y), 1e-9)); red = minimum_filter1d(red, int(.006 * SR)); red = uniform_filter1d(red, int(.004 * SR)); red = np.minimum(red, minimum_filter1d(uniform_filter1d(red, int(.08 * SR)), int(.004 * SR)))
         mix = y * red
-    mix = np.clip(mix, -.84, .84)
+    mix = np.clip(mix, -.8, .8)   # the AAC encode adds up to half a dB on peaks: leave room under -1 dB
 sf.write(out, np.stack([mix, mix], 1), SR); sf.write(out.replace('.wav', '_music.wav'), mus / np.abs(mus).max() * .7, SR)
 print(' | '.join(f"{a}s {20 * np.log10(np.sqrt(np.mean(mix[a * SR:(a + 4) * SR] ** 2)) + 1e-9):.1f}" for a in range(0, int(total), 4)))
 print('music only:', ' | '.join(f"{20 * np.log10(np.sqrt(np.mean(mus[a * SR:(a + 4) * SR] ** 2)) + 1e-9):.1f}" for a in range(0, int(total), 4)))
