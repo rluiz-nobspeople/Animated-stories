@@ -188,10 +188,10 @@ var STAGINGS = {
   // the three trades (the art of "trades", smaller) on the right, a host on the left
   'w-trades': function (id) { var t = STAGINGS['trades'](id); return { places: { host: { x: 470, y: 502, sc: 1, dir: -1 } }, order: ['host'], back: `<circle cx="700" cy="420" r="600" fill="#E9DCC6"/><rect x="-80" y="800" width="${WD + 160}" height="300" fill="#E4D5BC"/><g transform="translate(964,-252) scale(.6)">${t.back}</g>`, front: '' }; },
   // the mountain (a prop) on the right, people and objects on the left
-  'w-map': function () { return { places: { guide: { x: 240, y: 517, sc: .95, dir: -1 }, kid: { x: 500, y: 627, sc: .58, dir: 1 }, me: { x: 330, y: 502, sc: 1, dir: -1 } }, order: ['guide', 'kid', 'me'],
+  'w-map': function () { return { places: { guide: { x: 240, y: 517, sc: .95, dir: -1 }, kid: { x: 500, y: 627, sc: .58, dir: 1 }, me: { x: 400, y: 502, sc: 1, dir: -1 } }, order: ['guide', 'kid', 'me'],
       back: `<circle cx="1260" cy="420" r="640" fill="#E9DCC6"/><path d="M560,800 L750,480 L900,800Z M1640,800 L1800,430 L1980,800Z" fill="#BCCFC2"/><rect x="-80" y="800" width="${WD + 160}" height="300" fill="#E4D5BC"/><path d="M-80,800 H${WD + 80}" stroke="#D6C4A6" stroke-width="6"/>`, front: '' }; },
   // the client's room from the side: presenter on the left by the screen (a prop), three people at the table on the right
-  'w-room': function () { var p = { stage: { x: 400, y: 502, sc: 1, dir: -1 } }; [1230, 1470, 1710].forEach(function (x, i) { p['seat-' + (i + 1)] = { x: x, y: 716, sc: .98, dir: 1 }; });
+  'w-room': function () { var p = { stage: { x: 300, y: 502, sc: 1, dir: -1 } }; [1230, 1470, 1710].forEach(function (x, i) { p['seat-' + (i + 1)] = { x: x, y: 716, sc: .98, dir: 1 }; });
     return { places: p, order: ['stage', 'seat-1', 'seat-2', 'seat-3'], back: `<circle cx="960" cy="420" r="640" fill="#E6E1D4"/><rect x="-80" y="800" width="${WD + 160}" height="300" fill="#DDD5C4"/><path d="M-80,800 H${WD + 80}" stroke="#CFC5B0" stroke-width="6"/>`,
       front: `<g filter="url(#soft)"><rect x="1090" y="684" width="960" height="300" rx="10" fill="${BROWN}"/></g><rect x="1090" y="684" width="960" height="12" fill="#fff" opacity=".12"/>` }; },
   // two panels side by side, one person in each
@@ -199,7 +199,7 @@ var STAGINGS = {
   // one person alone in the middle
   'w-solo': function () { return { places: { solo: { x: 960, y: 502, sc: 1, dir: 1 } }, order: ['solo'], back: `<circle cx="960" cy="420" r="560" fill="#E9DCC6"/><rect x="-80" y="800" width="${WD + 160}" height="300" fill="#E4D5BC"/><path d="M-80,800 H${WD + 80}" stroke="#D6C4A6" stroke-width="6"/>`, front: '' }; },
   // end card: plain ground for the caption and one object
-  'endcard': function () { return { places: {}, order: [], back: `<circle cx="540" cy="960" r="600" fill="#E9DCC6"/>`, front: '' }; },
+  'endcard': function () { return { places: {}, order: [], back: LAND ? `<circle cx="${WD / 2}" cy="430" r="620" fill="#E9DCC6"/>` : `<circle cx="540" cy="960" r="600" fill="#E9DCC6"/>`, front: '' }; },
   // one to three figures side by side on a plain ground: for proposals and key-pose sheets
   'sheet': function (id) { return { places: { a: { x: 200, y: 1010, sc: .78, dir: 1 }, b: { x: 540, y: 1010, sc: .78, dir: 1 }, c: { x: 880, y: 1010, sc: .78, dir: 1 }, solo: { x: 540, y: 1000, sc: 1.2, dir: 1 } }, order: ['a', 'b', 'c', 'solo'],
     back: `<circle cx="540" cy="900" r="560" fill="#E9DCC6"/><rect x="-60" y="1250" width="${WD + 120}" height="800" fill="#E4D5BC"/>`, front: '' }; },
