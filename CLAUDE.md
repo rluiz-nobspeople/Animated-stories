@@ -22,7 +22,7 @@ This is Ricardo Luiz's pipeline for animated story shorts (Idea H in his idea ba
 - A new gesture goes into the library with anticipation, eased action, overshoot, settle and return, and must pass `node src/render.js check`.
 - Each video brings one or two new pieces (staging, prop, gesture) so the channel does not look templated.
 - Every video opens by stating a problem, and that problem is the one the video answers at the end (Ricardo, 2027-01-01).
-- Every video ends on the NBP card: the NBP logo, a QR code to nobspeople.com, and the invitation to visit nobspeople.com for more examples of how to build products, effective teams, AI and agents (Ricardo, 2027-01-01). The brand rules are in the `nbp-brand` skill; the logo is typographic, never an approximated image. Shape and wording of the card: docs/DECISIONS.md.
+- Every video ends on the NBP card: the NBP monogram, a line that says what NBP helps people do, the address nobspeople.com and a QR code to it (Ricardo, 2027-01-01). Use "NBP", never the full name "No Bullshit People": he finds it too strong for the videos. The brand rules are in the `nbp-brand` skill; the monogram is typographic, never an approximated image. Shape and wording of the card: docs/DECISIONS.md.
 
 ## Where sessions run
 
