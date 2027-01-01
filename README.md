@@ -74,6 +74,9 @@ The script is read once per seed (five by default) and every take is transcribed
 scripts/build.sh content/perdi-a-sala pt duarte "Perdi a sala PT v4"
 scripts/build.sh content/perdi-a-sala en fable  "I lost the room EN v4"
 VOICE_DIR=build/voice-quatro-anos-pt scripts/build.sh content/quatro-anos-de-escola pt ricardo "Quatro anos de escola PT v2"
+# the cloned voice is cleaned before the mix (docs/VOICES.md): clean the takes into a new folder, then build from it
+python src/voice_clean.py build/voice-quatro-anos-pt build/voice-quatro-anos-pt-limpa ricardo
+SKIP_VOICE=1 VOICE_DIR=build/voice-quatro-anos-pt-limpa scripts/build.sh content/quatro-anos-de-escola pt ricardo "Quatro anos de escola PT v3"
 ```
 
 Each run generates narration, measures every line, renders the scenes to those lengths, runs the motion check, builds the music and writes `out/<name>.mp4`. A 40 second short took about 4 minutes per language on two cores.
