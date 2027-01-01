@@ -85,7 +85,7 @@
    "sep": true,
    "sees": "The separator that opens the video: the NBP monogram, the label \"O problema\" and the question, which comes up piece by piece as it is said.",
    "pt": "Quando um cliente deixa de te ouvir, sabes porquê?",
-   "en": "When a client stops listening, do you know why?",
+   "en": "When a client stops listening to you, do you know why?",
    "captions": {
     "pt": [
      "Quando um cliente",
@@ -94,7 +94,7 @@
     ],
     "en": [
      "When a client",
-     "*stops listening,*",
+     "*stops listening to you,*",
      "*do you know why?*"
     ]
    },
