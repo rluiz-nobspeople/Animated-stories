@@ -23,9 +23,25 @@ Newest at the bottom. "R" is Ricardo, "C" is Claude.
 - v3: scene 2 metaphor is now A on the screen and B? in the audience's mind; clients spread out in the side view; ice wall appears in scene 4, cracks in 5, breaks in 7. R: all good.
 - R: move to Git or Claude Code and keep the structure and suggestions in skills and markdown files. This repository is the result.
 
+## 2027-01-01
+
+- R: male narrator for this set (Duarte in PT-PT, Fable in EN).
+- The set from the storytelling article is now: short 1 (the pilot, "Perdi a sala em dois minutos"), the main video in 16:9, short 2 about his grandfather ("Quatro anos de escola"), short 3 (the mountain) and short 4 (around the fire, from R's own idea). Scripts approved as `content/rascunhos/guioes-artigo-storytelling-v5.md`.
+- R gave the opening line in his own words and the grandfather's trades: a tough country man, farmer, timber grower and tailor. The story of Susan Weinschenk was taken out of every video, and so was a piece of advice C had added.
+- R keeps the Portuguese spelling from before the orthographic agreement in narration and captions: "é uma das minhas marcas".
+- Stage names in Portuguese follow the mountain: contexto, subida, cume, descida, chegada.
+- The grandfather's figure: three proposals shown; R chose A (flat cap, waistcoat, measuring tape) without the moustache. Everything else about his look is C's invention.
+- Short 2 was built from scene records in a new generic player (`src/film.html`), not by hand. The pilot still plays in `src/short.html`: phase 1's own proof (the pilot rebuilt from records) has not been done.
+- Short 2 draft v1 sent in both languages. The English narration runs 42 s against a 35 s target; R: keep it at 42 s with the approved text.
+- The English mix came out about 3 dB under the target level, in the pilot too. `src/audio.py` now lifts a quiet mix with a limiter; the Portuguese mix is unchanged.
+- Where things run: the engine was installed on R's Windows computer and builds there with one command. Backups of finals go through the Google Drive disk on that computer; a cloud session can only carry files under about 7.5 MB.
+- Medium refuses automated readers: the article was read through the real browser on R's computer. Sources from sites like that enter as text.
+
 ## Open
 
 - Gesture approvals, one by one (R had not found the files the first time; they were sent again).
 - Narration licence route (Azure Speech) and music source.
 - Channel niche, name and language.
-- Phase 1 of docs/PLAN.md.
+- Phase 1 of docs/PLAN.md: the pilot rebuilt from records, so that one player serves every video.
+- R's approval of short 2 draft v1 (sound, motion, the grandfather), then shorts 3 and 4 and the main video.
+- Whether the article text goes into the repository (it is public).
