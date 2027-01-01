@@ -1,28 +1,898 @@
 {
-  "slug": "perdi-a-sala",
-  "title": { "pt": "Perdi a sala em dois minutos", "en": "I lost the room in two minutes" },
-  "source": {
-    "title": "How to Win Over Every Audience: The 5 Stages of Successful Storytelling",
-    "author": "Ricardo Luiz",
-    "url": "https://medium.com/outsystems-experts/how-to-win-over-every-audience-the-5-stages-of-successful-storytelling-84f2d6bebd49",
-    "published": "2017-04-05"
+ "slug": "perdi-a-sala",
+ "title": {
+  "pt": "Perdi a sala em dois minutos",
+  "en": "I lost the room in two minutes"
+ },
+ "source": {
+  "title": "How to Win Over Every Audience: The 5 Stages of Successful Storytelling",
+  "author": "Ricardo Luiz",
+  "url": "https://medium.com/outsystems-experts/how-to-win-over-every-audience-the-5-stages-of-successful-storytelling-84f2d6bebd49",
+  "published": "2017-04-05"
+ },
+ "format": {
+  "w": 1080,
+  "h": 1920
+ },
+ "voices_used": {
+  "pt": "ricardo",
+  "en": "fable"
+ },
+ "cast": {
+  "eu": {
+   "look": "presenter"
   },
-  "format": "short, 9:16, 1080x1920, 30 fps",
-  "voices_used": { "pt": "ricardo", "en": "fable" },
-  "note": "Scenes are still hand-coded in src/short.html. This file drives narration only. Phase 1 of docs/PLAN.md moves staging, gestures and captions here (see docs/SCENE_SPEC.md).",
-  "scenes": [
-    { "n": 1, "staging": "front", "sees": "Presenter points at a chart, clock reaches 02:00, audience bored", "pt": "Dois minutos depois de começar uma apresentação a um cliente, percebi que tinha perdido a sala.", "en": "Two minutes into a client pitch, I knew I had lost the room." },
-    { "n": 2, "staging": "front", "sees": "Screen shows A solved, audience thinks B?", "pt": "Estava a resolver um problema que eles não tinham.", "en": "I was solving a problem they did not have." },
-    { "n": 3, "staging": "front", "sees": "Arms come down, screen goes dark, audience looks up", "pt": "Então fiz aquilo que quem apresenta nunca faz. Parei.", "en": "So I did the one thing presenters never do. I stopped." },
-    { "n": 4, "staging": "side", "sees": "Ice wall grows between them, question bubble", "pt": "E perguntei: o que é que esperavam ver hoje?", "en": "And I asked: what did you expect to see today?" },
-    { "n": 5, "staging": "side", "sees": "Clients talk, he listens and takes notes, ice cracks, 2 days chip", "pt": "Eles falaram. Eu ouvi. Saímos de lá com dois dias para recomeçar.", "en": "They talked. I listened. We left with two days to start over." },
-    { "n": 6, "staging": "front", "sees": "Three problem cards flip to mockups one by one", "pt": "Dois dias depois voltámos com maquetes que respondiam a cada problema que tinham apontado, um a um.", "en": "Two days later we came back with mockups that answered every problem they had named, one by one." },
-    { "n": 7, "staging": "side", "sees": "Ice shatters, clients celebrate, he offers the idea to them", "pt": "O gelo quebrou. Porque já não era a minha ideia. Era a solução deles.", "en": "The ice broke. Because it was no longer my idea. It was their solution." },
-    { "n": 8, "staging": "end card", "sees": "Mountain, trail, flag, closing line", "pt": "Uma boa história não começa quando falas. Começa quando ouves.", "en": "A great story does not start when you speak. It starts when you listen." }
-  ],
-  "other_cuts_from_the_same_source": [
-    "Main story (3 to 4 min, 16:9): The mountain my grandfather taught me",
-    "Short 2 (35 s): The word that lifts every head",
-    "Short 3 (45 s): Your presentation is a mountain"
-  ]
+  "c1": {
+   "look": "client-1"
+  },
+  "c2": {
+   "look": "client-2"
+  },
+  "c3": {
+   "look": "client-3"
+  }
+ },
+ "note": "Played by src/film.html from these records since 2027-01-01 (phase 1 of docs/PLAN.md for the pilot). The eight story lines and their captions are the approved ones of the pilot; two captions are cut into shorter pieces. The pictures follow the pilot scene by scene with the player's own pieces, so they are close to it, not the same drawing: the old page, src/short.html, is kept for comparison. Scene 1 (the opening separator) uses Ricardo's own question; its English follows it. The closing card's message is a proposal by Claude, not yet approved.",
+ "outro": {
+  "card": "nbp",
+  "secs": 5,
+  "hook": {
+   "pt": "A tua equipa *ouve antes de propor?*",
+   "en": "Does your team *listen before it proposes?*"
+  }
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "staging": "blank",
+   "sep": true,
+   "sees": "Separador: o problema que o vídeo resolve.",
+   "pt": "Quando falas com clientes, só falas tu, ou consegues escutar o que eles têm para partilhar?",
+   "en": "When you talk to clients, is it only you talking, or can you listen to what they have to share?",
+   "captions": {
+    "pt": [
+     "Quando falas com clientes,",
+     "só falas tu, ou consegues",
+     "*escutar o que eles têm*",
+     "*para partilhar?*"
+    ],
+    "en": [
+     "When you talk to clients,",
+     "is it only you talking,",
+     "*or can you listen to*",
+     "*what they have to share?*"
+    ]
+   },
+   "music": "doubt"
+  },
+  {
+   "n": 2,
+   "staging": "meeting",
+   "sees": "O apresentador aponta para um gráfico, o relógio chega aos 2 minutos, a plateia está aborrecida.",
+   "pt": "Dois minutos depois de começar uma apresentação a um cliente, percebi que tinha perdido a sala.",
+   "en": "Two minutes into a client pitch, I knew I had lost the room.",
+   "captions": {
+    "pt": [
+     "Dois minutos depois de começar",
+     "uma apresentação a um cliente,",
+     "percebi que tinha *perdido a sala.*"
+    ],
+    "en": [
+     "Two minutes into a client pitch,",
+     "I knew I had *lost the room.*"
+    ]
+   },
+   "music": "doubt",
+   "props": [
+    {
+     "prop": "slide",
+     "scenes": [
+      2,
+      4
+     ],
+     "args": {
+      "x": 70,
+      "y": 650,
+      "w": 440,
+      "h": 300,
+      "content": "chart",
+      "off": [
+       4,
+       0.74
+      ]
+     }
+    },
+    {
+     "prop": "clock",
+     "scenes": [
+      2,
+      3,
+      4
+     ],
+     "args": {
+      "x": 290,
+      "y": 450,
+      "r": 76,
+      "at": 0.55,
+      "turn": 0.033,
+      "text": {
+       "pt": "2 minutos",
+       "en": "2 minutes"
+      }
+     },
+     "front": true
+    }
+   ],
+   "cast": {
+    "eu": {
+     "slot": "speaker",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "point"
+      },
+      {
+       "at": 0.86,
+       "pose": "point-low",
+       "dur": 0.6
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       0.5
+      ]
+     ]
+    },
+    "c1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "chin"
+      }
+     ]
+    },
+    "c2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "cross"
+      }
+     ]
+    },
+    "c3": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "phone"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 3,
+   "staging": "meeting",
+   "sees": "No ecrã, o problema A resolvido. A plateia pensa noutro: B?",
+   "pt": "Estava a resolver um problema que eles não tinham.",
+   "en": "I was solving a problem they did not have.",
+   "captions": {
+    "pt": [
+     "Estava a resolver um problema",
+     "*que eles não tinham.*"
+    ],
+    "en": [
+     "I was solving a problem",
+     "*they did not have.*"
+    ]
+   },
+   "music": "doubt",
+   "props": [
+    {
+     "prop": "slide",
+     "args": {
+      "x": 70,
+      "y": 650,
+      "w": 440,
+      "h": 300,
+      "content": "solved",
+      "letter": "A"
+     }
+    },
+    {
+     "prop": "bubbles",
+     "args": {
+      "items": [
+       {
+        "x": 330,
+        "y": 1180,
+        "r": 92,
+        "kind": "t:B?",
+        "at": 0.45,
+        "tail": [
+         150,
+         150
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "cast": {
+    "eu": {
+     "slot": "speaker",
+     "keys": [
+      {
+       "at": 0.55,
+       "pose": "neck",
+       "dur": 0.8
+      }
+     ]
+    },
+    "c1": {
+     "slot": "seat-1",
+     "keys": []
+    },
+    "c2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": 0.4,
+       "pose": "yawn",
+       "dur": 0.5
+      },
+      {
+       "at": 0.98,
+       "pose": "cross",
+       "dur": 0.4
+      }
+     ]
+    },
+    "c3": {
+     "slot": "seat-3",
+     "keys": []
+    }
+   }
+  },
+  {
+   "n": 4,
+   "staging": "meeting",
+   "sees": "Os braços descem, o ecrã apaga-se, a plateia levanta os olhos.",
+   "pt": "Então fiz aquilo que quem apresenta nunca faz. Parei.",
+   "en": "So I did the one thing presenters never do. I stopped.",
+   "captions": {
+    "pt": [
+     "Então fiz aquilo",
+     "que quem apresenta nunca faz.",
+     "*Parei.*"
+    ],
+    "en": [
+     "So I did the one thing",
+     "presenters never do.",
+     "*I stopped.*"
+    ]
+   },
+   "music": "stop",
+   "cast": {
+    "eu": {
+     "slot": "speaker",
+     "keys": [
+      {
+       "at": 0.3,
+       "pose": "stop",
+       "dur": 0.6
+      }
+     ]
+    },
+    "c1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": 0.95,
+       "pose": "attentive",
+       "dur": 0.5
+      }
+     ]
+    },
+    "c2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": 1.0,
+       "pose": "attentive",
+       "dur": 0.5
+      }
+     ]
+    },
+    "c3": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": 1.04,
+       "pose": "phone",
+       "with": {
+        "head": -1,
+        "py": -1,
+        "lid": 0.1,
+        "browY": -4,
+        "brow": 0.2
+       },
+       "dur": 0.4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 5,
+   "staging": "across",
+   "sees": "Visto de lado: uma parede de gelo cresce entre ele e os clientes. Ele pergunta.",
+   "pt": "E perguntei: o que é que esperavam ver hoje?",
+   "en": "And I asked: what did you expect to see today?",
+   "captions": {
+    "pt": [
+     "E perguntei:",
+     "*o que é que esperavam ver hoje?*"
+    ],
+    "en": [
+     "And I asked:",
+     "*what did you expect to see today?*"
+    ]
+   },
+   "music": "listen",
+   "props": [
+    {
+     "prop": "ice",
+     "persist": true,
+     "args": {
+      "x": 420,
+      "y0": 760,
+      "y1": 1530,
+      "w": 120,
+      "grow": [
+       5,
+       -0.12
+      ],
+      "crack": [
+       6,
+       0.1
+      ],
+      "shatter": [
+       8,
+       0.2
+      ]
+     }
+    },
+    {
+     "prop": "qmark",
+     "args": {
+      "x": 250,
+      "y": 560,
+      "at": 0.32
+     }
+    }
+   ],
+   "cast": {
+    "eu": {
+     "slot": "speaker",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "stop"
+      },
+      {
+       "at": 0.3,
+       "pose": "ask",
+       "ease": "over",
+       "dur": 0.7
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.03
+      ]
+     ]
+    },
+    "c1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "table"
+      },
+      {
+       "at": 0.8,
+       "pose": "attentive",
+       "dur": 0.5
+      }
+     ]
+    },
+    "c2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "cross"
+      },
+      {
+       "at": 0.9,
+       "pose": "attentive",
+       "dur": 0.5
+      }
+     ]
+    },
+    "c3": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "phone"
+      },
+      {
+       "at": 0.95,
+       "pose": "attentive",
+       "dur": 0.5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 6,
+   "staging": "across",
+   "sees": "Os clientes falam, ele ouve e toma notas, o gelo estala, aparece o calendário: 2 dias.",
+   "pt": "Eles falaram. Eu ouvi. Saímos de lá com dois dias para recomeçar.",
+   "en": "They talked. I listened. We left with two days to start over.",
+   "captions": {
+    "pt": [
+     "Eles falaram.",
+     "Eu *ouvi.*",
+     "Saímos de lá com *dois dias* para recomeçar."
+    ],
+    "en": [
+     "They talked.",
+     "I *listened.*",
+     "We left with *two days* to start over."
+    ]
+   },
+   "music": "listen",
+   "props": [
+    {
+     "prop": "bubbles",
+     "args": {
+      "items": [
+       {
+        "x": 560,
+        "y": 800,
+        "r": 62,
+        "kind": "lines",
+        "at": 0.02
+       },
+       {
+        "x": 770,
+        "y": 730,
+        "r": 62,
+        "kind": "lines",
+        "at": 0.12
+       },
+       {
+        "x": 970,
+        "y": 810,
+        "r": 62,
+        "kind": "lines",
+        "at": 0.22
+       }
+      ]
+     }
+    },
+    {
+     "prop": "calendar",
+     "args": {
+      "x": 210,
+      "y": 540,
+      "w": 200,
+      "big": "2",
+      "text": {
+       "pt": "dias",
+       "en": "days"
+      },
+      "at": 0.66
+     }
+    }
+   ],
+   "cast": {
+    "eu": {
+     "slot": "speaker",
+     "keys": [
+      {
+       "at": 0.12,
+       "pose": "listen",
+       "dur": 0.6
+      },
+      {
+       "at": 0.56,
+       "pose": "notes",
+       "dur": 0.6
+      },
+      {
+       "at": 1.05,
+       "pose": "warm",
+       "dur": 0.5
+      }
+     ]
+    },
+    "c1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": 0.1,
+       "pose": "ask",
+       "dur": 0.5
+      },
+      {
+       "at": 0.45,
+       "pose": "attentive",
+       "dur": 0.5
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       0.3
+      ]
+     ]
+    },
+    "c2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": 0.2,
+       "pose": "ask",
+       "dur": 0.5
+      },
+      {
+       "at": 0.5,
+       "pose": "attentive",
+       "dur": 0.5
+      }
+     ],
+     "talk": [
+      [
+       0.12,
+       0.38
+      ]
+     ]
+    },
+    "c3": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": 0.3,
+       "pose": "ask",
+       "dur": 0.5
+      },
+      {
+       "at": 0.58,
+       "pose": "attentive",
+       "dur": 0.5
+      }
+     ],
+     "talk": [
+      [
+       0.22,
+       0.46
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 7,
+   "staging": "meeting",
+   "sees": "Dois dias depois: três cartões de problema viram maquetes, um a um.",
+   "pt": "Dois dias depois voltámos com maquetes que respondiam a cada problema que tinham apontado, um a um.",
+   "en": "Two days later we came back with mockups that answered every problem they had named, one by one.",
+   "captions": {
+    "pt": [
+     "Dois dias depois voltámos com maquetes",
+     "que respondiam a cada problema",
+     "que tinham apontado, *um a um.*"
+    ],
+    "en": [
+     "Two days later we came back with mockups",
+     "that answered every problem",
+     "they had named, *one by one.*"
+    ]
+   },
+   "music": "build",
+   "props": [
+    {
+     "prop": "slide",
+     "args": {
+      "x": 70,
+      "y": 650,
+      "w": 440,
+      "h": 300,
+      "content": "blank"
+     }
+    },
+    {
+     "prop": "cards",
+     "args": {
+      "x": 290,
+      "y": 800,
+      "n": 3,
+      "w": 112,
+      "h": 168,
+      "gap": 22,
+      "style": "problem",
+      "at": -0.1,
+      "flips": [
+       0.45,
+       0.62,
+       0.8
+      ]
+     }
+    },
+    {
+     "prop": "tag",
+     "args": {
+      "x": 290,
+      "y": 560,
+      "fs": 38,
+      "at": -0.05,
+      "text": {
+       "pt": "2 dias depois",
+       "en": "2 days later"
+      }
+     }
+    }
+   ],
+   "cast": {
+    "eu": {
+     "slot": "speaker",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "warm"
+      },
+      {
+       "at": 0.4,
+       "pose": "point",
+       "dur": 0.7
+      },
+      {
+       "at": 1.0,
+       "pose": "warm",
+       "dur": 0.6
+      }
+     ],
+     "talk": [
+      [
+       0.02,
+       1.03
+      ]
+     ]
+    },
+    "c1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 0.95,
+       "pose": "happy",
+       "dur": 0.4
+      }
+     ]
+    },
+    "c2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 1.0,
+       "pose": "happy",
+       "dur": 0.4
+      }
+     ]
+    },
+    "c3": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 1.05,
+       "pose": "happy",
+       "dur": 0.4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 8,
+   "staging": "across",
+   "sees": "O gelo estilhaça-se, os clientes festejam, ele entrega-lhes a ideia.",
+   "pt": "O gelo quebrou. Porque já não era a minha ideia. Era a solução deles.",
+   "en": "The ice broke. Because it was no longer my idea. It was their solution.",
+   "captions": {
+    "pt": [
+     "*O gelo quebrou.*",
+     "Porque já não era a minha ideia.",
+     "Era *a solução deles.*"
+    ],
+    "en": [
+     "*The ice broke.*",
+     "Because it was no longer my idea.",
+     "It was *their solution.*"
+    ]
+   },
+   "music": "release",
+   "cast": {
+    "eu": {
+     "slot": "speaker",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "warm"
+      },
+      {
+       "at": 0.5,
+       "pose": "chest",
+       "dur": 0.6
+      },
+      {
+       "at": 0.92,
+       "pose": "give",
+       "dur": 0.7
+      }
+     ]
+    },
+    "c1": {
+     "slot": "seat-1",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 0.45,
+       "pose": "up",
+       "ease": "over",
+       "dur": 0.6
+      },
+      {
+       "at": 1.0,
+       "pose": "clap",
+       "dur": 0.5
+      }
+     ]
+    },
+    "c2": {
+     "slot": "seat-2",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 0.5,
+       "pose": "happy",
+       "dur": 0.5
+      },
+      {
+       "at": 0.95,
+       "pose": "chest",
+       "ease": "over",
+       "dur": 0.6
+      }
+     ]
+    },
+    "c3": {
+     "slot": "seat-3",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "attentive"
+      },
+      {
+       "at": 0.42,
+       "pose": "happy",
+       "dur": 0.5
+      },
+      {
+       "at": 0.6,
+       "pose": "clap",
+       "dur": 0.45
+      },
+      {
+       "at": 0.68,
+       "pose": "clap-open",
+       "dur": 0.12
+      },
+      {
+       "at": 0.76,
+       "pose": "clap",
+       "dur": 0.12
+      },
+      {
+       "at": 0.84,
+       "pose": "clap-open",
+       "dur": 0.12
+      },
+      {
+       "at": 0.92,
+       "pose": "clap",
+       "dur": 0.12
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 9,
+   "staging": "endcard",
+   "sees": "Cartão final: a montanha com o trilho e a bandeira no cimo.",
+   "pt": "Uma boa história não começa quando falas. Começa quando ouves.",
+   "en": "A great story does not start when you speak. It starts when you listen.",
+   "captions": {
+    "pt": [
+     "Uma boa história não começa quando falas.",
+     "*Começa quando ouves.*"
+    ],
+    "en": [
+     "A great story does not start when you speak.",
+     "*It starts when you listen.*"
+    ]
+   },
+   "music": "resolve",
+   "cap": "center",
+   "props": [
+    {
+     "prop": "mountain",
+     "args": {
+      "x": 230,
+      "y": 900,
+      "w": 620,
+      "h": 560,
+      "plain": true,
+      "dot": [
+       [
+        9,
+        -0.2,
+        0
+       ],
+       [
+        9,
+        0.56,
+        0.5
+       ]
+      ],
+      "flag": [
+       9,
+       0.58
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "other_cuts_from_the_same_source": [
+  "Main story (3 to 4 min, 16:9): The mountain my grandfather taught me",
+  "Short 2 (35 s): The word that lifts every head",
+  "Short 3 (45 s): Your presentation is a mountain"
+ ]
 }
