@@ -12,6 +12,8 @@ Voices
                   azure  Azure Speech with Ricardo's own key: the licensed route, for anything published
                   edge   the edge-tts library: test use only
   fable           Kokoro "bm_fable" (UK English), open source. Needs models/kokoro-v1.0.onnx and models/voices-v1.0.bin
+  ricardo         Ricardo's own voice, cloned with Sopro V2 (open source) from his recording models/voz-ricardo-ref.wav.
+                  Made by src/voice_sopro.py in its own Python environment (.venv-vozes, see README), which holds the settings
 
 Route for the Microsoft voices: VOICE_ROUTE=azure or VOICE_ROUTE=edge. Without it, azure when a key is set, else edge.
 The key and region are read from the environment or from .env in the repository folder (never committed):
@@ -27,6 +29,7 @@ VOICES = {
     'duarte': dict(engine='microsoft', name='pt-PT-DuarteNeural', lang='pt-PT', rate='+0%'),
     'raquel': dict(engine='microsoft', name='pt-PT-RaquelNeural', lang='pt-PT', rate='-8%'),   # the slower take is the one Ricardo approved
     'fable': dict(engine='kokoro', name='bm_fable', lang='en-gb', speed=0.95),
+    'ricardo': dict(engine='sopro'),   # settings, takes and checks live in src/voice_sopro.py
 }
 GAP = 0.42
 
@@ -133,9 +136,20 @@ def kokoro_lines(lines, v, outdir, voice):
         sf.write(f'{outdir}/{voice}_{i + 1}.wav', x.astype('float32'), sr)
 
 
+def sopro_python():
+    """The Python of the voices environment: sopro and torch stay out of the engine's own .venv."""
+    found = [c for c in (os.environ.get('SOPRO_PYTHON'), '.venv-vozes/bin/python', '.venv-vozes/Scripts/python.exe',
+                         'build/venv-vozes/bin/python', 'build/venv-vozes/Scripts/python.exe') if c and os.path.exists(c)]
+    if not found:
+        raise SystemExit('This voice needs the voices environment: create .venv-vozes (see README) or set SOPRO_PYTHON. Nothing was generated.')
+    return os.path.abspath(found[0])
+
+
 def main():
     content, lang, voice = sys.argv[1], sys.argv[2], sys.argv[3]
     v = VOICES[voice]
+    if v['engine'] == 'sopro':   # the whole job, files and timing included, is done there
+        raise SystemExit(subprocess.run([sopro_python(), os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voice_sopro.py'), content, lang, voice]).returncode)
     lines = [s[lang] for s in json.load(open(f'{content}/script.json', encoding='utf-8'))['scenes']]
     outdir = os.environ.get('VOICE_DIR', 'build/voice'); os.makedirs(outdir, exist_ok=True)
     route = microsoft_route() if v['engine'] == 'microsoft' else v['engine']

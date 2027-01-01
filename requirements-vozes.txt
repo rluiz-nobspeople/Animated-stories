@@ -1,0 +1,5 @@
+# The voices environment (.venv-vozes): Ricardo's cloned voice and the word check. See README.
+sopro
+faster-whisper
+numpy
+soundfile

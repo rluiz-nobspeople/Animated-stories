@@ -51,11 +51,23 @@ npx playwright install chromium
 
 `scripts/build.sh` uses the Python in `.venv` when it exists, so there is no need for a `python3` command. It also finds ffmpeg where winget installs it, for a shell that was opened before the install. A pilot short took a little over 3 minutes per language.
 
+### The voices environment (Ricardo's cloned voice)
+
+The PT-PT voice `ricardo` is Ricardo's own voice, cloned with Sopro V2 from a recording of his that stays on his computer (`models/voz-ricardo-ref.wav`, never in git). Sopro and its speech recogniser live in a second environment, so the engine's `.venv` stays small:
+
+```
+python -m venv .venv-vozes
+.venv-vozes/Scripts/python.exe -m pip install -r requirements-vozes.txt    # Linux: .venv-vozes/bin/python
+```
+
+`src/voice.py` hands a `ricardo` narration to `src/voice_sopro.py` in that environment (`SOPRO_PYTHON` names another Python). The models download from Hugging Face on the first run.
+
 ## Build
 
 ```
 scripts/build.sh content/perdi-a-sala pt duarte "Perdi a sala PT v4"
 scripts/build.sh content/perdi-a-sala en fable  "I lost the room EN v4"
+VOICE_DIR=build/voice-quatro-anos-pt scripts/build.sh content/quatro-anos-de-escola pt ricardo "Quatro anos de escola PT v2"
 ```
 
 Each run generates narration, measures every line, renders the scenes to those lengths, runs the motion check, builds the music and writes `out/<name>.mp4`. A 40 second short took about 4 minutes per language on two cores.
@@ -70,7 +82,7 @@ node src/gestures.js video out/gestures.mp4  # the gesture reel
 
 ## Before publishing anything
 
-- PT-PT narration for a published video goes through Azure Speech: put the key in `.env` (see `.env.example`) and build with `VOICE_ROUTE=azure`. Without a key the build uses an unofficial route, for drafts only. See [docs/VOICES.md](docs/VOICES.md).
+- PT-PT narration for a published video: Ricardo's cloned voice (`ricardo`, open source, nothing to license) once he approves the pilot. The Microsoft voices stay for drafts. If one of them is ever published, it goes through Azure Speech: put the key in `.env` (see `.env.example`) and build with `VOICE_ROUTE=azure`. Without a key the build uses an unofficial route, for drafts only. See [docs/VOICES.md](docs/VOICES.md).
 - Music is a generated placeholder. See [docs/MUSIC.md](docs/MUSIC.md).
 
 ## Credits
