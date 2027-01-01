@@ -12,3 +12,6 @@ __pycache__/
 
 # frozen copies of the player made while a build runs
 src/.film-build-*.html
+
+# Ricardo's own voice recordings (reference for the voice auditions): never in git
+voz-ricardo*
