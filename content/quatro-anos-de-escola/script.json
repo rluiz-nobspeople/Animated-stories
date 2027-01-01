@@ -22,7 +22,11 @@
  "note": "Played by src/film.html from these records (docs/SCENE_SPEC.md). The grandfather's look is proposal A without the moustache, chosen by Ricardo on 2027-01-01. English runs 42 s against a 35 s target: Ricardo chose to keep the approved text at that length (2027-01-01). Line 1 (the problem the video opens on) and its English version were written by Claude, not taken from the article, for Ricardo's rule that every video opens on the problem it answers (2027-01-01); the answer is line 7. Pilot, waiting for his ear. The video ends on the NBP card (\"outro\").",
  "outro": {
   "card": "nbp",
-  "secs": 5
+  "secs": 5,
+  "hook": {
+   "pt": "A tua equipa *não prende a sala?*",
+   "en": "Your team *can't hold a room?*"
+  }
  },
  "cast": {
   "avo": {
