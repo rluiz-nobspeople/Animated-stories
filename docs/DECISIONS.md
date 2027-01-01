@@ -43,6 +43,7 @@ Newest at the bottom. "R" is Ricardo, "C" is Claude.
 - The mix now stops half a dB lower, because the AAC encode was pushing peaks to the -1 dB limit.
 - Storage is now by month, week of the month and series title (R, 2027-01-01). A series is the main video and the shorts from one source. The storytelling article's series is "A montanha que o meu avô me ensinou", stored under `2027-01/Semana 1/`; the pilot belongs to it as short 1. The week by days of the month and the `apoio` subfolder for sheets and other support files were chosen here.
 - R: change the route, work in local sessions (2027-01-01). The 10 MB limit belongs to the Drive connector of a cloud session, not to Drive. Video work now runs in sessions on R's computer, where the Drive disk has no such limit. That a cloud session stays for text, and the fast forward to `main` before a build, were written here.
+- R reviewed the draft v1 of shorts 2, 3 and 4 and of the main video (2027-01-01): "não tenho comentários, os vídeos ficaram muito bons". No scene changes. That the lengths stay as built (short 3 at 51 s and 48 s, short 4 at 43 s in English) is C's reading of "no comments", not something R said.
 
 ## Open
 
@@ -50,5 +51,5 @@ Newest at the bottom. "R" is Ricardo, "C" is Claude.
 - Narration licence route (Azure Speech) and music source.
 - Channel niche, name and language.
 - Phase 1 of docs/PLAN.md: the pilot rebuilt from records, so that one player serves every video.
-- R's review of the draft v1 of shorts 2, 3 and 4 and of the main video (sound, motion, the grandfather, the lengths).
+- The drafts are approved as pictures and text, not yet fit to publish: PT-PT narration through Azure Speech, licensed music, and a backup copy of the main video.
 - Whether the article text goes into the repository (it is public).
