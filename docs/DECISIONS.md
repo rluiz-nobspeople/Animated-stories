@@ -36,6 +36,11 @@ Newest at the bottom. "R" is Ricardo, "C" is Claude.
 - The English mix came out about 3 dB under the target level, in the pilot too. `src/audio.py` now lifts a quiet mix with a limiter; the Portuguese mix is unchanged.
 - Where things run: the engine was installed on R's Windows computer and builds there with one command. Backups of finals go through the Google Drive disk on that computer; a cloud session can only carry files under about 7.5 MB.
 - Medium refuses automated readers: the article was read through the real browser on R's computer. Sources from sites like that enter as text.
+- R asked for the remaining videos to be built without waiting for his review of short 2 (2027-01-01). Shorts 3 and 4 and the main video were built as draft v1 in both languages on the same player.
+- Lengths were not cut to the targets: short 3 runs 51 s in Portuguese and 48 s in English (target 45), short 4 runs 43 s in English. The approved text was kept; shortening is R's call.
+- The main video is 16:9, with captions in a band under the picture, cut automatically at punctuation. The mountain is the map of the film: it comes back each time a stage starts.
+- Every picture detail in these three videos is set dressing chosen here, not from the source: the icons under the mountain, the fire and the silhouettes, the bubbles of "another time", the cogs, the wall of ice, the team, the formulas, the room. The only on-screen claim is the Freytag credit, which was in the approved script.
+- The mix now stops half a dB lower, because the AAC encode was pushing peaks to the -1 dB limit.
 
 ## Open
 
@@ -43,5 +48,5 @@ Newest at the bottom. "R" is Ricardo, "C" is Claude.
 - Narration licence route (Azure Speech) and music source.
 - Channel niche, name and language.
 - Phase 1 of docs/PLAN.md: the pilot rebuilt from records, so that one player serves every video.
-- R's approval of short 2 draft v1 (sound, motion, the grandfather), then shorts 3 and 4 and the main video.
+- R's review of the draft v1 of shorts 2, 3 and 4 and of the main video (sound, motion, the grandfather, the lengths).
 - Whether the article text goes into the repository (it is public).
