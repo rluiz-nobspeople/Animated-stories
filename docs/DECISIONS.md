@@ -41,6 +41,7 @@ Newest at the bottom. "R" is Ricardo, "C" is Claude.
 - The main video is 16:9, with captions in a band under the picture, cut automatically at punctuation. The mountain is the map of the film: it comes back each time a stage starts.
 - Every picture detail in these three videos is set dressing chosen here, not from the source: the icons under the mountain, the fire and the silhouettes, the bubbles of "another time", the cogs, the wall of ice, the team, the formulas, the room. The only on-screen claim is the Freytag credit, which was in the approved script.
 - The mix now stops half a dB lower, because the AAC encode was pushing peaks to the -1 dB limit.
+- Storage is now by month, week of the month and series title (R, 2027-01-01). A series is the main video and the shorts from one source. The storytelling article's series is "A montanha que o meu avô me ensinou", stored under `2027-01/Semana 1/`; the pilot belongs to it as short 1. The week by days of the month and the `apoio` subfolder for sheets and other support files were chosen here.
 
 ## Open
 
