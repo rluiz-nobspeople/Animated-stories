@@ -46,6 +46,17 @@ Practical notes for the `edge` route:
 - The service drops connections now and then ("closed the connection before sending any audio"). Retry a few times.
 - Behind a TLS-inspecting proxy, `edge-tts` ignores the usual CA environment variables because it builds its own certificate context. Set `EDGE_CA_BUNDLE` to the proxy CA file and `src/voice.py` installs it. Never turn certificate checking off. The first attempt in the pilot failed on this and was wrongly reported as "blocked".
 
+## Leaving Microsoft for the published PT-PT voice (2027-01-01)
+
+Ricardo has no Microsoft subscription and does not want one, so the `azure` route stays in the code unused and Duarte and Raquel cannot narrate a published video. A published PT-PT video needs another voice, approved by his ear like the first ones. He asked about Google and Anthropic. What a first search found, none of it tested here:
+
+- Anthropic: no text-to-speech in the Claude API. The voice in the Claude apps is not an export route.
+- Google, Gemini TTS (`gemini-3.8-flash-tts` in the Gemini API and AI Studio): style and accent are steered by the prompt. Google's Cloud page lists Portuguese (Portugal) as a preview language for the earlier 2.5 family; for 3.8 it was not confirmed. Can be tried in AI Studio with a Google account, before any code.
+- Google, Cloud Text-to-Speech: the classic voices include `pt-PT`. The search did not confirm a `pt-PT` voice in the newer Chirp 3 HD family. `voices:list` with `languageCode=pt-PT` gives the real list.
+- Licence: Google's Gemini API terms say it claims no ownership of generated content, but give no explicit grant for commercial use; forum threads on exactly this (TTS in monetised videos) are unanswered by Google. On Azure, forum answers say the free tier F0 carries no commercial right and the paid S0 does. Both points come from forums, not from the terms themselves.
+
+Next step agreed with nobody yet: one audition of male PT-PT voices on the opening line, for Ricardo's ear, before any route is built.
+
 ## Checking narration
 
 Claude cannot hear. Every line is transcribed back with a small speech recogniser and compared with the script.

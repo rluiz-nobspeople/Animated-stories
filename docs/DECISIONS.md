@@ -45,6 +45,7 @@ Newest at the bottom. "R" is Ricardo, "C" is Claude.
 - R: change the route, work in local sessions (2027-01-01). The 10 MB limit belongs to the Drive connector of a cloud session, not to Drive. Video work now runs in sessions on R's computer, where the Drive disk has no such limit. That a cloud session stays for text, and the fast forward to `main` before a build, were written here.
 - R reviewed the draft v1 of shorts 2, 3 and 4 and of the main video (2027-01-01): "não tenho comentários, os vídeos ficaram muito bons". No scene changes. That the lengths stay as built (short 3 at 51 s and 48 s, short 4 at 43 s in English) is C's reading of "no comments", not something R said.
 - R: prepare the finals (2027-01-01). `src/voice.py` gained the Azure Speech route, chosen with `VOICE_ROUTE=azure` and a key in `.env`. Tested against a stand-in server only; no key was in place.
+- R chose Azure for the PT narration, then said he has no Microsoft subscription and does not want to create one (2027-01-01). The Azure route stays in the code, unused. He asked to explore Google or Anthropic voices: Anthropic has none; the Google options are in `docs/VOICES.md`. A new PT-PT voice needs his approval by ear.
 
 ## Open
 
