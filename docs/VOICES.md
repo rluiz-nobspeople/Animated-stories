@@ -64,7 +64,13 @@ Ricardo found Google too expensive (he did not say which price he saw; by the AP
 
 Cloning needs a reference voice that is his to use: his own recording, never an imitation of Duarte or of anyone else.
 
-Next step, not yet agreed: one audition on his computer of the opening lines of short 2 with these open voices, for his ear, before any route is built.
+Audition v1 (2027-01-01, on his computer, waiting for his ear): the three opening lines of short 2 with both candidates, stored in the series folder under `apoio` as `Quatro anos de escola PT audição voz Kokoro pt-PT v1.mp3` and `Quatro anos de escola PT audição voz Sopro a imitar a Kokoro v1.mp3`.
+
+- Read on his computer, from the model cards: the Kokoro pt-PT weights and voicepack are Apache-2.0, one speaker (gender not stated), phonemes by TugaPhone on the Lisbon lect, and the author says no listener evaluation was run. The Sopro weights are Apache-2.0.
+- Both ran on CPU, faster than real time. The Kokoro lines start with about 0.4 s of silence, which the engine's trim removes.
+- The Sopro sample clones the Kokoro audition, not a person: Ricardo had not recorded his voice yet. It shows Sopro's accent, not the voice a video would have. With Sopro the last line came out at 3.7 s against 5.9 s with Kokoro: listen for missing words.
+- Neither sample was transcribed back: his computer has no recogniser installed, and for PT-PT it proves little anyway.
+- Installed for the audition, outside git: `build/venv-vozes` (its own Python environment, with `tts_eu_pt` 0.1.1 and `sopro` 2.2.0) and `build/audicao-vozes/` (scripts, model cache). Deleting the two folders removes everything.
 
 ## Checking narration
 
