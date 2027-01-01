@@ -9,12 +9,13 @@ Each video request carries the narrator choice: female or male. It is an option 
 | Language | Voice | Engine | Notes |
 |---|---|---|---|
 | PT-PT, female | Raquel (`pt-PT-RaquelNeural`), rate -8% | Microsoft neural | Ricardo already uses her in other videos. The slower take is the approved one |
-| PT-PT, male | Duarte (`pt-PT-DuarteNeural`) | Microsoft neural | Used in the pilot: first-person story told by a man |
+| PT-PT, male | `ricardo`: Ricardo's own voice, cloned | Sopro V2, open source, Apache 2.0, on his computer | Approved on 2027-01-01 after the pilot of short 2: "está aprovado, fica a voz PT-PT". The voice for published PT-PT videos |
+| PT-PT, male, drafts only | Duarte (`pt-PT-DuarteNeural`) | Microsoft neural | Narrated the pilot and the draft v1 of the series. Not for publishing without Azure Speech |
 | EN, male | Fable (`bm_fable`, UK) | Kokoro, open source, Apache 2.0 | Ricardo's pick ("UK 2") |
 
 Rejected: every open-source Portuguese voice tried (Piper "tugão", Chatterbox imitating it, Kokoro Brazilian voices). Ricardo found the accents odd or Brazilian. Chatterbox was also unstable in Portuguese: one take stumbled, one ran on with noise after the last word.
 
-Not yet tried: cloning Ricardo's own voice from a 30 to 60 second clean recording. Also unconfirmed and untested from here: Microsoft Fernanda, Amazon Polly Inês, Google pt-PT voices, ElevenLabs.
+The one open route that passed: Sopro V2 cloning Ricardo's own voice (see "Leaving Microsoft" below). The female PT-PT voice is still Raquel, a Microsoft voice, so a video with a female narrator in PT-PT has the same licence question open. Unconfirmed and untested from here: Microsoft Fernanda, Amazon Polly Inês, Google pt-PT voices, ElevenLabs.
 
 ## Measured narration length for the pilot script
 
@@ -45,6 +46,45 @@ Practical notes for the `edge` route:
 
 - The service drops connections now and then ("closed the connection before sending any audio"). Retry a few times.
 - Behind a TLS-inspecting proxy, `edge-tts` ignores the usual CA environment variables because it builds its own certificate context. Set `EDGE_CA_BUNDLE` to the proxy CA file and `src/voice.py` installs it. Never turn certificate checking off. The first attempt in the pilot failed on this and was wrongly reported as "blocked".
+
+## Leaving Microsoft for the published PT-PT voice (2027-01-01)
+
+Ricardo has no Microsoft subscription and does not want one, so the `azure` route stays in the code unused and Duarte and Raquel cannot narrate a published video. A published PT-PT video needs another voice, approved by his ear like the first ones. He asked about Google and Anthropic. What a first search found, none of it tested here:
+
+- Anthropic: no text-to-speech in the Claude API. The voice in the Claude apps is not an export route.
+- Google, Gemini TTS (`gemini-3.8-flash-tts` in the Gemini API and AI Studio): style and accent are steered by the prompt. Google's Cloud page lists Portuguese (Portugal) as a preview language for the earlier 2.5 family; for 3.8 it was not confirmed. Can be tried in AI Studio with a Google account, before any code.
+- Google, Cloud Text-to-Speech: the classic voices include `pt-PT`. The search did not confirm a `pt-PT` voice in the newer Chirp 3 HD family. `voices:list` with `languageCode=pt-PT` gives the real list.
+- Licence: Google's Gemini API terms say it claims no ownership of generated content, but give no explicit grant for commercial use; forum threads on exactly this (TTS in monetised videos) are unanswered by Google. On Azure, forum answers say the free tier F0 carries no commercial right and the paid S0 does. Both points come from forums, not from the terms themselves.
+
+Ricardo found Google too expensive (he did not say which price he saw; by the API the series would cost cents, but it needs a billing account) and asked again for Anthropic or open voices. A second search, same day:
+
+- Sopro V2 (`samuel-vitorino/sopro`, `pip install sopro`, release 2.2.0 of 2026-09-01): voice cloning from 5 to 20 seconds of reference audio, runs on a laptop CPU. Its README names "English, European Portuguese, French, and German". Code licence Apache-2.0 (GitHub and PyPI, read directly). The licence of the weights was not confirmed: the model card is on Hugging Face, which a cloud session cannot reach. Stated limits: numbers, abbreviations and symbols may be misread (write them out), mixed-language text is weak, no watermark.
+- `logus2k/kokoro_tts_eu_pt` on Hugging Face: described in search results as a pt-PT voice fine-tuned from Kokoro-82M, Apache-2.0. Nothing about it was read directly (voice, gender, files, training data). It matters because the engine already runs Kokoro for Fable.
+- Qwen3-TTS (Apache-2.0, cloning, lists Portuguese without saying which) and KugelAudio (MIT, 23 European languages, 7B) are fallbacks; neither says pt-PT.
+- Ricardo's computer has an RTX 5070 Laptop GPU with 8 GB, enough for the small models above.
+
+Cloning needs a reference voice that is his to use: his own recording, never an imitation of Duarte or of anyone else.
+
+Audition v1 (2027-01-01, on his computer, waiting for his ear): the three opening lines of short 2 with both candidates, stored in the series folder under `apoio` as `Quatro anos de escola PT audição voz Kokoro pt-PT v1.mp3` and `Quatro anos de escola PT audição voz Sopro a imitar a Kokoro v1.mp3`.
+
+- Read on his computer, from the model cards: the Kokoro pt-PT weights and voicepack are Apache-2.0, one speaker (gender not stated), phonemes by TugaPhone on the Lisbon lect, and the author says no listener evaluation was run. The Sopro weights are Apache-2.0.
+- Both ran on CPU, faster than real time. The Kokoro lines start with about 0.4 s of silence, which the engine's trim removes.
+- The Sopro sample clones the Kokoro audition, not a person: Ricardo had not recorded his voice yet. It shows Sopro's accent, not the voice a video would have. With Sopro the last line came out at 3.7 s against 5.9 s with Kokoro: listen for missing words.
+- Neither sample was transcribed back: his computer has no recogniser installed, and for PT-PT it proves little anyway.
+- Ricardo on audition v1: the Sopro sample is "excelente em termos de dicção, mas falta só emoção e um pouco de entoação". He said nothing about the plain Kokoro sample.
+- Audition v2 (same day, waiting for his ear), four Sopro files named `... audição voz Sopro v2 A` to `D`. A and B keep the Kokoro model voice and raise the sampling (A: temperature 1.0; B: temperature 1.15, top_p 0.95, top_k 50). C and D take the English narrator Fable as the model voice (C: temperature 0.8, the default; D: 1.0). All with 4 solver steps instead of 2. Sopro has no emotion control: what it offers is the sampling and the reference, so an expressive reference is the real lever, and Ricardo's own reading is the one not yet tried.
+- Ricardo on audition v2: the Fable model voice is not an option, "tem um sotaque inglês muito pronunciado" (C and D). A "está muito boa mas aparece muito rápida". He will record the same three lines himself, read as he would tell them, to serve as the reference. Sopro has no speed control, so the pace has to come from the reference or from slowing the result afterwards.
+- Audition v3 (same day, waiting for his ear), four Sopro files named `... audição voz Sopro v3 A` to `D`. A, B and C take Ricardo's own reading of the three lines as the model voice (`voz-ricardo.m4a` in the project folder on his computer, ignored by git, not copied anywhere). D is the v2 A again (Kokoro model voice), 7% slower. All with 0.8 s between lines instead of 0.42 s.
+- Measured on his recording: 18.5 s, very quiet (mean -47 dB), raised by 22 dB for the reference, which leaves the room noise about 34 dB under the speech. His own reading takes 5.9, 3.7 and 3.9 s for the three lines, 13.5 s in all, the same as the v2 A he found too fast (13.6 s): what differs is his pauses between sentences (0.8 to 1.0 s against 0.42 s). So "too fast" may be the pauses, not the speech. That is C's reading of the numbers, not something he said.
+- Measured on Sopro with his voice: the pace changes a lot from take to take at the same settings. Five takes gave line 1 between 4.85 and 7.03 s. The take at 4.85 s was left out as probably rushed or short of words. So a Sopro route in the engine needs several takes per line and a check of each (length against the text, and the words transcribed back), not one pass.
+- Audition v4 (same day, waiting for his ear): Ricardo recorded again (`voz-ricardo2.m4a`, 17.0 s, 16 kHz mono, mean -31.6 dB, so 15 dB louder than the first and needing only 5 dB of gain) without saying what he thought of v3. Three Sopro files named `... audição voz Sopro v4 A` to `C`, all with the second recording as the model voice and 0.8 s between lines: A and B at temperature 1.0 (two takes), C at 0.8. Chosen by line lengths out of seven takes; his own reading takes 5.5, 3.5 and 3.8 s. The takes again spread widely (line 1 from 4.8 to 6.4 s).
+- Ricardo on audition v4: "adorei a C, vamos lá fazer um piloto com esta voz". C is his second recording as the model, temperature 0.8, top_p 0.9, top_k 25, 4 solver steps, seed 11.
+- Pilot v1 (same day, waiting for his ear): short 2 in PT with that voice, `Quatro anos de escola PT piloto voz Ricardo v1.mp4`, 38.4 s against about 33 s with Duarte (estimated from the line lengths: narration 33.5 s against 28.1 s) and a 35 s target, because this voice reads slower. Scenes untouched. Its contact sheet and narration are in `apoio`.
+- The route is in the engine as the voice `ricardo` (`src/voice_sopro.py`, run in the voices environment, see README). The whole script is read once per seed (11, 7, 23, 42, 5), every take is transcribed back with faster-whisper (`large-v3-turbo`) and measured, and per line the first take that passes both checks is used. Seed 11 first, because that is the take he chose by ear.
+- What the check found in the pilot's 40 takes: 14 takes with a word heard differently, all in three lines. Line 1: "há apenas" for "apenas" in four takes of five. Line 2: "rígido" for "rijo" or a slurred "produtor florestal" in four of five, and the slurred one is the take of audition C that he liked. Line 7: "guarda" for "guardo" in three of five. Each of those lines had a take heard word for word, and that one was used: seed 11 for lines 1, 3, 4, 5 and 6, seed 5 for line 2, seed 23 for line 7, seed 7 for line 8 (seed 11 read it 27% longer than the median). The recogniser can be wrong in either direction, so this is a filter, not proof.
+- Ricardo on pilot v1: "está aprovado, fica a voz PT-PT". He asked for no line to be changed.
+- The prepared reference is `models/voz-ricardo-ref.wav` on his computer (his second recording from 1.3 s to 16.2 s, high-pass at 70 Hz, 5 dB of gain, 24 kHz mono).
+- Installed for the audition, outside git: `build/venv-vozes` (its own Python environment, with `tts_eu_pt` 0.1.1, `sopro` 2.2.0 and, since the pilot, `faster-whisper` 1.2.1; the engine finds it there until a `.venv-vozes` exists) and `build/audicao-vozes/` (scripts, model cache). Deleting the two folders removes everything.
 
 ## Checking narration
 
