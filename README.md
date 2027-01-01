@@ -62,6 +62,12 @@ python -m venv .venv-vozes
 
 `src/voice.py` hands a `ricardo` narration to `src/voice_sopro.py` in that environment (`SOPRO_PYTHON` names another Python). The models download from Hugging Face on the first run.
 
+The script is read once per seed (five by default) and every take is transcribed back; per line the first take that is heard right and has a normal length is used. About 7 s per take on a laptop processor, so a short takes 5 minutes and the main video (36 lines) 20. A finished pass is kept and not read again, so a long script can be made one pass per run: `SOPRO_SEEDS=11`, then `SOPRO_SEEDS=11,7`, and so on. `SOPRO_SEEDS` with more seeds adds takes for the lines that have no clean one; `SOPRO_PICK=34:11` chooses a take by hand (line 34, seed 11).
+
+### A long film
+
+`scripts/build.sh` renders in two halves, which is right for a short. For the main video use its first steps by hand and then `scripts/render_parts.sh`, which renders any number of parts at once (its header has the steps). `scripts/contact_sheet.py` makes the sheet of stills to look at before sending.
+
 ## Build
 
 ```
