@@ -55,7 +55,16 @@ Ricardo has no Microsoft subscription and does not want one, so the `azure` rout
 - Google, Cloud Text-to-Speech: the classic voices include `pt-PT`. The search did not confirm a `pt-PT` voice in the newer Chirp 3 HD family. `voices:list` with `languageCode=pt-PT` gives the real list.
 - Licence: Google's Gemini API terms say it claims no ownership of generated content, but give no explicit grant for commercial use; forum threads on exactly this (TTS in monetised videos) are unanswered by Google. On Azure, forum answers say the free tier F0 carries no commercial right and the paid S0 does. Both points come from forums, not from the terms themselves.
 
-Next step agreed with nobody yet: one audition of male PT-PT voices on the opening line, for Ricardo's ear, before any route is built.
+Ricardo found Google too expensive (he did not say which price he saw; by the API the series would cost cents, but it needs a billing account) and asked again for Anthropic or open voices. A second search, same day:
+
+- Sopro V2 (`samuel-vitorino/sopro`, `pip install sopro`, release 2.2.0 of 2026-09-01): voice cloning from 5 to 20 seconds of reference audio, runs on a laptop CPU. Its README names "English, European Portuguese, French, and German". Code licence Apache-2.0 (GitHub and PyPI, read directly). The licence of the weights was not confirmed: the model card is on Hugging Face, which a cloud session cannot reach. Stated limits: numbers, abbreviations and symbols may be misread (write them out), mixed-language text is weak, no watermark.
+- `logus2k/kokoro_tts_eu_pt` on Hugging Face: described in search results as a pt-PT voice fine-tuned from Kokoro-82M, Apache-2.0. Nothing about it was read directly (voice, gender, files, training data). It matters because the engine already runs Kokoro for Fable.
+- Qwen3-TTS (Apache-2.0, cloning, lists Portuguese without saying which) and KugelAudio (MIT, 23 European languages, 7B) are fallbacks; neither says pt-PT.
+- Ricardo's computer has an RTX 5070 Laptop GPU with 8 GB, enough for the small models above.
+
+Cloning needs a reference voice that is his to use: his own recording, never an imitation of Duarte or of anyone else.
+
+Next step, not yet agreed: one audition on his computer of the opening lines of short 2 with these open voices, for his ear, before any route is built.
 
 ## Checking narration
 
