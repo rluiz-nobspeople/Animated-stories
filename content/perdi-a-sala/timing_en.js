@@ -1,1 +1,1 @@
-window.TIMING={"lang": "en", "durs": [3.77, 2.9, 3.74, 3.17, 4.31, 5.41, 4.72, 4.45]};
+window.TIMING={"lang": "en", "voice": "fable", "durs": [5.2, 3.77, 2.9, 3.74, 3.17, 4.31, 5.41, 4.72, 4.45], "estimated": [1]};
