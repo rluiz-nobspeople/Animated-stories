@@ -29,6 +29,8 @@ command -v ffmpeg >/dev/null 2>&1 && command -v ffprobe >/dev/null 2>&1 || { ech
 export PATH
 
 mkdir -p build out
+# A script.json with a "cast" is a film in records: it plays in the generic player (src/film.html), not in the pilot's page.
+if grep -q '"cast"' "$CONTENT/script.json"; then export FILM="$CONTENT" FILM_LANG="$LANG_"; fi
 [ "${SKIP_VOICE:-0}" = 1 ] || "$PYTHON" src/voice.py "$CONTENT" "$LANG_" "$VOICE"
 cp "$CONTENT/timing_$LANG_.js" src/timing.js
 node src/render.js meta

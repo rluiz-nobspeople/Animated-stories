@@ -19,10 +19,10 @@
   "pt": "duarte",
   "en": "fable"
  },
- "note": "Played by src/film.html from these records (docs/SCENE_SPEC.md). Only scene 1 is staged so far: it is the proof scene for the grandfather and the hall. Scenes still marked blank show the caption on a plain ground.",
+ "note": "Played by src/film.html from these records (docs/SCENE_SPEC.md). The grandfather's look is proposal A without the moustache, chosen by Ricardo on 2027-01-01.",
  "cast": {
   "avo": {
-   "look": "avo-a"
+   "look": "avo"
   },
   "f1": {
    "look": "v-scarf-coral"
@@ -50,6 +50,24 @@
   },
   "b4": {
    "look": "v-short-must"
+  },
+  "avo1": {
+   "look": "avo"
+  },
+  "avo2": {
+   "look": "avo"
+  },
+  "avo3": {
+   "look": "avo"
+  },
+  "cliente": {
+   "look": "v-wavy-brown"
+  },
+  "menino": {
+   "look": "kid"
+  },
+  "adulto": {
+   "look": "grown"
   }
  },
  "scenes": [
@@ -76,12 +94,6 @@
    "cast": {
     "avo": {
      "slot": "speaker",
-     "talk": [
-      [
-       0.04,
-       1.08
-      ]
-     ],
      "keys": [
       {
        "at": -0.4,
@@ -102,6 +114,12 @@
        "pose": "tell-hush",
        "ease": "over"
       }
+     ],
+     "talk": [
+      [
+       0.04,
+       1.08
+      ]
      ]
     },
     "f1": {
@@ -179,11 +197,11 @@
      }
     }
    ],
-   "music": "warm"
+   "music": "confident"
   },
   {
    "n": 2,
-   "staging": "blank",
+   "staging": "trades",
    "sees": "Three quick panels: the land, the timber, the tailor's table with the measuring tape.",
    "pt": "Era um homem rijo do campo: agricultor, produtor florestal e alfaiate.",
    "en": "He was a tough country man: a farmer, a timber grower and a tailor.",
@@ -198,11 +216,127 @@
      "a farmer, a timber grower",
      "*and a tailor.*"
     ]
-   }
+   },
+   "music": "listen",
+   "cast": {
+    "avo1": {
+     "slot": "p1",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "hold"
+      },
+      {
+       "at": 0.2,
+       "pose": "hold",
+       "with": {
+        "smile": 0.9,
+        "brow": 0.4,
+        "browY": -6
+       },
+       "dur": 0.3
+      }
+     ]
+    },
+    "avo2": {
+     "slot": "p2",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "hold"
+      },
+      {
+       "at": 0.68,
+       "pose": "hold",
+       "with": {
+        "smile": 0.9,
+        "brow": 0.4,
+        "browY": -6
+       },
+       "dur": 0.3
+      }
+     ]
+    },
+    "avo3": {
+     "slot": "p3",
+     "keys": [
+      {
+       "at": -0.3,
+       "pose": "measure"
+      },
+      {
+       "at": 0.95,
+       "pose": "measure",
+       "with": {
+        "smile": 0.9,
+        "lid": 0,
+        "brow": 0.4,
+        "browY": -6
+       },
+       "dur": 0.3
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "prop": "tape-line",
+     "front": true,
+     "args": {
+      "from": {
+       "char": "avo3",
+       "hand": "F"
+      },
+      "to": [
+       440,
+       1512
+      ],
+      "start": -2,
+      "end": -1,
+      "w": 9
+     }
+    },
+    {
+     "prop": "reveal",
+     "front": true,
+     "args": {
+      "x": 60,
+      "y": 470,
+      "w": 960,
+      "h": 420,
+      "at": -0.2,
+      "note": 74
+     }
+    },
+    {
+     "prop": "reveal",
+     "front": true,
+     "args": {
+      "x": 60,
+      "y": 920,
+      "w": 960,
+      "h": 420,
+      "at": 0.54,
+      "note": 78
+     }
+    },
+    {
+     "prop": "reveal",
+     "front": true,
+     "args": {
+      "x": 60,
+      "y": 1370,
+      "w": 960,
+      "h": 420,
+      "at": 0.8,
+      "note": 81
+     }
+    }
+   ]
   },
   {
    "n": 3,
-   "staging": "blank",
+   "staging": "hall",
    "sees": "Neighbours applaud, a label that says born storyteller falls off.",
    "pt": "Um contador de histórias nato, diziam. Nada mais longe da verdade.",
    "en": "A natural born storyteller, people would say. Nothing could be further from the truth.",
@@ -215,11 +349,193 @@
      "A natural born storyteller, people would say.",
      "*Nothing could be further from the truth.*"
     ]
+   },
+   "music": "doubt",
+   "props": [
+    {
+     "prop": "window",
+     "args": {
+      "x": 58,
+      "y": 560,
+      "w": 200,
+      "h": 256,
+      "from": 9,
+      "to": 10
+     }
+    },
+    {
+     "prop": "sign",
+     "args": {
+      "x": 880,
+      "y": 600,
+      "text": {
+       "pt": "contador nato",
+       "en": "born storyteller"
+      },
+      "fall": 0.62
+     }
+    }
+   ],
+   "cast": {
+    "avo": {
+     "slot": "speaker",
+     "keys": [
+      {
+       "at": -0.05,
+       "pose": "warm"
+      },
+      {
+       "at": 0.18,
+       "pose": "humble",
+       "ease": "over",
+       "dur": 1.0
+      },
+      {
+       "at": 0.64,
+       "pose": "humble",
+       "with": {
+        "head": -8,
+        "smile": 0.1
+       },
+       "dur": 0.22
+      },
+      {
+       "at": 0.71,
+       "pose": "humble",
+       "with": {
+        "head": 9,
+        "smile": 0.1
+       },
+       "dur": 0.2
+      },
+      {
+       "at": 0.78,
+       "pose": "humble",
+       "with": {
+        "head": -8,
+        "smile": 0.1
+       },
+       "dur": 0.2
+      },
+      {
+       "at": 0.85,
+       "pose": "humble",
+       "with": {
+        "head": 5,
+        "smile": 0.3
+       },
+       "dur": 0.2
+      },
+      {
+       "at": 1.02,
+       "pose": "warm"
+      }
+     ]
+    },
+    "f1": {
+     "slot": "front-1",
+     "keys": [
+      {
+       "at": -0.02,
+       "pose": "happy"
+      },
+      {
+       "at": 0.1,
+       "pose": "clap",
+       "dur": 0.45
+      },
+      {
+       "at": 0.16,
+       "pose": "clap-open",
+       "dur": 0.12
+      },
+      {
+       "at": 0.22,
+       "pose": "clap",
+       "dur": 0.12
+      },
+      {
+       "at": 0.28,
+       "pose": "clap-open",
+       "dur": 0.12
+      },
+      {
+       "at": 0.34,
+       "pose": "clap",
+       "dur": 0.12
+      },
+      {
+       "at": 0.4,
+       "pose": "clap-open",
+       "dur": 0.12
+      },
+      {
+       "at": 0.46,
+       "pose": "clap",
+       "dur": 0.12
+      },
+      {
+       "at": 0.52,
+       "pose": "clap-open",
+       "dur": 0.12
+      },
+      {
+       "at": 0.76,
+       "pose": "awe",
+       "ease": "over",
+       "dur": 0.45
+      },
+      {
+       "at": 1.05,
+       "pose": "attentive"
+      }
+     ]
+    },
+    "f2": {
+     "slot": "front-2",
+     "like": "f1",
+     "shift": 0.03
+    },
+    "f3": {
+     "slot": "front-3",
+     "like": "f1",
+     "shift": -0.02
+    },
+    "f4": {
+     "slot": "front-4",
+     "like": "f1",
+     "shift": 0.05
+    },
+    "f5": {
+     "slot": "front-5",
+     "like": "f1",
+     "shift": 0.01
+    },
+    "b1": {
+     "slot": "back-1",
+     "like": "f1",
+     "shift": 0.04
+    },
+    "b2": {
+     "slot": "back-2",
+     "like": "f1",
+     "shift": -0.01
+    },
+    "b3": {
+     "slot": "back-3",
+     "like": "f1",
+     "shift": 0.06
+    },
+    "b4": {
+     "slot": "back-4",
+     "like": "f1",
+     "shift": 0.02
+    }
    }
   },
   {
    "n": 4,
-   "staging": "blank",
+   "staging": "counter",
    "sees": "The grandfather looks at people with the tape round his neck, as if taking their measure.",
    "pt": "O que ele tinha era jeito para perceber o que move as pessoas.",
    "en": "What he had was a talent for understanding what makes people tick.",
@@ -232,11 +548,76 @@
      "What he had was a talent",
      "for understanding *what makes people tick.*"
     ]
-   }
+   },
+   "music": "listen",
+   "cast": {
+    "avo": {
+     "slot": "tailor",
+     "keys": [
+      {
+       "at": -0.2,
+       "pose": "rest",
+       "with": {
+        "smile": 0.3
+       }
+      },
+      {
+       "at": 0.34,
+       "pose": "measure",
+       "ease": "over"
+      },
+      {
+       "at": 0.86,
+       "pose": "measure",
+       "with": {
+        "smile": 0.9,
+        "brow": 0.5,
+        "browY": -7,
+        "lid": 0,
+        "head": -5
+       },
+       "dur": 0.35
+      }
+     ]
+    },
+    "cliente": {
+     "slot": "client",
+     "keys": [
+      {
+       "at": -0.2,
+       "pose": "attentive"
+      },
+      {
+       "at": 0.9,
+       "pose": "happy",
+       "dur": 0.4
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "prop": "tape-line",
+     "front": true,
+     "args": {
+      "from": {
+       "char": "avo",
+       "hand": "F"
+      },
+      "to": [
+       224,
+       1136
+      ],
+      "start": 0.34,
+      "end": 0.66,
+      "w": 18
+     }
+    }
+   ]
   },
   {
    "n": 5,
-   "staging": "blank",
+   "staging": "hall",
    "sees": "Distracted audience. He stops, tilts his head, question mark.",
    "pt": "E uma lição: quando não te prestam atenção, tenta perceber porquê.",
    "en": "And one lesson: when people don't pay attention to you, try to understand why.",
@@ -251,11 +632,185 @@
      "when people don't pay attention to you,",
      "*try to understand why.*"
     ]
+   },
+   "music": "stop",
+   "props": [
+    {
+     "prop": "window",
+     "args": {
+      "x": 58,
+      "y": 560,
+      "w": 200,
+      "h": 256,
+      "from": 9,
+      "to": 10
+     }
+    },
+    {
+     "prop": "qmark",
+     "args": {
+      "x": 790,
+      "y": 580,
+      "at": 0.74
+     }
+    }
+   ],
+   "cast": {
+    "avo": {
+     "slot": "speaker",
+     "keys": [
+      {
+       "at": -0.12,
+       "pose": "tell-wide",
+       "ease": "over"
+      },
+      {
+       "at": 0.36,
+       "pose": "pause",
+       "ease": "over"
+      },
+      {
+       "at": 0.78,
+       "pose": "wonder",
+       "ease": "over"
+      }
+     ]
+    },
+    "f1": {
+     "slot": "front-1",
+     "keys": [
+      {
+       "at": 0.02,
+       "pose": "cross",
+       "dur": 0.6,
+       "with": {
+        "brow": 0,
+        "browY": 2,
+        "smile": -0.12,
+        "lid": 0.45
+       }
+      }
+     ]
+    },
+    "f2": {
+     "slot": "front-2",
+     "keys": [
+      {
+       "at": 0.08,
+       "pose": "away",
+       "dur": 0.6,
+       "with": {
+        "brow": 0,
+        "browY": 1,
+        "lid": 0.4
+       }
+      }
+     ]
+    },
+    "f3": {
+     "slot": "front-3",
+     "keys": [
+      {
+       "at": 0.06,
+       "pose": "yawn",
+       "dur": 0.6
+      }
+     ]
+    },
+    "f4": {
+     "slot": "front-4",
+     "keys": [
+      {
+       "at": 0.12000000000000001,
+       "pose": "chin",
+       "dur": 0.6,
+       "with": {
+        "brow": 0,
+        "browY": 2
+       }
+      }
+     ]
+    },
+    "f5": {
+     "slot": "front-5",
+     "keys": [
+      {
+       "at": 0.04,
+       "pose": "table",
+       "dur": 0.6,
+       "with": {
+        "brow": 0,
+        "browY": 1,
+        "lid": 0.45
+       }
+      }
+     ]
+    },
+    "b1": {
+     "slot": "back-1",
+     "keys": [
+      {
+       "at": 0.1,
+       "pose": "away",
+       "dur": 0.6,
+       "with": {
+        "brow": 0,
+        "browY": 1,
+        "lid": 0.4
+       }
+      }
+     ]
+    },
+    "b2": {
+     "slot": "back-2",
+     "keys": [
+      {
+       "at": 0.04,
+       "pose": "cross",
+       "dur": 0.6,
+       "with": {
+        "brow": 0,
+        "browY": 2,
+        "smile": -0.12,
+        "lid": 0.45
+       }
+      }
+     ]
+    },
+    "b3": {
+     "slot": "back-3",
+     "keys": [
+      {
+       "at": 0.13999999999999999,
+       "pose": "table",
+       "dur": 0.6,
+       "with": {
+        "brow": 0,
+        "browY": 1,
+        "lid": 0.45
+       }
+      }
+     ]
+    },
+    "b4": {
+     "slot": "back-4",
+     "keys": [
+      {
+       "at": 0.06,
+       "pose": "chin",
+       "dur": 0.6,
+       "with": {
+        "brow": 0,
+        "browY": 2
+       }
+      }
+     ]
+    }
    }
   },
   {
    "n": 6,
-   "staging": "blank",
+   "staging": "hall",
    "sees": "He watches, takes measures, rehearses a gesture. Heads come back up.",
    "pt": "Observava as pessoas, estudava-as, e praticava.",
    "en": "He observed the people around him, studied them, and practised.",
@@ -270,11 +825,109 @@
      "studied them,",
      "*and practised.*"
     ]
+   },
+   "music": "build",
+   "props": [
+    {
+     "prop": "window",
+     "args": {
+      "x": 58,
+      "y": 560,
+      "w": 200,
+      "h": 256,
+      "from": 9,
+      "to": 10
+     }
+    }
+   ],
+   "cast": {
+    "avo": {
+     "slot": "speaker",
+     "keys": [
+      {
+       "at": 0.16,
+       "pose": "listen",
+       "ease": "over"
+      },
+      {
+       "at": 0.5,
+       "pose": "notes",
+       "dur": 0.5
+      },
+      {
+       "at": 0.74,
+       "pose": "warm",
+       "dur": 0.4
+      },
+      {
+       "at": 0.95,
+       "pose": "tell-wide",
+       "ease": "over",
+       "dur": 0.55
+      }
+     ]
+    },
+    "f1": {
+     "slot": "front-1",
+     "keys": [
+      {
+       "at": 0.93,
+       "pose": "attentive",
+       "dur": 0.5
+      },
+      {
+       "at": 1.12,
+       "pose": "awe",
+       "ease": "over",
+       "dur": 0.4
+      }
+     ]
+    },
+    "f2": {
+     "slot": "front-2",
+     "like": "f1",
+     "shift": 0.03
+    },
+    "f3": {
+     "slot": "front-3",
+     "like": "f1",
+     "shift": -0.02
+    },
+    "f4": {
+     "slot": "front-4",
+     "like": "f1",
+     "shift": 0.05
+    },
+    "f5": {
+     "slot": "front-5",
+     "like": "f1",
+     "shift": 0.01
+    },
+    "b1": {
+     "slot": "back-1",
+     "like": "f1",
+     "shift": 0.04
+    },
+    "b2": {
+     "slot": "back-2",
+     "like": "f1",
+     "shift": -0.01
+    },
+    "b3": {
+     "slot": "back-3",
+     "like": "f1",
+     "shift": 0.06
+    },
+    "b4": {
+     "slot": "back-4",
+     "like": "f1",
+     "shift": 0.02
+    }
    }
   },
   {
    "n": 7,
-   "staging": "blank",
+   "staging": "memory",
    "sees": "The child listening, then today's adult, with the same expression.",
    "pt": "Ainda hoje guardo esses momentos gravados na memória.",
    "en": "I still keep those moments engraved in my memory today.",
@@ -287,11 +940,109 @@
      "I still keep those moments",
      "*engraved in my memory* today."
     ]
-   }
+   },
+   "music": "release",
+   "cast": {
+    "avo": {
+     "slot": "teller",
+     "talk": [
+      [
+       -0.1,
+       0.5
+      ]
+     ],
+     "keys": [
+      {
+       "at": -0.2,
+       "pose": "tell-wide"
+      },
+      {
+       "at": 0.25,
+       "pose": "tell-high",
+       "ease": "over"
+      }
+     ]
+    },
+    "menino": {
+     "slot": "child",
+     "keys": [
+      {
+       "at": -0.2,
+       "pose": "attentive",
+       "with": {
+        "py": -5,
+        "px": -4,
+        "head": -6
+       }
+      },
+      {
+       "at": 0.3,
+       "pose": "awe",
+       "ease": "over",
+       "dur": 0.5,
+       "with": {
+        "py": -6,
+        "px": -4,
+        "head": -8
+       }
+      }
+     ]
+    },
+    "adulto": {
+     "slot": "adult",
+     "keys": [
+      {
+       "at": -0.2,
+       "pose": "attentive",
+       "with": {
+        "py": -5,
+        "px": -4,
+        "head": -6
+       }
+      },
+      {
+       "at": 0.82,
+       "pose": "awe",
+       "ease": "over",
+       "dur": 0.5,
+       "with": {
+        "py": -6,
+        "px": -4,
+        "head": -8
+       }
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "prop": "window",
+     "args": {
+      "x": 790,
+      "y": 530,
+      "w": 170,
+      "h": 216,
+      "from": -2,
+      "to": -1
+     }
+    },
+    {
+     "prop": "reveal",
+     "front": true,
+     "args": {
+      "x": 60,
+      "y": 1130,
+      "w": 960,
+      "h": 610,
+      "at": 0.5,
+      "note": 78
+     }
+    }
+   ]
   },
   {
    "n": 8,
-   "staging": "blank",
+   "staging": "endcard",
    "sees": "End card with the measuring tape.",
    "pt": "É esse o poder das histórias.",
    "en": "That is the power of stories.",
@@ -304,7 +1055,19 @@
      "That is the power",
      "*of stories.*"
     ]
-   }
+   },
+   "music": "resolve",
+   "cap": "center",
+   "props": [
+    {
+     "prop": "ribbon",
+     "args": {
+      "y": 1180,
+      "from": -0.1,
+      "to": 0.7
+     }
+    }
+   ]
   }
  ]
 }
